@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.10.0
+- Add `data-brand` colour themes with 33 presets and full OKLCH palettes (`--jp-brand-1..n`), overriding accent/onAccent per brand
+- `PrefsProvider`/`usePrefs` support `brand` and `setBrand(...)`; sets `<html data-brand="...">` (`default` removes attribute)
+
 ## 1.9.3
 - Build colour palettes in OKLCH and use alpha borders (`rgb(0 0 0 / 0.12)`, `rgb(255 255 255 / 0.12)`) so borders blend into any background
 - Add `in oklch` to colour-interpolating gradients across tokens, UI, and admin styles to avoid grey midpoints
