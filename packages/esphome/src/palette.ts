@@ -2,8 +2,8 @@ import type { PaletteId, Role } from "./types.ts";
 
 /** Token colours (dark and light schemes). Kept in sync with jupiter.tokens.json by test/esphome.test.ts. */
 export const THEME = {
-  dark: { bg: "#0e1016", surface: "#151821", border: "#2b3040", text: "#e6e4df", muted: "#9a9fab", accent: "#9d8cff", onAccent: "#0e1016", ok: "#5ad17a", warn: "#f2b544", danger: "#ff7a70", info: "#4fd1e0" },
-  light: { bg: "#faf9f7", surface: "#f3f1ec", border: "#d9d5cc", text: "#16171d", muted: "#5b5f6b", accent: "#4b3fbf", onAccent: "#fdfcfa", ok: "#1b6e34", warn: "#8a5a00", danger: "#b42323", info: "#0b6b7d" },
+  dark: { bg: "oklch(0.174 0.013 270.6)", surface: "oklch(0.225 0.018 270.4)", border: "rgb(255 255 255 / 0.12)", text: "oklch(0.919 0.007 88.6)", muted: "oklch(0.702 0.018 267.7)", accent: "oklch(0.705 0.164 288.2)", onAccent: "oklch(0.174 0.013 270.6)", ok: "oklch(0.771 0.164 149.8)", warn: "oklch(0.810 0.144 79.3)", danger: "oklch(0.733 0.164 26.2)", info: "oklch(0.796 0.114 205.9)" },
+  light: { bg: "oklch(0.982 0.003 84.6)", surface: "oklch(0.958 0.007 88.6)", border: "rgb(0 0 0 / 0.12)", text: "oklch(0.206 0.012 277.8)", muted: "oklch(0.486 0.020 271.0)", accent: "oklch(0.463 0.192 280.0)", onAccent: "oklch(0.991 0.003 84.6)", ok: "oklch(0.475 0.119 149.1)", warn: "oklch(0.508 0.108 73.3)", danger: "oklch(0.501 0.181 26.8)", info: "oklch(0.487 0.083 215.2)" },
 } as const satisfies Record<"dark" | "light", Record<Role, string>>;
 
 /** Ids from jupiter-esphome.yaml `color:` (dark scheme). */

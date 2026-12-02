@@ -14,7 +14,8 @@ export function primsToSvg(prims: Prim[], palette: PaletteId, used: Set<string>,
   const crisp = palette !== "colour";
   const out: string[] = [];
   const ink = (r: Parameters<typeof resolveInk>[0]) => resolveInk(r, palette);
-  const pat = (hex: string) => { used.add(hex); return `url(#hatch-${hex.slice(1)})`; };
+  const sid = (c: string) => c.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
+  const pat = (hex: string) => { used.add(hex); return `url(#hatch-${sid(hex)})`; };
   for (const p of prims) {
     switch (p.k) {
       case "rect": {

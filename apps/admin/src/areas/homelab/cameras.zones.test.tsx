@@ -69,10 +69,11 @@ describe("zone map (keyboard)", () => {
   });
   it("Tab moves between zones of a camera", async () => {
     resetStores(); wrap(); await userEvent.click(screen.getByRole("tab", { name: "Zones" })); await userEvent.click(screen.getByRole("button", { name: "Driveway" })); const a = await zoneBtn(/^Driveway, Detect, polygon/); const b = await zoneBtn(/^Neighbour's tree, Ignore/);
-    act(() => a.focus()); await userEvent.tab(); const corners = screen.getAllByRole("button", { name: /^Driveway corner \d of 4/ }); expect(corners).toHaveLength(4); expect(corners[0]).toHaveFocus(); for (let i = 0; i < 3; i++) await userEvent.tab(); expect(corners[3]).toHaveFocus(); await userEvent.tab(); expect(b).toHaveFocus();
+    act(() => a.focus()); await userEvent.tab(); const corners = await screen.findAllByRole("button", { name: /^Driveway corner \d of 4/ }); expect(corners).toHaveLength(4); await waitFor(() => expect(corners[0]).toHaveFocus()); for (let i = 0; i < 3; i++) await userEvent.tab(); expect(corners[3]).toHaveFocus(); await userEvent.tab(); expect(b).toHaveFocus();
   });
   it("edits polygon corners from the keyboard, keeps at least three, and adds a corner", async () => {
     resetStores(); wrap(); await userEvent.click(screen.getByRole("tab", { name: "Zones" })); await userEvent.click(screen.getByRole("button", { name: "Driveway" })); const drv = await zoneBtn(/^Driveway, Detect, polygon/); act(() => drv.focus()); await userEvent.tab();
+    await screen.findAllByRole("button", { name: /^Driveway corner \d of 4/ });
     await userEvent.keyboard("{ArrowLeft}{ArrowLeft}"); expect(await screen.findByRole("button", { name: /corner 1 of 4, x 43 y 90/ })).toBeInTheDocument();
     await userEvent.keyboard("{Insert}"); expect(await screen.findAllByRole("button", { name: /^Driveway corner \d of 5/ })).toHaveLength(5);
     act(() => screen.getByRole("button", { name: /corner 1 of 5/ }).focus()); await userEvent.keyboard("{Delete}"); expect(await screen.findAllByRole("button", { name: /^Driveway corner \d of 4/ })).toHaveLength(4);

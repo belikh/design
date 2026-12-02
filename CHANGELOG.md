@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.10.1
+- Sync ESPHome embedded theme with OKLCH tokens and make hatch pattern IDs safe for non-hex colours
+- Stabilise camera zone keyboard test waits
+
 ## 1.10.0
 - Add `data-brand` colour themes with 33 presets and full OKLCH palettes (`--jp-brand-1..n`), overriding accent/onAccent per brand
 - `PrefsProvider`/`usePrefs` support `brand` and `setBrand(...)`; sets `<html data-brand="...">` (`default` removes attribute)
