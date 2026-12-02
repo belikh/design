@@ -1,7 +1,7 @@
-// Code generated from jupiter.tokens.json (jupiter 1.10.3). DO NOT EDIT.
+// Code generated from jupiter.tokens.json (jupiter 1.10.4). DO NOT EDIT.
 
 /// Token set version this file was generated from.
-pub const VERSION: &str = "1.10.3";
+pub const VERSION: &str = "1.10.4";
 
 /// Fixed sizes of application chrome and overlays (logical px), from the chrome tokens.
 pub mod chrome {

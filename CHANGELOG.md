@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 1.10.4
+- Add approved extension-point docs (`docs/extensions.md`), templates (`docs/templates.md`), migration guide (`docs/migration.md`), and adapter/wrapper guidance (`docs/adapters.md`)
+- Add scaffolds: `scripts/add-brand.mjs`, `scripts/new-component.mjs`, `scripts/promote-experiment.mjs`
+- Improve install ergonomics: `scripts/setup-registry.mjs`, `scripts/pack-design-packages.mjs`, `new-project --vendor`, and `scripts/check-install-paths.mjs` (wired into CI)
+- Keep agent skill and consuming docs current for brands, app-local `--app-*` escape hatches, offline/vendor installs, and upstream promotion flow
+
 ## 1.10.1
 - Sync ESPHome embedded theme with OKLCH tokens and make hatch pattern IDs safe for non-hex colours
 - Stabilise camera zone keyboard test waits
