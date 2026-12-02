@@ -17,7 +17,7 @@ export function Graphic({ id, size, className = "", title }: { id: string; size?
       aria-hidden={title ? undefined : true}
       style={{ flex: "none", overflow: "visible" }}
     >
-      <path d={g.d} fill="none" stroke="currentColor" strokeWidth={t.stroke} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={g.d} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

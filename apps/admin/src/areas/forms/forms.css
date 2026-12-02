@@ -43,7 +43,7 @@
 .frm-mod { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--jp-space-4); align-items: start; }
 .frm-pad { padding: var(--jp-space-3); }
 .frm-queue button { all: unset; box-sizing: border-box; inline-size: 100%; cursor: pointer; display: flex; flex-direction: column; gap: var(--jp-space-1); padding: var(--jp-space-3) var(--jp-space-4); border-block-start: 1px solid var(--jp-border); font-size: var(--jp-fs-sm); }
-.frm-queue button[aria-pressed="true"] { background: color-mix(in oklab, var(--jp-accent) 10%, var(--jp-surface-raised)); box-shadow: inset 3px 0 var(--jp-accent); }
+.frm-queue button[aria-pressed="true"] { background: color-mix(in oklch, var(--jp-accent) 10%, var(--jp-surface-raised)); box-shadow: inset 3px 0 var(--jp-accent); }
 .frm-content { margin: 0; padding: var(--jp-space-3) var(--jp-space-4); border-inline-start: 3px solid var(--jp-border); background: var(--jp-surface); font-size: var(--jp-fs-md); }
 .frm-flags li { display: flex; align-items: center; gap: var(--jp-space-2); padding-block: var(--jp-space-1); }
 @media (max-width: 1100px) { .frm-builder { grid-template-columns: minmax(0, 1fr); } }

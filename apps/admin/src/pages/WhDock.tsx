@@ -95,7 +95,7 @@ function Gantt() {
       <div className="wh-gantt__body">
         {s.docks.map((d) => (
           <div key={d.id} className="wh-gantt__row"><b style={{ fontSize: "var(--jp-fs-xs)" }}>{d.name}</b>
-            <div className="wh-gantt__lane" style={{ background: d.status === "blocked" ? "repeating-linear-gradient(135deg, transparent 0 6px, var(--jp-surface) 6px 12px)" : undefined }}>
+            <div className="wh-gantt__lane" style={{ background: d.status === "blocked" ? "repeating-linear-gradient(135deg in oklch, transparent 0 6px, var(--jp-surface) 6px 12px)" : undefined }}>
               {s.tickets.filter((t) => t.dock === d.id && t.calledAt !== undefined).map((t) => { const a = t.calledAt!; const b = t.endedAt ?? now + remaining(t, now); return <div key={t.id} className={`wh-gantt__bar is-${jobOf(t).load} ${t.status === "called" ? "is-called" : ""} ${t.status === "departed" ? "is-done" : ""}`} style={{ left: pct(a), width: `calc(${pct(b)} - ${pct(a)})` }} title={`${t.id} ${t.rego} · ${LOAD_LABEL[jobOf(t).load]} · ${hhmm(a)}–${hhmm(b)}`}>{t.id}</div>; })}
             </div></div>))}
         <div className="wh-gantt__now" style={{ left: `calc(96px + (100% - 96px) * ${frac(now)})` }} />

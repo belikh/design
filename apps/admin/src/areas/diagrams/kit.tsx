@@ -55,7 +55,7 @@ export const Legend = ({ items }: { items: { label: ReactNode; color?: string; c
 export const Note = ({ children }: { children: ReactNode }) => <p className="pc-note">{children}</p>;
 
 /** Accent-tinted heat colour for t in 0..1 (single hue, so lightness carries the value). */
-export const heat = (t: number) => `color-mix(in oklab, var(--jp-accent) ${Math.round(8 + 85 * Math.min(1, Math.max(0, t)))}%, var(--jp-surface-raised))`;
+export const heat = (t: number) => `color-mix(in oklch, var(--jp-accent) ${Math.round(8 + 85 * Math.min(1, Math.max(0, t)))}%, var(--jp-surface-raised))`;
 export const onHeat = (t: number) => (t > 0.55 ? "var(--jp-on-accent)" : "var(--jp-text)");
 export const HeatScale = ({ lo, hi }: { lo: string; hi: string }) => <div className="dg-scale" aria-hidden="true"><span>{lo}</span><i /><span>{hi}</span></div>;
 

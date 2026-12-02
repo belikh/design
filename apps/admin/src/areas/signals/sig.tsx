@@ -3,7 +3,7 @@ import { evm, histogram8, packMarkers, qam16, spectrogram, toDb, waterfallLines,
 import { Fig, M, XLabels, YAxis, f1, lin, pathOf, table, ticks } from "./shared.tsx";
 
 /** One sequential ramp (surface to accent) used by every heat-style chart here. t in 0..1. */
-export const ramp = (t: number) => `color-mix(in oklab, var(--adm-c1) ${Math.round(Math.max(0, Math.min(1, t)) * 100)}%, var(--jp-surface))`;
+export const ramp = (t: number) => `color-mix(in oklch, var(--adm-c1) ${Math.round(Math.max(0, Math.min(1, t)) * 100)}%, var(--jp-surface))`;
 const BINS = 32;
 export const spectra = (signal: number[], win = 64, hop = 32) => spectrogram(signal, win, hop, BINS).map((r) => r.map((v) => toDb(v)));
 

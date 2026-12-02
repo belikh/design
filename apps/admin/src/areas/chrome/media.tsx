@@ -35,8 +35,10 @@ export function Carousel({ slides, label, autoplayMs = 5000 }: { slides: { id: s
   return (
     <section className="adm-carousel" aria-roledescription="carousel" aria-label={label} onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)} onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); }}
       onPointerDown={(e) => { start.current = [e.clientX, e.clientY]; }} onPointerUp={(e) => { if (!start.current) return; const d = swipeDir(e.clientX - start.current[0], e.clientY - start.current[1], 40); start.current = null; if (d) go(d === "left" ? 1 : -1); }}>
-      <div className="adm-carousel__track" style={{ transform: `translateX(calc(${-i * 100}% * var(--dir, 1)))` }} aria-live={playing && !held ? "off" : "polite"}>
-        {slides.map((s, k) => <div key={s.id} className="adm-carousel__slide" role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${slides.length}: ${s.title}`} aria-hidden={k !== i}>{s.node}</div>)}
+      <div className="adm-carousel__viewport">
+        <div className="adm-carousel__track" style={{ transform: `translateX(calc(${-i * 100}% * var(--dir, 1)))` }} aria-live={playing && !held ? "off" : "polite"}>
+          {slides.map((s, k) => <div key={s.id} className="adm-carousel__slide" role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${slides.length}: ${s.title}`} aria-hidden={k !== i}>{s.node}</div>)}
+        </div>
       </div>
       <div className="adm-carousel__bar"><button className="adm-x" aria-label="Previous slide" onClick={() => go(-1)}>‹</button><div className="adm-carousel__dots" role="tablist" aria-label="Slides">{slides.map((s, k) => <button key={s.id} role="tab" aria-selected={k === i} aria-label={`Slide ${k + 1}: ${s.title}`} className={k === i ? "is-on" : ""} onClick={() => setI(k)} />)}</div><button className="adm-x" aria-label="Next slide" onClick={() => go(1)}>›</button>
         <button className="adm-x" aria-pressed={playing} aria-label={playing ? "Pause autoplay" : "Start autoplay"} onClick={() => setPlaying(!playing)}>{playing ? "Pause" : "Play"}</button></div>

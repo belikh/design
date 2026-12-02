@@ -90,7 +90,7 @@ export function TempHumidity({ data: all, band, title = "Temperature and humidit
 /** D064: wind rose; bars point to where the wind comes FROM, stacked by speed class (lighter = calmer). */
 export function WindRose({ samples, edges, title = "Wind rose" }: { samples: { dir: number; speed: number }[]; edges: number[]; title?: string }) {
   const r = windRose(samples, edges), tot = r.freq.map((f) => f.reduce((a, b) => a + b, 0)), top = tot.indexOf(Math.max(...tot)), cls = edges.map((e, k) => (k === edges.length - 1 ? `${e}+` : `${e}-${edges[k + 1]}`));
-  const shade = (k: number) => `color-mix(in oklab, var(--adm-c1) ${25 + (k * 75) / Math.max(1, edges.length - 1)}%, var(--jp-surface-raised))`;
+  const shade = (k: number) => `color-mix(in oklch, var(--adm-c1) ${25 + (k * 75) / Math.max(1, edges.length - 1)}%, var(--jp-surface-raised))`;
   return (
     <Fig title={title} empty={!samples.length} count={16} height={320}
       summary={`${title}: ${samples.length} readings; wind mostly from ${COMPASS16[top]} (${f1(tot[top])}% of the time); calm ${f1(r.calm)}%. Speed classes in m/s: ${cls.join(", ")}.`}

@@ -29,7 +29,7 @@
 .lab-disk { display: flex; flex-direction: column; gap: 2px; padding: var(--jp-space-2); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-md); background: var(--jp-surface-raised); font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); }
 .lab-disk.is-warn { border-color: var(--jp-warn); }
 .lab-disks { display: grid; gap: var(--jp-space-2); grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); }
-.lab-brush { fill: color-mix(in oklab, var(--jp-accent) 18%, transparent); stroke: var(--jp-accent); stroke-dasharray: 4 3; }
+.lab-brush { fill: color-mix(in oklch, var(--jp-accent) 18%, transparent); stroke: var(--jp-accent); stroke-dasharray: 4 3; }
 .lab-sel { stroke: var(--jp-text); stroke-width: 2; }
 .lab-dim { opacity: .25; }
 .lab-frame { outline: none; border-radius: var(--jp-radius-md); }

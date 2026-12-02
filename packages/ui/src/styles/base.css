@@ -6,8 +6,8 @@
      schemes. Red and green are reserved for status, so charts never imply "bad"/"good" by accident. 7 and 8 are neutral
      fallbacks: past six series, add labels or patterns. */
   --adm-c1: var(--jp-accent); --adm-c2: var(--jp-warn); --adm-c3: var(--jp-info);
-  --adm-c4: color-mix(in oklab, var(--jp-warn) 65%, black); --adm-c5: color-mix(in oklab, var(--jp-info) 65%, black); --adm-c6: color-mix(in oklab, var(--jp-accent) 65%, white);
-  --adm-c7: var(--jp-text-muted); --adm-c8: color-mix(in oklab, var(--jp-text-muted) 55%, var(--jp-accent));
+  --adm-c4: color-mix(in oklch, var(--jp-warn) 65%, black); --adm-c5: color-mix(in oklch, var(--jp-info) 65%, black); --adm-c6: color-mix(in oklch, var(--jp-accent) 65%, white);
+  --adm-c7: var(--jp-text-muted); --adm-c8: color-mix(in oklch, var(--jp-text-muted) 55%, var(--jp-accent));
   --adm-side: var(--jp-size-sidebar); --adm-top: var(--jp-size-topbar); --adm-pad: var(--jp-space-5);
 }
 [data-density="compact"] { --adm-cellpy: 4px; --adm-pad: var(--jp-space-4); }

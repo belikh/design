@@ -179,7 +179,7 @@ export function NinesTable({ target, observed, title = "Availability nines", sta
     <ChartFrame title={title} svg={false} state={autoState(state, 1)} table={{ head: ["Availability", ...periods.map((p) => `Downtime per ${p[0]}`)], rows: NINES.map((n) => [`${n}%`, ...periods.map(([, m]) => fmtDuration(downtimeAllowed(n, m)))]) }}>
       {() => (
         <div style={{ overflow: "auto" }}><table className="pc-table" aria-label={title}><thead><tr><th>Target</th>{periods.map(([p]) => <th key={p} className="num">per {p}</th>)}<th>vs observed {observed}%</th></tr></thead>
-          <tbody>{NINES.map((n) => (<tr key={n} style={n === target ? { background: "color-mix(in oklab, var(--jp-accent) 10%, transparent)", fontWeight: 700 } : undefined}><th scope="row" className="num" style={{ color: "var(--jp-text)", fontSize: "inherit" }}>{n}%{n === target ? " (target)" : ""}</th>{periods.map(([p, m]) => <td key={p} className="num">{fmtDuration(downtimeAllowed(n, m))}</td>)}<td><span className={`pc-status ${observed >= n ? "is-ok" : "is-warn"}`}><i />{observed >= n ? "met" : "missed"}</span></td></tr>))}</tbody></table></div>
+          <tbody>{NINES.map((n) => (<tr key={n} style={n === target ? { background: "color-mix(in oklch, var(--jp-accent) 10%, transparent)", fontWeight: 700 } : undefined}><th scope="row" className="num" style={{ color: "var(--jp-text)", fontSize: "inherit" }}>{n}%{n === target ? " (target)" : ""}</th>{periods.map(([p, m]) => <td key={p} className="num">{fmtDuration(downtimeAllowed(n, m))}</td>)}<td><span className={`pc-status ${observed >= n ? "is-ok" : "is-warn"}`}><i />{observed >= n ? "met" : "missed"}</span></td></tr>))}</tbody></table></div>
       )}
     </ChartFrame>
   );

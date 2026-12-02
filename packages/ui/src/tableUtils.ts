@@ -68,10 +68,10 @@ export function cellFx(cf: CondFormat | undefined, v: unknown, st: NumStats | nu
   if (!st || !isNum(v)) return {};
   const span = st.max - st.min || 1;
   if (cf.type === "scale") {
-    if (cf.diverging) { const t = v >= st.mean ? (v - st.mean) / ((st.max - st.mean) || 1) : (st.mean - v) / ((st.mean - st.min) || 1); const tone = v >= st.mean ? "ok" : "danger"; return { background: `color-mix(in oklab, var(--jp-${tone}) ${Math.round(t * 45)}%, transparent)` }; }
-    return { background: `color-mix(in oklab, var(--jp-accent) ${Math.round(((v - st.min) / span) * 55)}%, transparent)` };
+    if (cf.diverging) { const t = v >= st.mean ? (v - st.mean) / ((st.max - st.mean) || 1) : (st.mean - v) / ((st.mean - st.min) || 1); const tone = v >= st.mean ? "ok" : "danger"; return { background: `color-mix(in oklch, var(--jp-${tone}) ${Math.round(t * 45)}%, transparent)` }; }
+    return { background: `color-mix(in oklch, var(--jp-accent) ${Math.round(((v - st.min) / span) * 55)}%, transparent)` };
   }
-  if (cf.type === "bars") { const p = Math.round(((v - st.min) / span) * 100); return { background: `linear-gradient(90deg, color-mix(in oklab, var(--jp-accent) 32%, transparent) ${p}%, transparent ${p}%)` }; }
+  if (cf.type === "bars") { const p = Math.round(((v - st.min) / span) * 100); return { background: `linear-gradient(90deg, color-mix(in oklch, var(--jp-accent) 32%, transparent) ${p}%, transparent ${p}%)` }; }
   const t = (v - st.min) / span; const high = t > 2 / 3, low = t < 1 / 3; // the arrow follows the value; `invert` (lower is better) flips only the colour
   return high ? { glyph: { char: "▲", label: "high", tone: cf.invert ? "danger" : "ok" } } : low ? { glyph: { char: "▼", label: "low", tone: cf.invert ? "ok" : "danger" } } : { glyph: { char: "▶", label: "mid", tone: "muted" } };
 }

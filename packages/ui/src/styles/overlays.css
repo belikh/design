@@ -1,5 +1,5 @@
 /* ---------- overlays ---------- */
-.adm-scrim { position: fixed; inset: 0; background: color-mix(in oklab, var(--jp-bg) 55%, transparent); backdrop-filter: blur(2px); z-index: var(--jp-z-overlay); display: flex; align-items: center; justify-content: center; padding: var(--jp-space-4); }
+.adm-scrim { position: fixed; inset: 0; background: color-mix(in oklch, var(--jp-bg) 55%, transparent); backdrop-filter: blur(2px); z-index: var(--jp-z-overlay); display: flex; align-items: center; justify-content: center; padding: var(--jp-space-4); }
 .adm-modal, .adm-drawer { background: var(--jp-surface-raised); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-md); box-shadow: 0 24px 60px -12px rgba(0,0,0,.35); display: flex; flex-direction: column; max-height: 90dvh; outline: none; }
 .adm-modal--sm { width: var(--jp-size-modal-sm); } .adm-modal--md { width: var(--jp-size-modal-md); } .adm-modal--lg { width: var(--jp-size-modal-lg); max-width: 100%; }
 .adm-drawer { position: fixed; top: 0; bottom: 0; border-radius: 0; max-height: none; width: var(--jp-size-drawer); max-width: 100%; } .adm-drawer--right { inset-inline-end: 0; border-width: 0 0 0 1px; } .adm-drawer--left { inset-inline-start: 0; border-width: 0 1px 0 0; }
@@ -18,7 +18,7 @@
 .adm-pager { display: flex; align-items: center; gap: 2px; } .adm-pager button:not(.jp-btn) { min-width: 28px; height: 28px; background: none; border: 1px solid transparent; border-radius: var(--jp-radius-sm); font: inherit; color: var(--jp-text); cursor: pointer; } .adm-pager button.is-active { background: var(--jp-accent); color: var(--jp-on-accent); } .adm-pager button:not(.is-active):not(.jp-btn):hover { border-color: var(--jp-border); }
 .adm-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--jp-space-2); counter-reset: s; } .adm-steps li { display: flex; align-items: center; gap: var(--jp-space-2); color: var(--jp-text-muted); flex: 1; } .adm-steps li:not(:last-child)::after { content: ""; flex: 1; height: 1px; background: var(--jp-border); margin: 0 var(--jp-space-2); }
 .adm-steps__n { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--jp-border); display: grid; place-items: center; font: 13px var(--jp-font-mono); flex: none; } .adm-steps .is-current { color: var(--jp-text); font-weight: 700; } .adm-steps .is-current .adm-steps__n { background: var(--jp-accent); border-color: var(--jp-accent); color: var(--jp-on-accent); } .adm-steps .is-done .adm-steps__n { background: var(--jp-ok-bg); border-color: var(--jp-ok); color: var(--jp-ok); }
-.adm-skel { display: inline-block; background: linear-gradient(90deg, var(--jp-surface), var(--jp-border), var(--jp-surface)); background-size: 200% 100%; animation: adm-shim 1.4s linear infinite; } @keyframes adm-shim { to { background-position: -200% 0; } }
+.adm-skel { display: inline-block; background: linear-gradient(90deg in oklch, var(--jp-surface), var(--jp-border), var(--jp-surface)); background-size: 200% 100%; animation: adm-shim 1.4s linear infinite; } @keyframes adm-shim { to { background-position: -200% 0; } }
 .adm-spin { display: inline-block; border: 2px solid var(--jp-border); border-top-color: var(--jp-accent); border-radius: 50%; animation: adm-rot .7s linear infinite; } @keyframes adm-rot { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .adm-skel, .adm-spin { animation: none; } }
 .adm-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--jp-space-2); padding: var(--jp-space-6) var(--jp-space-4); color: var(--jp-text-muted); } .adm-empty h3 { color: var(--jp-text); } .adm-empty svg { color: var(--jp-text-muted); }
@@ -34,7 +34,7 @@ dialog.adm-modal, dialog.adm-drawer { padding: 0; color: var(--jp-text); max-wid
 /* .adm-modal sets display:flex, which would otherwise show a closed <dialog> when it is rendered outside React */
 dialog.adm-modal:not([open]), dialog.adm-drawer:not([open]) { display: none; }
 dialog.adm-modal[open], dialog.adm-drawer[open] { display: flex; }
-dialog.adm-modal::backdrop, dialog.adm-drawer::backdrop { background: color-mix(in oklab, var(--jp-bg) 55%, transparent); backdrop-filter: blur(2px); }
+dialog.adm-modal::backdrop, dialog.adm-drawer::backdrop { background: color-mix(in oklch, var(--jp-bg) 55%, transparent); backdrop-filter: blur(2px); }
 dialog.adm-drawer { margin: 0; }
 /* a side drawer is as tall as the screen: a long body scrolls inside it and the footer stays in reach */
 dialog.adm-drawer--right, dialog.adm-drawer--left { block-size: 100dvh; max-block-size: 100dvh; } .adm-drawer .adm-modal__body { flex: 1 1 auto; min-block-size: 0; }

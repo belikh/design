@@ -34,7 +34,7 @@ export function suggestFg(fg: string, bg: string, target = 4.5): string | null {
 }
 export type Stop = { at: number; hex: string };
 export type GradientSpec = { kind: "linear" | "radial"; angle: number; stops: Stop[] };
-export const gradientCss = (g: GradientSpec): string => { const stops = [...g.stops].sort((a, b) => a.at - b.at).map((s) => `${s.hex} ${Math.round(s.at)}%`).join(", "); return g.kind === "radial" ? `radial-gradient(circle, ${stops})` : `linear-gradient(${Math.round(g.angle)}deg, ${stops})`; };
+export const gradientCss = (g: GradientSpec): string => { const stops = [...g.stops].sort((a, b) => a.at - b.at).map((s) => `${s.hex} ${Math.round(s.at)}%`).join(", "); return g.kind === "radial" ? `radial-gradient(circle in oklch, ${stops})` : `linear-gradient(${Math.round(g.angle)}deg in oklch, ${stops})`; };
 /** Evenly spaced tints and shades of a base colour (lightness ramp). */
 export function ramp(hex: string, steps = 9): string[] { const h = hexToHsl(hex); if (!h) return []; return Array.from({ length: steps }, (_, i) => hslToHex({ ...h, l: 95 - (90 * i) / (steps - 1) })); }
 export const harmonies = (hex: string): Record<string, string[]> => { const h = hexToHsl(hex); if (!h) return {}; const rot = (d: number) => hslToHex({ ...h, h: h.h + d }); return { Complementary: [hex, rot(180)], Triadic: [hex, rot(120), rot(240)], Analogous: [rot(-30), hex, rot(30)] }; };

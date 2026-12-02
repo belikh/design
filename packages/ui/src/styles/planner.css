@@ -18,7 +18,7 @@
 
 /* the current column carries the accent on its header; a muted column is quieter */
 .adm-planner thead th.is-now { color: var(--jp-accent); box-shadow: inset 0 2px 0 var(--jp-accent); } .adm-planner thead th.is-now small { color: var(--jp-accent); font-weight: 700; }
-.adm-planner td.is-muted, .adm-planner thead th.is-muted { background-image: linear-gradient(var(--jp-surface), var(--jp-surface)); }
+.adm-planner td.is-muted, .adm-planner thead th.is-muted { background-image: linear-gradient(in oklch, var(--jp-surface), var(--jp-surface)); }
 
 /* cells */
 .adm-planner td { min-inline-size: 7.5rem; } .adm-planner--compact td { min-inline-size: 3.25rem; }

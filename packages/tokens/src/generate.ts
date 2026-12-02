@@ -137,8 +137,8 @@ body {
 .jp-input--mono { font-family: var(--jp-font-mono); }
 .jp-select {
   appearance: none; padding-right: var(--jp-space-6); cursor: pointer;
-  background-image: linear-gradient(45deg, transparent 50%, var(--jp-text-muted) 50%),
-    linear-gradient(135deg, var(--jp-text-muted) 50%, transparent 50%);
+  background-image: linear-gradient(45deg in oklch, transparent 50%, var(--jp-text-muted) 50%),
+    linear-gradient(135deg in oklch, var(--jp-text-muted) 50%, transparent 50%);
   background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
   background-size: 5px 5px; background-repeat: no-repeat;
 }
@@ -173,6 +173,11 @@ body {
 .jp-feature { display: grid; grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr); gap: var(--jp-space-5); padding: var(--jp-space-5); align-items: start; }
 .jp-feature__art { max-inline-size: 6.5rem; overflow: hidden; }
 .jp-feature__art .jp-line { inline-size: 100%; }
+.jp-line path { stroke-width: clamp(1.25px, 0.085em, 2.5px); }
+:where(b, strong, th, h1, h2, h3, h4) .jp-line path { stroke-width: clamp(1.5px, 0.11em, 2.75px); }
+.jp-icon-swap { display: inline-grid; place-items: center; }
+.jp-icon-swap > * { grid-area: 1/1; transition: opacity var(--jp-dur-base) var(--jp-ease), filter var(--jp-dur-base) var(--jp-ease), transform var(--jp-dur-base) var(--jp-ease); }
+.jp-icon-swap > .is-out { opacity: 0; filter: blur(4px); transform: scale(0.92); }
 .jp-feature h3 { margin-block: 0 var(--jp-space-4); }
 .jp-feature p + p { margin-block-start: var(--jp-space-3); }
 .jp-feature__action { margin-block-start: var(--jp-space-4); }

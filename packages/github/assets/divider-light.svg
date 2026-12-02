@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="24" viewBox="0 0 1280 24" role="img" aria-labelledby="t d">
-<!-- Generated from jupiter.tokens.json (jupiter 1.9.1), light scheme. Do not edit by hand. -->
+<!-- Generated from jupiter.tokens.json (jupiter 1.9.2), light scheme. Do not edit by hand. -->
 <title id="t">Divider</title><desc id="d">Divider</desc>
 <style>
 .t{font-family:"SGI Text", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;font-weight:800}
@@ -11,9 +11,9 @@
 .halo{animation:pulse 4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.flow,.halo{animation:none}}
 </style>
-<path d="M0 12H1280" stroke="#d9d5cc" stroke-width="1"/>
-<path class="flow" d="M0 12H1280" stroke="#4b3fbf" stroke-width="1" stroke-dasharray="2 22"/>
-<rect x="608" y="4" width="64" height="16" fill="#faf9f7"/>
-<circle class="halo" cx="640" cy="12" r="9" fill="#4b3fbf"/><circle cx="640" cy="12" r="4" fill="#4b3fbf"/>
-<circle cx="618" cy="12" r="2" fill="#d9d5cc"/><circle cx="662" cy="12" r="2" fill="#d9d5cc"/>
+<path d="M0 12H1280" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
+<path class="flow" d="M0 12H1280" stroke="oklch(0.463 0.192 280.0)" stroke-width="1" stroke-dasharray="2 22"/>
+<rect x="608" y="4" width="64" height="16" fill="oklch(0.982 0.003 84.6)"/>
+<circle class="halo" cx="640" cy="12" r="9" fill="oklch(0.463 0.192 280.0)"/><circle cx="640" cy="12" r="4" fill="oklch(0.463 0.192 280.0)"/>
+<circle cx="618" cy="12" r="2" fill="rgb(0 0 0 / 0.12)"/><circle cx="662" cy="12" r="2" fill="rgb(0 0 0 / 0.12)"/>
 </svg>

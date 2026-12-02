@@ -131,7 +131,7 @@ export function InvoiceAgeing({ invoices, asOf, title = "Receivables ageing" }: 
       render={({ w, h, active, setActive, uid }) => {
         const max = Math.max(...b.map((x) => x.amount), 1), t = ticks(0, max, 4), y = lin(0, t.at(-1)!, h - M.b, M.t + 14), step = (w - M.l - M.r) / b.length;
         return <><Patterns id={uid} /><YAxis t={t} y={y} w={w} fmt={(v) => `${f1(v / 1000)}k`} />{b.map((x, i) => <g key={x.label} onPointerEnter={() => setActive(i)}>
-          <rect x={M.l + step * i + step * 0.18} y={y(x.amount)} width={step * 0.64} height={y(0) - y(x.amount)} fill={i === 4 ? patUrl(uid, 3) : `color-mix(in oklab, var(--jp-warn) ${i * 22}%, var(--adm-c1))`} stroke={i === 4 ? "var(--jp-danger)" : "var(--jp-text)"} strokeWidth={active === i ? 3 : 1} />
+          <rect x={M.l + step * i + step * 0.18} y={y(x.amount)} width={step * 0.64} height={y(0) - y(x.amount)} fill={i === 4 ? patUrl(uid, 3) : `color-mix(in oklch, var(--jp-warn) ${i * 22}%, var(--adm-c1))`} stroke={i === 4 ? "var(--jp-danger)" : "var(--jp-text)"} strokeWidth={active === i ? 3 : 1} />
           <text className="lab-ax lab-ax--strong" x={M.l + step * (i + 0.5)} y={y(x.amount) - 5} textAnchor="middle">{total ? Math.round((100 * x.amount) / total) : 0}%</text>
           <text className="lab-ax" x={M.l + step * (i + 0.5)} y={h - 8} textAnchor="middle">{x.label.replace(" days", "d")}</text></g>)}</>;
       }} />
