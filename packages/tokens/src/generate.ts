@@ -1,5 +1,5 @@
 // Generators: Tokens → every target. Pure functions, no DOM.
-import { contrastRatio, hexToRgb, mix } from "./contrast.ts";
+import { contrastRatio, hexToRgb, mix, parseColor, rgbToHex } from "./contrast.ts";
 import { generateGithubTheme } from "./github.ts";
 import { ROLE_LABELS, ROLE_ORDER, TYPE_NAMES, cssVarName, withDefaults, type ColorSet, type Tokens } from "./tokens.ts";
 
@@ -1321,9 +1321,12 @@ const firstFamily = (stack: string) => (stack.split(",")[0] ?? "").trim().replac
  * load with the `dark` option, or call \\jpscheme{dark}, to switch.
  */
 export function generateLatexSty(t: Tokens): string {
-  const hex = (h: string) => h.replace("#", "").toUpperCase();
+  const hex6 = (h: string) => {
+    const [r, g, b] = parseColor(h);
+    return rgbToHex([r, g, b]).replace("#", "").toUpperCase();
+  };
   const defs = (scheme: "light" | "dark") =>
-    ROLE_ORDER.map((r) => `\\definecolor{jp${scheme}${texName(r)}}{HTML}{${hex(t.color[scheme][r])}}`).join("\n");
+    ROLE_ORDER.map((r) => `\\definecolor{jp${scheme}${texName(r)}}{HTML}{${hex6(t.color[scheme][r])}}`).join("\n");
   const lets = ROLE_ORDER.map((r) => `    \\colorlet{jp${texName(r)}}{jp#1${texName(r)}}%`).join("\n");
   return `% Generated from jupiter.tokens.json (${t.name} ${t.version}). Do not edit by hand.
 \\NeedsTeXFormat{LaTeX2e}
