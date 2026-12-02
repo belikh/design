@@ -1,5 +1,5 @@
 // Generators: Tokens → every target. Pure functions, no DOM.
-import { hexToRgb, mix } from "./contrast.ts";
+import { contrastRatio, hexToRgb, mix } from "./contrast.ts";
 import { generateGithubTheme } from "./github.ts";
 import { ROLE_LABELS, ROLE_ORDER, TYPE_NAMES, cssVarName, withDefaults, type ColorSet, type Tokens } from "./tokens.ts";
 
@@ -322,23 +322,109 @@ export function generateFontsCSS(t: Tokens, fontBase = "fonts/"): string {
   return `${banner(t, "font faces")}${fontFaces(fontBase)}\n`;
 }
 
+function parseOklch(v: string): { l: number; c: number; h: number; a?: number } | null {
+  const m = v.trim().match(/^oklch\(\s*([0-9.]+%?)\s+([0-9.]+)\s+([0-9.]+)(?:\s*\/\s*([0-9.]+%?))?\s*\)$/i);
+  if (!m) return null;
+  const pct = (s: string) => (s.endsWith("%") ? parseFloat(s) / 100 : parseFloat(s));
+  return { l: pct(m[1]), c: parseFloat(m[2]), h: parseFloat(m[3]), a: m[4] ? pct(m[4]) : undefined };
+}
+function fmtOklch(l: number, c: number, h: number, a?: number): string {
+  const f = (n: number, d = 3) => (Math.round(n * 10 ** d) / 10 ** d).toFixed(d);
+  const ha = ((h % 360) + 360) % 360;
+  const base = `oklch(${f(l)} ${f(c)} ${f(ha, 1)})`;
+  return a === undefined ? base : `oklch(${f(l)} ${f(c)} ${f(ha, 1)} / ${f(a)})`;
+}
+function mixHue(base: number, accent: number, t: number): number {
+  let d = accent - base;
+  if (d > 180) d -= 360;
+  if (d < -180) d += 360;
+  return base + d * t;
+}
+
+/** Derive a full themed colour set from a brand accent, keeping semantic status roles stable. */
+function deriveBrandColors(base: ColorSet, preset: Partial<ColorSet>, scheme: "light" | "dark"): Partial<ColorSet> {
+  const accent = parseOklch(String(preset.accent ?? base.accent));
+  if (!accent) return preset;
+  const h = accent.h;
+  const out: Partial<ColorSet> = {};
+  if (scheme === "light") {
+    out.bg = fmtOklch(0.985, 0.010, h);
+    out.surface = fmtOklch(0.965, 0.016, h);
+    out.surfaceRaised = fmtOklch(0.995, 0.006, h);
+    out.border = `oklch(0.560 0.030 ${h.toFixed(1)} / 0.18)`;
+    out.text = fmtOklch(0.220, 0.020, mixHue(277.8, h, 0.35));
+    out.textMuted = fmtOklch(0.460, 0.035, mixHue(271.0, h, 0.45));
+    out.okBg = fmtOklch(0.955, 0.020, mixHue(152.2, h, 0.15));
+    out.warnBg = fmtOklch(0.955, 0.028, mixHue(86.3, h, 0.15));
+    out.dangerBg = fmtOklch(0.945, 0.022, mixHue(23.6, h, 0.10));
+    out.infoBg = fmtOklch(0.950, 0.020, mixHue(207.6, h, 0.15));
+  } else {
+    out.bg = fmtOklch(0.175, 0.020, h);
+    out.surface = fmtOklch(0.225, 0.026, h);
+    out.surfaceRaised = fmtOklch(0.275, 0.030, h);
+    out.border = `oklch(0.780 0.030 ${h.toFixed(1)} / 0.16)`;
+    out.text = fmtOklch(0.920, 0.012, mixHue(88.6, h, 0.25));
+    out.textMuted = fmtOklch(0.720, 0.030, mixHue(267.7, h, 0.35));
+    out.okBg = fmtOklch(0.265, 0.035, mixHue(156.4, h, 0.15));
+    out.warnBg = fmtOklch(0.275, 0.032, mixHue(83.4, h, 0.15));
+    out.dangerBg = fmtOklch(0.255, 0.040, mixHue(12.9, h, 0.10));
+    out.infoBg = fmtOklch(0.270, 0.030, mixHue(214.3, h, 0.15));
+  }
+  // explicit preset overrides win
+  for (const [k, v] of Object.entries(preset)) if (v !== undefined) (out as Record<string, string>)[k] = v as string;
+
+  // keep key pairs readable when a preset accent is too light/dark for its scheme
+  const clampL = (color: string, against: string, min: number, dir: -1 | 1) => {
+    const p = parseOklch(color); if (!p) return color;
+    const tryDir = (d: -1 | 1) => {
+      let l = p.l;
+      for (let i = 0; i < 60 && contrastRatio(fmtOklch(l, p.c, p.h, p.a), against) < min; i++) l += d * 0.01;
+      l = Math.max(0, Math.min(1, l));
+      return { l, c: contrastRatio(fmtOklch(l, p.c, p.h, p.a), against) };
+    };
+    const a = tryDir(dir);
+    const b = a.c >= min ? a : tryDir(dir === 1 ? -1 : 1);
+    let best = a.c >= b.c ? a : b;
+    let c = p.c;
+    for (let i = 0; i < 40 && best.c < min && c > 0; i++) {
+      c = Math.max(0, c - 0.01);
+      const r = contrastRatio(fmtOklch(best.l, c, p.h, p.a), against);
+      if (r > best.c) best = { l: best.l, c: r };
+      if (r >= min) return fmtOklch(best.l, c, p.h, p.a);
+    }
+    return fmtOklch(best.l, c, p.h, p.a);
+  };
+  const bg = String(out.bg ?? base.bg);
+  const accentV = String(out.accent ?? base.accent);
+  const onAccentV = String(out.onAccent ?? base.onAccent);
+  let adjAccent = clampL(accentV, bg, 3, scheme === "light" ? -1 : 1);
+  out.accent = adjAccent;
+  out.onAccent = clampL(onAccentV, adjAccent, 4.5, scheme === "light" ? 1 : -1);
+  if (contrastRatio(String(out.onAccent), String(out.accent)) < 4.5) {
+    adjAccent = clampL(String(out.accent), bg, 4.5, scheme === "light" ? -1 : 1);
+    out.accent = adjAccent;
+    out.onAccent = clampL(onAccentV, adjAccent, 4.5, scheme === "light" ? 1 : -1);
+  }
+  return out;
+}
+
 function brandVars(t: Tokens): string {
   const b = t.brand ?? {};
   const names = Object.keys(b);
   if (!names.length) return "";
   const pal = (n: string, indent = "  ") => (b[n].palette ?? []).map((c, i) => `${indent}--jp-brand-${i + 1}: ${c};`).join("\n");
   const light = names.map((n) => {
-    const v = colorVars({ ...t.color.light, ...b[n].light } as ColorSet, "  ");
+    const v = colorVars({ ...t.color.light, ...deriveBrandColors(t.color.light, b[n].light, "light") } as ColorSet, "  ");
     const p = pal(n);
     return `[data-brand="${n}"],\n[data-theme="light"][data-brand="${n}"] {\n${v}${p ? "\n" + p : ""}\n  color-scheme: light;\n}`;
   }).join("\n");
   const darkMedia = names.map((n) => {
-    const v = colorVars({ ...t.color.dark, ...b[n].dark } as ColorSet, "    ");
+    const v = colorVars({ ...t.color.dark, ...deriveBrandColors(t.color.dark, b[n].dark, "dark") } as ColorSet, "    ");
     const p = pal(n, "    ");
     return `  :root:not([data-theme="light"])[data-brand="${n}"] {\n${v}${p ? "\n" + p : ""}\n    color-scheme: dark;\n  }`;
   }).join("\n");
   const dark = names.map((n) => {
-    const v = colorVars({ ...t.color.dark, ...b[n].dark } as ColorSet, "  ");
+    const v = colorVars({ ...t.color.dark, ...deriveBrandColors(t.color.dark, b[n].dark, "dark") } as ColorSet, "  ");
     const p = pal(n);
     return `[data-theme="dark"][data-brand="${n}"] {\n${v}${p ? "\n" + p : ""}\n  color-scheme: dark;\n}`;
   }).join("\n");
