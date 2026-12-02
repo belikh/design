@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import "./views.css";
 import { PageHeader, Panel, Badge, Btn, Avatar, Tabs, Menu, Modal, EmptyState, ConfirmDelete, Alert, Dot, type Status } from "@belikh/jupiter-ui/kit.tsx";
 import { DiffViewer } from "@belikh/jupiter-ui/extra.tsx";
@@ -90,7 +90,7 @@ export function Duplicates() {
       {groups.length === 0 ? <EmptyState spot="done" title="No duplicates found">{dismissed.length ? `${dismissed.length} dismissed.` : "Lower the threshold to see weaker matches."}{dismissed.length > 0 && <> <button className="adm-link" onClick={() => setDismissed([])}>Show dismissed</button></>}</EmptyState>
         : <div className="adm-stack">{groups.map((g) => { const key = [...g.ids].sort().join("|"); const cs = g.ids.map((id) => ws.contacts.find((c) => c.id === id)!).filter(Boolean); const pid = prim[key] ?? cs[0].id; return (
           <Panel key={key} title={`${cs.length} possible duplicates · ${Math.round(g.score * 100)}% match`} actions={<div className="adm-row">{g.reasons.map((r) => <Badge key={r} s="info">{r}</Badge>)}<Btn sm variant="ghost" onClick={() => setDismissed([...dismissed, key])}>Not duplicates</Btn><Btn sm variant="primary" onClick={() => merge(g.ids, pid)}>Merge into selected</Btn></div>}>
-            <div className="vw-dup">{cs.map((c) => <div key={c.id} className={`vw-dup__card ${pid === c.id ? "is-primary" : ""}`}><Radio name={key} value={c.id} current={pid} onChange={(v) => setPrim({ ...prim, [key]: v })} label={<b>Keep this one</b>} /><dl className="adm-dl" style={{ gridTemplateColumns: "70px 1fr", marginTop: 8, fontSize: "var(--jp-fs-sm)" }}>{FIELDS.map((k) => { const differs = cs.some((o) => (o[k] ?? "") !== (c[k] ?? "")); return <><dt key={`${k}d`}>{k}</dt><dd key={k}>{differs ? <span className="vw-diffcell">{c[k] || "—"}</span> : (c[k] || "—")}</dd></>; })}</dl></div>)}</div></Panel>); })}</div>}
+            <div className="vw-dup">{cs.map((c) => <div key={c.id} className={`vw-dup__card ${pid === c.id ? "is-primary" : ""}`}><Radio name={key} value={c.id} current={pid} onChange={(v) => setPrim({ ...prim, [key]: v })} label={<b>Keep this one</b>} /><dl className="adm-dl" style={{ gridTemplateColumns: "70px 1fr", marginTop: 8, fontSize: "var(--jp-fs-sm)" }}>{FIELDS.map((k) => { const differs = cs.some((o) => (o[k] ?? "") !== (c[k] ?? "")); return <Fragment key={k}><dt>{k}</dt><dd>{differs ? <span className="vw-diffcell">{c[k] || "—"}</span> : (c[k] || "—")}</dd></Fragment>; })}</dl></div>)}</div></Panel>); })}</div>}
     </>
   );
 }

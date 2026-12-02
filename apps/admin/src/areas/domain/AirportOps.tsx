@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import "./domain.css";
 import { PageHeader, Panel, Badge, Btn, Tabs, Alert, Dot } from "@belikh/jupiter-ui/kit.tsx";
 import { StatTile, BarChart, LineChart } from "@belikh/jupiter-ui/Charts.tsx";
@@ -25,7 +25,7 @@ export function AirportOps() {
         <Panel title="Daily test log" flush><div className="dm-table-wrap"><table className="jp-table"><thead><tr><th>Equipment</th><th>Lane</th><th>Last test</th><th>Frequency</th><th>Status</th><th /></tr></thead><tbody>{equip.map((e) => { const s = testState(e); return <tr key={e.id}><td><b>{e.name}</b><div className="jp-muted">{e.type}</div></td><td>{e.lane}</td><td className="dm-num">{new Date(e.lastTest).toLocaleString("en-AU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</td><td>every {e.every} h</td><td><Badge s={s.state === "ok" ? "ok" : s.state === "due-soon" ? "warn" : "danger"}>{s.state}</Badge> <span className="jp-muted">{s.hoursLeft >= 0 ? `${s.hoursLeft.toFixed(1)} h left` : `${(-s.hoursLeft).toFixed(1)} h late`}</span></td><td style={{ textAlign: "right" }}><Btn sm onClick={() => test(e.id, "pass")}>Log pass</Btn> <Btn sm variant="ghost" onClick={() => test(e.id, "fail")}>Log fail</Btn></td></tr>; })}</tbody></table></div></Panel></div>}
       {tab === "roster" && <div className="adm-section adm-stack">{g.length > 0 && <Alert s="warn" title={`${g.length} hour${g.length > 1 ? "s" : ""} below the staffing requirement`}>{g.map((x) => `${hh(x.hour)} (${x.have}/${x.need})`).join(", ")}</Alert>}
         <Panel title="Coverage by hour" flush><div className="dm-roster" style={{ gridTemplateColumns: `130px repeat(${HOURS.length}, minmax(34px, 1fr))` }}><div className="is-h">Shift</div>{HOURS.map((h) => <div key={h} className="is-h">{h}</div>)}
-          {ROSTER.map((s) => <><div key={s.id}>{s.name}<div className="jp-muted" style={{ fontSize: "var(--jp-fs-xs)" }}>{s.lane}{s.role === "supervisor" ? " · sup" : ""}</div></div>{HOURS.map((h) => <div key={`${s.id}${h}`} className={h >= s.start && h < s.end ? "is-on" : ""} />)}</>)}
+          {ROSTER.map((s) => <Fragment key={s.id}><div>{s.name}<div className="jp-muted" style={{ fontSize: "var(--jp-fs-xs)" }}>{s.lane}{s.role === "supervisor" ? " · sup" : ""}</div></div>{HOURS.map((h) => <div key={`${s.id}${h}`} className={h >= s.start && h < s.end ? "is-on" : ""} />)}</Fragment>)}
           <div className="is-h">Have / need</div>{HOURS.map((h) => { const have = coverageAt(h, ROSTER), need = requiredAt(h, lanes); return <div key={h} className={have < need ? "is-gap" : "is-ok"} title={`${hh(h)}: ${have} of ${need}`}>{have}/{need}</div>; })}</div></Panel></div>}
     </>
   );

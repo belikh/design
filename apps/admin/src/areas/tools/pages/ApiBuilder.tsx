@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { PageHeader, Panel, Btn, Badge, Tabs, Alert, Spinner, EmptyState } from "@belikh/jupiter-ui/kit.tsx";
 import { Select, TextInput, TextArea, Checkbox } from "@belikh/jupiter-ui/inputs.tsx";
 import { usePrefs } from "@belikh/jupiter-ui/store.tsx";
@@ -48,7 +48,7 @@ export function ApiBuilder() {
             <div className="adm-row" style={{ gap: 18 }}><span className="pt-status"><Badge s={tone(res.status)}>{res.status} {res.statusText}</Badge></span><span className="jp-muted adm-num">{res.timeMs} ms</span><span className="jp-muted adm-num">{res.size} B</span></div>
             <Tabs value={rtab} onChange={setRtab} tabs={[{ id: "body", label: "Body" }, { id: "headers", label: "Headers", count: Object.keys(res.headers).length }, { id: "raw", label: "Raw" }]} />
             {rtab === "body" && <><TextInput value={filter} onChange={setFilter} placeholder="Filter with JSONPath, e.g. $.data[*].customer" aria-label="JSONPath filter" prefix={<Icon name="filter" size={14} />} />{filtered?.err && <span className="adm-err">{filtered.err}</span>}{filtered?.ok ? <div className="pt-out">{filtered.ok.length ? filtered.ok.map((h, i) => <div key={i}><span>{i}</span><pre>{JSON.stringify(h.value, null, 2)}</pre></div>) : <div><span>—</span><pre>No matches</pre></div>}</div> : <pre className="pt-pre">{pretty || "(empty body)"}</pre>}</>}
-            {rtab === "headers" && <dl className="adm-dl" style={{ gridTemplateColumns: "200px 1fr" }}>{Object.entries(res.headers).map(([k, v]) => <><dt key={k}>{k}</dt><dd key={k + "v"} className="adm-num">{v}</dd></>)}</dl>}
+            {rtab === "headers" && <dl className="adm-dl" style={{ gridTemplateColumns: "200px 1fr" }}>{Object.entries(res.headers).map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd className="adm-num">{v}</dd></Fragment>)}</dl>}
             {rtab === "raw" && <pre className="pt-pre">{`HTTP/1.1 ${res.status} ${res.statusText}\n${Object.entries(res.headers).map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${res.body}`}</pre>}
           </div>)}
       </Panel>

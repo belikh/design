@@ -334,7 +334,7 @@ export function EmptyState({ spot = "koala", title, children, action }: { spot?:
     <div className="adm-empty">
       <Spot name={spot} size={140} />
       <h3>{title}</h3>
-      {children && <p className="jp-muted">{children}</p>}
+      {children && <div className="jp-muted">{children}</div>}
       {action}
     </div>
   );

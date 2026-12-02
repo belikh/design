@@ -8,6 +8,13 @@
 - A side Drawer is never taller than the screen: a long body scrolls inside it and the footer buttons stay in reach (they were pushed below the viewport)
 - Touch mode ships in @belikh/jupiter-ui: `styles/touch.css` (44px targets under `data-touch="true"`) and `touch.ts` (`initTouchMode` turns it on for a phone or a tablet unless the person chose otherwise)
 
+## 1.9.2
+- Fix runtime edge cases in `@belikh/jupiter-ui`: validate `PrefsProvider` URL/storage preferences with safe fallbacks, clear toast timers on unmount, guard `Funnel` and `Scatter` against empty or zero inputs, and fix `Heatmap` ARIA table structure
+- Fix client-side navigation in the admin shell user menu and resolve 12 ineffective dynamic imports so route chunks code-split cleanly
+- Fix React duplicate-key, unkeyed-fragment, and invalid DOM-nesting warnings across `Charts`, `EmptyState`, and admin pages
+- Export `./email-letter.html` from `@belikh/jupiter-tokens` and include `jupiter-email-letter.html` in release assets
+- Harden `publish-packages.mjs`, `e2e.mjs`, and `visual.mjs` (fail-fast auth, temp cleanup, server cleanup on error); enable shared Vitest worker mode and burn down style and a11y baselines
+
 ## 1.5.7
 - The shell's main area contains its absolutely placed children, so hidden screen-reader text in a long page no longer makes the page behind it scroll into blank space on phones
 

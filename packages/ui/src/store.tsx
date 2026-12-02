@@ -25,13 +25,20 @@ const subscribeOs = (cb: () => void) => { const m = osQuery(); m.addEventListene
 const osDark = () => osQuery().matches;
 const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const write = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } };
+const pick = <T extends string>(v: string | null, valid: readonly T[], fallback: T): T => (v && (valid as readonly string[]).includes(v) ? (v as T) : fallback);
+const THEMES = ["auto", "light", "dark"] as const;
+const DENSITIES = ["comfortable", "compact"] as const;
+const COMMITS = ["blur", "explicit"] as const;
+const CONTRASTS = ["normal", "high"] as const;
+const LANG_CODES = LANGS.map((l) => l.code);
 
 export function PrefsProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeS] = useState<Theme>(() => (new URLSearchParams(location.search).get("theme") as Theme) || (read("jp-theme") as Theme) || "auto");
-  const [density, setDensityS] = useState<Density>(() => (read("jp-density") as Density) || "comfortable");
-  const [editCommit, setEditCommitS] = useState<"blur" | "explicit">(() => (read("jp-edit-commit") as "blur" | "explicit") || "blur");
-  const [contrast, setContrastS] = useState<"normal" | "high">(() => (read("jp-contrast") as "normal" | "high") || "normal");
-  const [lang, setLangS] = useState<Lang>(() => (new URLSearchParams(location.search).get("lang") as Lang) || (read("jp-lang") as Lang) || "en");
+  const params = new URLSearchParams(location.search);
+  const [theme, setThemeS] = useState<Theme>(() => pick(params.get("theme") ?? read("jp-theme"), THEMES, "auto"));
+  const [density, setDensityS] = useState<Density>(() => pick(read("jp-density"), DENSITIES, "comfortable"));
+  const [editCommit, setEditCommitS] = useState<"blur" | "explicit">(() => pick(read("jp-edit-commit"), COMMITS, "blur"));
+  const [contrast, setContrastS] = useState<"normal" | "high">(() => pick(read("jp-contrast"), CONTRASTS, "normal"));
+  const [lang, setLangS] = useState<Lang>(() => pick(params.get("lang") ?? read("jp-lang"), LANG_CODES, "en"));
   const osIsDark = useSyncExternalStore(subscribeOs, osDark, () => false);
   const resolvedTheme: "light" | "dark" = theme === "auto" ? (osIsDark ? "dark" : "light") : theme;
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -41,7 +48,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     if (theme === "auto") el.removeAttribute("data-theme"); else el.setAttribute("data-theme", theme);
     if (density === "compact") el.setAttribute("data-density", "compact"); else el.removeAttribute("data-density");
     if (contrast === "high") el.setAttribute("data-contrast", "high"); else el.removeAttribute("data-contrast");
-    const L = LANGS.find((x) => x.code === lang)!; el.setAttribute("lang", L.code); el.setAttribute("dir", L.dir);
+    const L = LANGS.find((x) => x.code === lang) ?? LANGS[0]; el.setAttribute("lang", L.code); el.setAttribute("dir", L.dir);
   }, [theme, density, contrast, lang]);
 
   const setTheme = useCallback((t: Theme) => { setThemeS(t); write("jp-theme", t); }, []);
@@ -51,6 +58,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   const setLang = useCallback((l: Lang) => { setLangS(l); write("jp-lang", l); }, []);
   const t = useCallback((x: string) => tr(lang, x), [lang]);
   const timers = useRef(new Map<number, ReturnType<typeof setTimeout>>());
+  useEffect(() => () => { timers.current.forEach(clearTimeout); timers.current.clear(); }, []);
   const dismiss = useCallback((id: number) => { clearTimeout(timers.current.get(id)); timers.current.delete(id); setToasts((x) => x.filter((y) => y.id !== id)); }, []);
   /** Identical toasts fold into one with a count; errors stay until dismissed; at most 5 are shown (oldest non-error goes first). */
   const toast = useCallback((t: Omit<Toast, "id">) => {

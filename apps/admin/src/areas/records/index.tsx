@@ -1,9 +1,13 @@
 import type { AreaRoute } from "../registry.ts";
-import { Onboarding } from "./misc.tsx";
-import { Billing, Quotas, Integrations } from "./platform.tsx";
-import { Retention, Maintenance } from "./lifecycle.tsx";
-import { Team, Sessions } from "./access.tsx";
 import { lazy } from "react";
+const Onboarding = lazy(() => import("./misc.tsx").then((m) => ({ default: m.Onboarding })));
+const Billing = lazy(() => import("./platform.tsx").then((m) => ({ default: m.Billing })));
+const Quotas = lazy(() => import("./platform.tsx").then((m) => ({ default: m.Quotas })));
+const Integrations = lazy(() => import("./platform.tsx").then((m) => ({ default: m.Integrations })));
+const Retention = lazy(() => import("./lifecycle.tsx").then((m) => ({ default: m.Retention })));
+const Maintenance = lazy(() => import("./lifecycle.tsx").then((m) => ({ default: m.Maintenance })));
+const Team = lazy(() => import("./access.tsx").then((m) => ({ default: m.Team })));
+const Sessions = lazy(() => import("./access.tsx").then((m) => ({ default: m.Sessions })));
 const SplitView = lazy(() => import("./misc.tsx").then((m) => ({ default: m.SplitView })));
 const BulkEdit = lazy(() => import("./misc.tsx").then((m) => ({ default: m.BulkEdit })));
 const ApiKeys = lazy(() => import("./platform.tsx").then((m) => ({ default: m.ApiKeys })));

@@ -57,7 +57,7 @@ function grid({ w, h, bpp, px }) {
 const diff = (a, b) => { const A = Buffer.from(a, "base64"), B = Buffer.from(b, "base64"); let t = 0, m = 0; for (let i = 0; i < A.length; i++) { const d = Math.abs(A[i] - B[i]); t += d; m = Math.max(m, d); } return { mean: t / A.length, max: m }; };
 
 async function waitFor(url) { for (let i = 0; i < 120; i++) { try { if ((await fetch(url)).ok) return; } catch { /* not up yet */ } await new Promise((r) => setTimeout(r, 500)); } throw new Error("dev server did not start"); }
-const exe = CHROMIUM.startsWith("/") ? CHROMIUM : execFileSync("sh", ["-c", `command -v ${CHROMIUM}`]).toString().trim();
+const exe = CHROMIUM.startsWith("/") ? CHROMIUM : execFileSync("which", [CHROMIUM]).toString().trim();
 /** One browser context per density (jp-density in localStorage is how the app reads it); theme comes from ?theme=. */
 async function shoot(ctx, base, path, theme, file) {
   const page = await ctx.newPage();

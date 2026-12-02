@@ -9,7 +9,7 @@ version="$(node -p "require('$tok/package.json').version")"
 
 # 1. generated outputs (web css, email, terminal, kiosk, mobile, latex colours, tokens json, api names)
 for f in jupiter.css jupiter-tokens.css jupiter-components.css jupiter-fonts.css jupiter-tailwind.css jupiter-kiosk.css \
-         jupiter-email.html jupiter-terminal.sh jupiter.Xresources jupiter.mobile.json jupiter-tokens.sty jupiter_theme.go jupiter_theme.rs jupiter.slint jupiter-esphome.yaml jupiter-github.json jupiter-gtk-light.css jupiter-gtk-dark.css jupiter-gtk-widgets.css \
+         jupiter-email.html jupiter-email-letter.html jupiter-terminal.sh jupiter.Xresources jupiter.mobile.json jupiter-tokens.sty jupiter_theme.go jupiter_theme.rs jupiter.slint jupiter-esphome.yaml jupiter-github.json jupiter-gtk-light.css jupiter-gtk-dark.css jupiter-gtk-widgets.css \
          Jupiter.qml JupiterLight.colors JupiterDark.colors names.json; do
   cp "$tok/dist/$f" "$out/$f"
 done

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { PageHeader, Panel, Btn, Badge, Drawer, Alert } from "@belikh/jupiter-ui/kit.tsx";
 import { Switch } from "@belikh/jupiter-ui/inputs.tsx";
 import { LineChart, ProgressBar } from "@belikh/jupiter-ui/Charts.tsx";
@@ -28,7 +28,7 @@ export function JobQueue() {
           <div className="pt-q__counts">{(["waiting", "active", "delayed", "failed", "completed"] as const).map((k) => <span key={k}><b>{c[k]}</b>{k}</span>)}</div><span className="jp-muted" style={{ fontSize: "var(--jp-fs-xs)" }}>concurrency {q.concurrency}{q.paused ? " · paused" : ""}</span></div>); })}</div>
       <div className="adm-grid adm-grid--21" style={{ marginTop: 16 }}>
         <Panel title="Throughput (last 60 ticks)"><LineChart height={170} labels={s.history.map((h) => String(h.tick))} series={[{ name: "Completed", data: s.history.map((h) => h.completed) }, { name: "Failed", data: s.history.map((h) => h.failed), color: "var(--jp-danger)" }]} title="Throughput" yFmt={(v) => String(Math.round(v * 10) / 10)} zoomable={false} /></Panel>
-        <Panel title="Totals"><dl className="adm-dl" style={{ gridTemplateColumns: "100px 1fr" }}>{(["waiting", "active", "delayed", "failed", "completed"] as const).map((k) => <><dt key={k}>{k}</dt><dd key={k + "v"}><b className="adm-num">{total[k]}</b></dd></>)}</dl></Panel>
+        <Panel title="Totals"><dl className="adm-dl" style={{ gridTemplateColumns: "100px 1fr" }}>{(["waiting", "active", "delayed", "failed", "completed"] as const).map((k) => <Fragment key={k}><dt>{k}</dt><dd><b className="adm-num">{total[k]}</b></dd></Fragment>)}</dl></Panel>
       </div>
       <Panel title="Jobs" className="adm-section" flush>
         <DataTable<Row> rows={rows} cols={cols} selectable={false} pageSize={8} exportName="jobs" facet={{ key: "state", label: "State", options: (["waiting", "active", "delayed", "failed", "completed"] as const).map((v) => ({ value: v })) }}

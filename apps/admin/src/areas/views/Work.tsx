@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import "./views.css";
 import { PageHeader, Panel, Badge, Btn, Avatar, Tabs, Menu, Modal, Drawer, EmptyState, Alert, type Status } from "@belikh/jupiter-ui/kit.tsx";
 import { ProgressBar, StatTile } from "@belikh/jupiter-ui/Charts.tsx";
@@ -117,12 +117,12 @@ export function Backlog() {
   return (
     <>
       <PageHeader title="Backlog" crumbs={["Views", "Backlog"]} desc="Rank by dragging the grip, or focus a row and press Alt+↑ / Alt+↓. Everything above the line fits the sprint." actions={<div style={{ width: 200 }}><Segmented label="Sprint capacity" value={String(cap)} onChange={(v) => setCap(Number(v))} options={[{ value: "8", label: "8 pts" }, { value: "12", label: "12 pts" }, { value: "20", label: "20 pts" }]} /></div>} />
-      <Panel flush><ul className="adm-list vw-backlog">{items.map((it, i) => (<>
+      <Panel flush><ul className="adm-list vw-backlog">{items.map((it, i) => (<Fragment key={it.id}>
         {i === cut && <li key={`cut${i}`} style={{ padding: "4px 16px", background: "var(--jp-surface)", color: "var(--jp-text-muted)", fontSize: "var(--jp-fs-xs)" }}>— sprint line: {cap} pts capacity —</li>}
-        <li key={it.id} className={`${drag === i ? "is-drag" : ""} ${over === i ? "is-over" : ""}`} draggable onDragStart={() => setDrag(i)} onDragOver={(e) => { e.preventDefault(); setOver(i); }} onDragLeave={() => setOver(null)} onDrop={() => { if (drag !== null) mv(drag, i); setDrag(null); setOver(null); }} onDragEnd={() => { setDrag(null); setOver(null); }} tabIndex={0} onKeyDown={(e) => onKey(e, i)} aria-label={`${i + 1}. ${it.title}, ${it.pts} points`} style={{ opacity: cut >= 0 && i >= cut ? 0.7 : 1 }}>
+        <li className={`${drag === i ? "is-drag" : ""} ${over === i ? "is-over" : ""}`} draggable onDragStart={() => setDrag(i)} onDragOver={(e) => { e.preventDefault(); setOver(i); }} onDragLeave={() => setOver(null)} onDrop={() => { if (drag !== null) mv(drag, i); setDrag(null); setOver(null); }} onDragEnd={() => { setDrag(null); setOver(null); }} tabIndex={0} onKeyDown={(e) => onKey(e, i)} aria-label={`${i + 1}. ${it.title}, ${it.pts} points`} style={{ opacity: cut >= 0 && i >= cut ? 0.7 : 1 }}>
           <span className="vw-grip" aria-hidden>⠿</span><b className="adm-num" style={{ width: 24 }}>{i + 1}</b><span style={{ flex: 1 }}>{it.title}</span><Badge>{it.tag}</Badge><Badge pill>{it.pts} pt</Badge>
           <Btn sm variant="ghost" aria-label={`Move ${it.title} up`} disabled={i === 0} onClick={() => mv(i, i - 1)}>↑</Btn><Btn sm variant="ghost" aria-label={`Move ${it.title} down`} disabled={i === items.length - 1} onClick={() => mv(i, i + 1)}>↓</Btn><Btn sm variant="ghost" onClick={() => mv(i, 0)}>Top</Btn>
-          <button className="adm-x" aria-label={`Remove ${it.title}`} onClick={() => { const old = items; setItems(items.filter((x) => x.id !== it.id)); toast({ kind: "warn", title: "Removed from backlog", undo: () => setItems(old) }); }}>×</button></li></>))}</ul></Panel>
+          <button className="adm-x" aria-label={`Remove ${it.title}`} onClick={() => { const old = items; setItems(items.filter((x) => x.id !== it.id)); toast({ kind: "warn", title: "Removed from backlog", undo: () => setItems(old) }); }}>×</button></li></Fragment>))}</ul></Panel>
       <form className="adm-row" style={{ marginTop: 12 }} onSubmit={(e) => { e.preventDefault(); if (text.trim()) { setItems((x) => [...x, { id: `b${Date.now()}`, title: text.trim(), pts: 3, tag: "new" }]); setText(""); } }}><div style={{ width: 340 }}><TextInput value={text} onChange={setText} placeholder="Add an item to the bottom…" aria-label="New backlog item" /></div><Btn type="submit">Add</Btn><span className="jp-muted adm-num">{items.reduce((a, i) => a + i.pts, 0)} pts total</span></form>
     </>
   );

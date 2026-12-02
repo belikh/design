@@ -27,5 +27,5 @@ const layers = () => ({
 export default defineConfig({
   plugins: [react(), fonts(), layers()],
   server: { port: 3000, strictPort: true },
-  test: { environment: "jsdom", setupFiles: ["./src/test/setup.ts"], css: false, include: ["src/**/*.test.{ts,tsx}"], testTimeout: 15000 },
+  test: { environment: "jsdom", isolate: false, setupFiles: ["./src/test/setup.ts"], css: false, include: ["src/**/*.test.{ts,tsx}"], testTimeout: 15000 },
 });

@@ -58,7 +58,7 @@ export function EspWidgets() {
           <div style={{ minWidth: 300 }}><div className="jp-label">Preset</div><Select value={displayId} onChange={(v) => { setDisplayId(v); setOverride(null); }} aria-label="Display preset" options={DISPLAYS.map((x) => ({ value: x.id, label: x.label }))} /></div>
           <div><div className="jp-label">Palette</div><Segmented label="Palette" value={palette} onChange={(v) => setOverride(v)} options={(Object.keys(PALETTE_LABEL) as PaletteId[]).map((p) => ({ value: p, label: PALETTE_LABEL[p] }))} /></div>
           <div><div className="jp-label">Zoom</div><Segmented label="Zoom" value={String(zoom) as "1" | "2" | "3"} onChange={(v) => setZoom(Number(v) as 1 | 2 | 3)} options={[{ value: "1", label: "1×" }, { value: "2", label: "2×" }, { value: "3", label: "3×" }]} /></div>
-          <div className="esp-inks" aria-label="Legal inks">{LEGAL[palette].map((c) => <span key={c} className="esp-ink"><i style={{ background: c }} />{c}</span>)}</div>
+          <div className="esp-inks" aria-label="Legal inks">{LEGAL[palette].map((c, i) => <span key={`${c}-${i}`} className="esp-ink"><i style={{ background: c }} />{c}</span>)}</div>
         </div>
         <p className="jp-muted" style={{ marginTop: 8 }}>{palette === "colour" ? "Full colour: inks come from the Jupiter tokens (dark scheme)." : palette === "mono" ? "1-bit: warn is drawn as a hatched fill, everything else is on/off." : "E-paper: paper is white, ink is black; danger is red" + (palette === "epaper4" ? ", warn is yellow." : ", warn shares red with danger.")} Colours are matched to what the panel can physically show.</p>
       </Panel>

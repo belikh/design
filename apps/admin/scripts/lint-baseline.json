@@ -55,12 +55,8 @@
  "src/pages/WhKiosk.tsx": {
   "px-font-size": 1
  },
- "src/styles/a11y.css": {
-  "hex-colour": 2
- },
  "src/warehouse/wh.css": {
-  "px-font-size": 5,
-  "physical-property": 5
+  "px-font-size": 2
  },
  "../../packages/ui/src/dataTable.css": {
   "literal-constant": 2

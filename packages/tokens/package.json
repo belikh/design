@@ -1,6 +1,6 @@
 {
   "name": "@belikh/jupiter-tokens",
-  "version": "1.9.1",
+  "version": "1.9.2",
   "description": "Jupiter design tokens: one JSON source, generated CSS, email, terminal, kiosk and mobile outputs.",
   "type": "module",
   "license": "UNLICENSED",
@@ -18,6 +18,7 @@
     "./jupiter.css": "./dist/jupiter.css",
     "./kiosk.css": "./dist/jupiter-kiosk.css",
     "./email.html": "./dist/jupiter-email.html",
+    "./email-letter.html": "./dist/jupiter-email-letter.html",
     "./terminal.sh": "./dist/jupiter-terminal.sh",
     "./Xresources": "./dist/jupiter.Xresources",
     "./mobile.json": "./dist/jupiter.mobile.json",

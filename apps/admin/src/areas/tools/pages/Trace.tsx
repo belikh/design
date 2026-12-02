@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { PageHeader, Panel, Badge, Tabs } from "@belikh/jupiter-ui/kit.tsx";
 import { Select, Switch } from "@belikh/jupiter-ui/inputs.tsx";
 import { C, ProgressBar } from "@belikh/jupiter-ui/Charts.tsx";
@@ -27,7 +27,7 @@ export function Trace() {
         <div className="adm-stack">
           <Panel title={`${cur.service} · ${cur.name}`} actions={<Badge s={cur.status === "ok" ? "ok" : "danger"}>{cur.status}</Badge>}>
             <Tabs value={tab} onChange={setTab} tabs={[{ id: "attrs", label: "Attributes" }, { id: "timing", label: "Timing" }]} />
-            {tab === "attrs" ? <dl className="adm-dl" style={{ gridTemplateColumns: "90px 1fr", marginTop: 8 }}>{Object.entries(cur.attrs).length ? Object.entries(cur.attrs).map(([k, v]) => <><dt key={k}>{k}</dt><dd key={k + "v"} className="adm-num" style={{ wordBreak: "break-all" }}>{String(v)}</dd></>) : <><dt>—</dt><dd className="jp-muted">no attributes</dd></>}</dl>
+            {tab === "attrs" ? <dl className="adm-dl" style={{ gridTemplateColumns: "90px 1fr", marginTop: 8 }}>{Object.entries(cur.attrs).length ? Object.entries(cur.attrs).map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd className="adm-num" style={{ wordBreak: "break-all" }}>{String(v)}</dd></Fragment>) : <><dt>—</dt><dd className="jp-muted">no attributes</dd></>}</dl>
               : <dl className="adm-dl" style={{ gridTemplateColumns: "90px 1fr", marginTop: 8 }}><dt>Start</dt><dd className="adm-num">{cur.start} ms</dd><dt>Duration</dt><dd className="adm-num">{cur.dur} ms</dd><dt>Self time</dt><dd className="adm-num">{selfTime(trace.spans, cur)} ms</dd><dt>% of trace</dt><dd className="adm-num">{((cur.dur / trace.total) * 100).toFixed(1)}%</dd><dt>Critical</dt><dd>{cp.has(cur.id) ? "yes" : "no"}</dd></dl>}
           </Panel>
           <Panel title="Self time by service"><div className="adm-stack">{bd.map(([s, v]) => <div key={s}><div className="adm-row" style={{ justifyContent: "space-between", fontSize: "var(--jp-fs-xs)" }}><span style={{ color: C(services.indexOf(s)) }}><b>{s}</b></span><span className="adm-num">{v.toFixed(0)} ms</span></div><ProgressBar value={v} max={trace.total} label={s} /></div>)}</div></Panel>

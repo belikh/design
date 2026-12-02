@@ -96,8 +96,8 @@ export function LineChart({ labels: labelsIn, series: seriesIn, height = 240, ar
                 <path d={path(s.top, s.axis)} fill="none" stroke={s.color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" strokeDasharray={s.axis === 2 ? "6 4" : undefined} vectorEffect="non-scaling-stroke" />
               </g>
             ))}
-            {annotations.filter((a) => a.i >= r0 && a.i <= r1).map((a) => (<g key={a.label}><line x1={x(a.i - r0)} x2={x(a.i - r0)} y1={m.t} y2={H - m.b} className="adm-annot" /><text x={x(a.i - r0) + 4} y={m.t + 10} className="adm-axis">{a.label}</text></g>))}
-            {thresholds.filter((th) => th.value <= yMax && (!log || th.value >= 1)).map((th) => (<g key={th.label}><line x1={m.l} x2={W - m.r} y1={y(th.value)} y2={y(th.value)} className="adm-target" /><text x={W - m.r - 4} y={y(th.value) - 4} textAnchor="end" className="adm-axis">{th.label}</text></g>))}
+            {annotations.filter((a) => a.i >= r0 && a.i <= r1).map((a) => (<g key={`${a.i}-${a.label}`}><line x1={x(a.i - r0)} x2={x(a.i - r0)} y1={m.t} y2={H - m.b} className="adm-annot" /><text x={x(a.i - r0) + 4} y={m.t + 10} className="adm-axis">{a.label}</text></g>))}
+            {thresholds.filter((th) => th.value <= yMax && (!log || th.value >= 1)).map((th) => (<g key={`${th.value}-${th.label}`}><line x1={m.l} x2={W - m.r} y1={y(th.value)} y2={y(th.value)} className="adm-target" /><text x={W - m.r - 4} y={y(th.value) - 4} textAnchor="end" className="adm-axis">{th.label}</text></g>))}
             {outliers.map((o) => { const s = stackedData.find((q) => q.name === o.s)!; return <g key={`${o.s}${o.i}`}><circle cx={x(o.i)} cy={yy(s.top[o.i], s.axis)} r="8" fill="none" stroke="var(--jp-danger)" strokeWidth="2" /><circle cx={x(o.i)} cy={yy(s.top[o.i], s.axis)} r="2.5" fill="var(--jp-danger)" /></g>; })}
             {sel && <rect x={x(Math.min(...sel))} y={m.t} width={Math.abs(x(sel[1]) - x(sel[0]))} height={ph} fill="var(--jp-accent)" opacity="0.15" />}
             {hover !== null && !sel && <line x1={x(hover)} x2={x(hover)} y1={m.t} y2={H - m.b} className="adm-cross" />}
@@ -257,11 +257,16 @@ export function Ring({ value, max = 100, size = 64, label }: { value: number; ma
 
 /* ---------- heatmaps ---------- */
 export function Heatmap({ rows, cols, data, fmt = (v: number) => String(v) }: { rows: string[]; cols: string[]; data: number[][]; fmt?: (v: number) => string }) {
-  const flat = data.flat(), min = Math.min(...flat), max = Math.max(...flat);
+  const flat = data.flat(), min = flat.length ? Math.min(...flat) : 0, max = flat.length ? Math.max(...flat) : 1;
   return (
     <div className="adm-heat" style={{ gridTemplateColumns: `auto repeat(${cols.length}, 1fr)` }} role="table" aria-label="Heatmap">
-      <span />{cols.map((c) => <span key={c} className="adm-heat__h">{c}</span>)}
-      {rows.map((r, i) => (<>{<span key={`r${i}`} className="adm-heat__h adm-heat__r">{r}</span>}{data[i].map((v, j) => <span key={`${i}-${j}`} className="adm-heat__c" title={`${r} / ${cols[j]}: ${fmt(v)}`} style={{ ["--t" as string]: ((v - min) / (max - min || 1)).toFixed(3) }}>{cols.length <= 10 ? fmt(v) : ""}</span>)}</>))}
+      <div role="row" className="adm-heat__row"><span role="cell" aria-hidden="true" />{cols.map((c) => <span key={c} role="columnheader" className="adm-heat__h">{c}</span>)}</div>
+      {rows.map((r, i) => (
+        <div key={r} role="row" className="adm-heat__row">
+          <span role="rowheader" className="adm-heat__h adm-heat__r">{r}</span>
+          {(data[i] ?? []).map((v, j) => <span key={`${i}-${j}`} role="cell" className="adm-heat__c" title={`${r} / ${cols[j]}: ${fmt(v)}`} style={{ ["--t" as string]: ((v - min) / (max - min || 1)).toFixed(3) }}>{cols.length <= 10 ? fmt(v) : ""}</span>)}
+        </div>
+      ))}
     </div>
   );
 }
@@ -283,8 +288,9 @@ export function UptimeBars({ days }: { days: ("ok" | "warn" | "danger" | "none")
 /* ---------- scatter / bubble ---------- */
 export function Scatter({ points, height = 260, xLabel, yLabel }: { points: { x: number; y: number; r?: number; g?: number; label?: string }[]; height?: number; xLabel?: string; yLabel?: string }) {
   const [wrapS, W] = useWidth(); const H = height, m = { t: 10, r: 12, b: 30, l: 44 };
+  if (!points.length) return <div className="adm-chart"><div className="adm-chart__plot" ref={wrapS} /></div>;
   const xs = points.map((p) => p.x), ys = points.map((p) => p.y);
-  const xMax = nice(Math.max(...xs)), yMax = nice(Math.max(...ys));
+  const xMax = nice(Math.max(1, ...xs)), yMax = nice(Math.max(1, ...ys));
   const X = (v: number) => m.l + (v / xMax) * (W - m.l - m.r), Y = (v: number) => m.t + (1 - v / yMax) * (H - m.t - m.b);
   const n = points.length, mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
   const sxy = points.reduce((a, p) => a + (p.x - mx) * (p.y - my), 0), sxx = points.reduce((a, p) => a + (p.x - mx) ** 2, 0) || 1;
@@ -303,13 +309,17 @@ export function Scatter({ points, height = 260, xLabel, yLabel }: { points: { x:
 
 /* ---------- funnel / treemap / waterfall / bullet ---------- */
 export function Funnel({ steps }: { steps: { label: string; value: number }[] }) {
-  const top = steps[0].value;
+  if (!steps.length) return null;
+  const top = steps[0].value || 1;
   return (
     <ol className="adm-funnel">
-      {steps.map((s, i) => (
-        <li key={s.label}><div className="adm-funnel__bar" style={{ width: `${(s.value / top) * 100}%`, background: C(0), opacity: 1 - i * 0.14 }}>{s.label}</div>
-          <span><b>{fmtDefault(s.value)}</b>{i > 0 && <span className="jp-muted"> {((s.value / steps[i - 1].value) * 100).toFixed(0)}% of prev</span>}</span></li>
-      ))}
+      {steps.map((s, i) => {
+        const prev = i > 0 ? steps[i - 1].value : 0;
+        return (
+          <li key={s.label}><div className="adm-funnel__bar" style={{ width: `${(s.value / top) * 100}%`, background: C(0), opacity: Math.max(0.2, 1 - i * 0.14) }}>{s.label}</div>
+            <span><b>{fmtDefault(s.value)}</b>{i > 0 && prev > 0 && <span className="jp-muted"> {((s.value / prev) * 100).toFixed(0)}% of prev</span>}</span></li>
+        );
+      })}
     </ol>
   );
 }

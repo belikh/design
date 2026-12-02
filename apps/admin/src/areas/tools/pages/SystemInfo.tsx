@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { version as reactVersion } from "react";
 import { DEFAULT_TOKENS } from "@belikh/jupiter-tokens";
 import { PageHeader, Panel, Btn, Badge } from "@belikh/jupiter-ui/kit.tsx";
@@ -23,8 +23,8 @@ export function SystemInfo() {
     <>
       <PageHeader title="System info and about" crumbs={["Tools", "System info"]} desc="What this app is running on, what it stores in your browser, and the open-source licences it relies on. Copy the support bundle when reporting a problem." actions={<Btn icon="copy" onClick={() => navigator.clipboard?.writeText(bundle())}>Copy support bundle</Btn>} />
       <div className="adm-grid adm-grid--2">
-        <Panel title="Application"><dl className="adm-dl" style={{ gridTemplateColumns: "140px 1fr" }}>{app.map(([k, v]) => <><dt key={k}>{k}</dt><dd key={k + "v"} className="adm-num">{v}</dd></>)}</dl></Panel>
-        <Panel title="Environment"><dl className="adm-dl" style={{ gridTemplateColumns: "140px 1fr" }}>{env.map(([k, v]) => <><dt key={k}>{k}</dt><dd key={k + "v"} className="adm-num">{v}</dd></>)}</dl></Panel>
+        <Panel title="Application"><dl className="adm-dl" style={{ gridTemplateColumns: "140px 1fr" }}>{app.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd className="adm-num">{v}</dd></Fragment>)}</dl></Panel>
+        <Panel title="Environment"><dl className="adm-dl" style={{ gridTemplateColumns: "140px 1fr" }}>{env.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd className="adm-num">{v}</dd></Fragment>)}</dl></Panel>
         <Panel title="Storage" actions={<Badge>{mb(est.usage)} of {mb(est.quota)}</Badge>}>
           {keys.length ? <table className="jp-table"><thead><tr><th>Key</th><th className="jp-num">Characters</th></tr></thead><tbody>{keys.map((k) => <tr key={k.k}><td className="adm-num">{k.k}</td><td className="jp-num">{k.size.toLocaleString()}</td></tr>)}</tbody></table> : <p className="jp-muted">Nothing stored yet.</p>}
           <div style={{ marginTop: 8 }}><Btn sm onClick={() => { keys.filter((k) => k.k.startsWith("pt-")).forEach((k) => localStorage.removeItem(k.k)); location.reload(); }}>Clear tools data</Btn></div>

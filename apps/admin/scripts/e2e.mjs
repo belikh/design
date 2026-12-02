@@ -12,10 +12,11 @@ if (!base) {
   server = spawn("npx", ["vite", "--port", "3101", "--strictPort", "--host", "127.0.0.1"], { stdio: "ignore", cwd: new URL("..", import.meta.url).pathname }); base = "http://127.0.0.1:3101";
   for (let i = 0; i < 60; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise((r) => setTimeout(r, 500)); }
 }
-const exe = CHROME.startsWith("/") ? CHROME : execFileSync("sh", ["-c", `command -v ${CHROME}`]).toString().trim();
+const exe = CHROME.startsWith("/") ? CHROME : execFileSync("which", [CHROME]).toString().trim();
 const browser = await chromium.launch({ executablePath: exe, args: ["--no-sandbox"] });
-const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 }, permissions: ["clipboard-read", "clipboard-write"] });
 let pass = 0; const fails = [];
+try {
+const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 }, permissions: ["clipboard-read", "clipboard-write"] });
 const test = async (name, fn) => { const page = await ctx.newPage(); try { await fn(page); pass++; console.log(`  ok   ${name}`); } catch (e) { fails.push(name); console.log(`  FAIL ${name}\n       ${String(e.message).split("\n")[0]}`); } finally { await page.close(); } };
 const ok = (c, m) => { if (!c) throw new Error(m); };
 const go = async (page, path) => { await page.goto(base + path); await page.waitForSelector("main, .adm-main", { timeout: 15000 }); await page.waitForFunction(() => !document.querySelector('[data-testid="route-loading"]'), null, { timeout: 15000 }); };
@@ -76,5 +77,5 @@ await test("on a phone the sidebar opens from the menu button and closes after n
   await p.waitForURL(/\/fonts/); await p.waitForFunction(() => !document.querySelector(".adm-shell.is-nav-open"), null, { timeout: 5000 }); ok(!(await p.locator(".adm-side").isVisible()), "sidebar closes after navigating");
 });
 
-await browser.close(); server?.kill();
+} finally { await browser.close(); server?.kill(); }
 console.log(`\n${pass} passed, ${fails.length} failed`); process.exit(fails.length ? 1 : 0);

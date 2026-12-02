@@ -74,6 +74,9 @@ These have no npm mechanism. Download the current release file(s) into a **gitig
 
 These are theme files, not component libraries: use the platform's native widgets and let the theme colour them.
 
+## Copyright
+The design system is copyright Jupiter Belic. Keep the notice in every design-system output: the copyright line in `LICENSE`, the `Copyright (c) 2026 Jupiter Belic` line in the generated CSS banners, and the `author` field of each `@belikh/jupiter-*` package. Never remove or rename it. A new package or generated file gets the notice too.
+
 ## 5. Never
 - Copy design-system source, CSS or generated files into the project, or keep a fork "for now".
 - Define or override a `--jp-*` variable; restyle a shared component locally; add Tailwind/shadcn, another component, table, chart or icon library.

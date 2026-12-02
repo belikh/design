@@ -16,7 +16,7 @@ import { SideNav } from "./areas/chrome/nav.tsx";
 import { Banners, ConsentBar, EnvBadge, HelpPanel, ShortcutSheet, StatusBar, WorkspaceMenu } from "./areas/chrome/shellparts.tsx";
 import { useShortcut } from "./areas/chrome/shortcuts.ts";
 import { system } from "./areas/chrome/system.ts";
-import { applyTouchMode, touchModeSaved } from "./areas/chrome/PagesScale.tsx";
+import { applyTouchMode, touchModeSaved } from "./areas/chrome/touchMode.ts";
 
 function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [q, setQ] = useState(""); const [hi, setHi] = useState(0); const nav = useNavigate(); const { setTheme, setDensity, toast } = usePrefs();
@@ -104,7 +104,7 @@ export function Shell() {
           ...LANGS.map((l) => ({ label: `${lang === l.code ? "✓ " : ""}Language: ${l.label}`, onSelect: () => setLang(l.code) })),
         ]} />
         <NavLink to="/notifications" className="adm-x adm-bell" aria-label="Notifications, 3 unread"><Icon name="bell" size={20} /><b>3</b></NavLink>
-        <Menu label={<span className="adm-row"><Avatar name="Ava Nguyen" size={22} s="ok" /> Ava</span>} items={[{ label: "Profile", onSelect: () => (location.href = "/profile") }, { label: "Settings", onSelect: () => (location.href = "/settings") }, "sep", { label: t("Sign out"), onSelect: () => (location.href = "/auth/sign-in"), danger: true }]} />
+        <Menu label={<span className="adm-row"><Avatar name="Ava Nguyen" size={22} s="ok" /> Ava</span>} items={[{ label: "Profile", onSelect: () => nav("/profile") }, { label: "Settings", onSelect: () => nav("/settings") }, "sep", { label: t("Sign out"), onSelect: () => nav("/auth/sign-in"), danger: true }]} />
       </header>
       <Banners />
       <main className="adm-main" id="main"><ErrorBoundary resetKey={loc.pathname}><Outlet /></ErrorBoundary><footer className="adm-foot jp-mono jp-muted">jupiter.au · design system · generated from jupiter.tokens.json</footer></main>
