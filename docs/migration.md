@@ -28,8 +28,9 @@ npm run build
 npm run lint
 npm test
 npm run check:consumer
+npm run check:consumer-fixtures
 git commit -am "Release X.Y.Z"
 git tag -a vX.Y.Z -m "Release X.Y.Z"
 git push origin main vX.Y.Z
 ```
-Then in consuming project: `npm run update:design`.
+Then in consuming project: `npm run update:design`. For full gate list see `docs/releases.md`.

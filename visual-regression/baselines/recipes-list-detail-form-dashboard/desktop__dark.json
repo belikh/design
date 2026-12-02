@@ -1,0 +1,9 @@
+{
+  "caseId": "recipes-list-detail-form-dashboard",
+  "variantId": "desktop__dark",
+  "grid": "Lis1MhISEhISEhISEhISEhISEhISEhISHB8SEhISEhISEhISEhISEhISEhISEhISKCsrHyAfHhoSEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhIS",
+  "updatedAt": "2026-12-02T09:39:36.467Z",
+  "fixture": "fixtures/recipes.html",
+  "reviewed": false,
+  "reviewStatus": "auto-captured-pending-human-review"
+}

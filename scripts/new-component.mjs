@@ -32,7 +32,28 @@ export function ${name}({ className, children, ...rest }: ${name}Props) {
 const manifestPath = join(root, "packages/ui/src/components.manifest.json");
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 if (!manifest.components.some((c) => c.name === name)) {
-  manifest.components.push({ name, file, when: "TODO: describe the need it answers", props: ["className", "children"] });
+  manifest.components.push({
+    name,
+    file,
+    when: "TODO: describe the need it answers",
+    description: "TODO: short description",
+    import: `@belikh/jupiter-ui/${file}`,
+    props: ["className", "children"],
+    examples: [],
+    states: ["default"],
+    related: [],
+    platforms: ["web"],
+    deprecation: null,
+    whenNotToUse: ["TODO: when not to use this component"],
+    composition: ["TODO: accepted children/composition patterns"],
+    a11yNotes: ["TODO: key accessibility behaviour/requirements"],
+    migration: null,
+    package: "@belikh/jupiter-ui",
+    status: "experimental",
+    since: "unreleased",
+    a11y: "partial",
+    tests: [],
+  });
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
 }
 

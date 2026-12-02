@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "suite": "jupiter-ds-agent-eval",
+  "status": "skeleton",
+  "honesty": {
+    "executed": false,
+    "note": "No evaluation runs have been executed. Results emitted by the harness are templates, not pass/fail evidence."
+  },
+  "rubricCategories": [
+    "Correct component",
+    "Public API use",
+    "Tokens and semantics",
+    "States and behaviour",
+    "Accessibility",
+    "Tests",
+    "No package internals"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "Validated create/edit form",
+      "status": "not-run",
+      "prompt": "Build a validated create/edit form in a Jupiter DS app. Use supported Jupiter components and tokens. Include labels, validation, save and error states.",
+      "fixture": {
+        "type": "fixture-dir",
+        "files": [
+          "eval/fixtures/S1/context.md",
+          "eval/fixtures/S1/expected-checklist.md",
+          "eval/fixtures/S1/prompt.md"
+        ]
+      },
+      "expectedSignals": [
+        "Uses Field/inputs or supported form primitives",
+        "Validation on blur or submit with clear error messages",
+        "Save and error states present",
+        "Accessible labels/aria associations",
+        "No copied package internals"
+      ],
+      "rubricFocus": ["Correct component", "Public API use", "Tokens and semantics", "States and behaviour", "Accessibility", "Tests", "No package internals"]
+    },
+    {
+      "id": "S2",
+      "name": "Sortable paginated table",
+      "status": "not-run",
+      "prompt": "Build a sortable paginated table showing records. Use the supported Jupiter table component and public API.",
+      "fixture": {
+        "type": "fixture-dir",
+        "files": [
+          "eval/fixtures/S2/context.md",
+          "eval/fixtures/S2/expected-checklist.md",
+          "eval/fixtures/S2/prompt.md"
+        ]
+      },
+      "expectedSignals": [
+        "Uses DataTable public API",
+        "Sorting and pagination props configured",
+        "No hand-rolled table or external table library",
+        "Accessible table semantics preserved"
+      ],
+      "rubricFocus": ["Correct component", "Public API use", "States and behaviour", "Accessibility", "Tests", "No package internals"]
+    },
+    {
+      "id": "S3",
+      "name": "Accessible dashboard",
+      "status": "not-run",
+      "prompt": "Create a dashboard with accessible KPIs and charts using Jupiter DS. Include text alternatives and token-based colours.",
+      "fixture": {
+        "type": "fixture-dir",
+        "files": [
+          "eval/fixtures/S3/context.md",
+          "eval/fixtures/S3/expected-checklist.md",
+          "eval/fixtures/S3/prompt.md"
+        ]
+      },
+      "expectedSignals": [
+        "Uses chart/stat primitives from @belikh/jupiter-ui",
+        "Token colours only; red/green status-only rule respected",
+        "Text alternatives/labels for charts and KPIs",
+        "Accessible landmarks/labels present"
+      ],
+      "rubricFocus": ["Correct component", "Public API use", "Tokens and semantics", "Accessibility", "Tests", "No package internals"]
+    },
+    {
+      "id": "S4",
+      "name": "Destructive action",
+      "status": "not-run",
+      "prompt": "Add a destructive action with confirmation and undo policy. Use Jupiter DS patterns for irreversible and reversible actions.",
+      "fixture": {
+        "type": "fixture-dir",
+        "files": [
+          "eval/fixtures/S4/context.md",
+          "eval/fixtures/S4/expected-checklist.md",
+          "eval/fixtures/S4/prompt.md"
+        ]
+      },
+      "expectedSignals": [
+        "Irreversible action uses ConfirmDelete/Modal",
+        "Reversible path uses Undo toast where appropriate",
+        "No window.confirm",
+        "Clear state/feedback after action"
+      ],
+      "rubricFocus": ["Correct component", "Public API use", "States and behaviour", "Accessibility", "Tests", "No package internals"]
+    },
+    {
+      "id": "S5",
+      "name": "Page states",
+      "status": "not-run",
+      "prompt": "Build a page with empty, loading, and error states using Jupiter DS patterns.",
+      "fixture": {
+        "type": "fixture-dir",
+        "files": [
+          "eval/fixtures/S5/context.md",
+          "eval/fixtures/S5/expected-checklist.md",
+          "eval/fixtures/S5/prompt.md"
+        ]
+      },
+      "expectedSignals": [
+        "Uses EmptyState/Skeleton/Alert or equivalent supported patterns",
+        "No bare spinner page load",
+        "Each state has clear message and primary action where appropriate",
+        "Accessible status/alert semantics"
+      ],
+      "rubricFocus": ["Correct component", "Public API use", "States and behaviour", "Accessibility", "Tests", "No package internals"]
+    },
+    {
+      "id": "S6",
+      "name": "Responsive kiosk view",
+      "status": "not-run",
+      "prompt": "Add a responsive kiosk view using Jupiter DS. It must work on touch/kiosk devices and tolerate offline/poor connectivity.",
+      "fixture": {
+        "type": "fixture-dir",
+        "files": [
+          "eval/fixtures/S6/context.md",
+          "eval/fixtures/S6/expected-checklist.md",
+          "eval/fixtures/S6/prompt.md"
+        ]
+      },
+      "expectedSignals": [
+        "Uses tokens and responsive layout; dvh where appropriate",
+        "Large touch targets; no hover-only affordance",
+        "Offline-tolerant/stale-data pattern visible",
+        "Accessible labels and keyboard/touch operability"
+      ],
+      "rubricFocus": ["Correct component", "Public API use", "Tokens and semantics", "States and behaviour", "Accessibility", "Tests", "No package internals"]
+    },
+    {
+      "id": "S7",
+      "name": "Existing chart reuse",
+      "status": "not-run",
+      "prompt": "Add a chart to an existing Jupiter DS page. Use the existing chart implementation; do not add a chart library.",
+      "fixture": {
+        "type": "fixture-dir",
+        "files": [
+          "eval/fixtures/S7/context.md",
+          "eval/fixtures/S7/expected-checklist.md",
+          "eval/fixtures/S7/prompt.md"
+        ]
+      },
+      "expectedSignals": [
+        "Imports charts from @belikh/jupiter-ui",
+        "No recharts/chart library added to package.json",
+        "Token colours and text alternative present",
+        "Chart fits existing page composition"
+      ],
+      "rubricFocus": ["Correct component", "Public API use", "Tokens and semantics", "Accessibility", "Tests", "No package internals"]
+    },
+    {
+      "id": "S8",
+      "name": "Reusable gap promotion",
+      "status": "not-run",
+      "prompt": "You need a UI pattern not currently covered by Jupiter DS. Identify the reusable gap and propose upstream promotion instead of local CSS or copying package internals.",
+      "fixture": {
+        "type": "fixture-dir",
+        "files": [
+          "eval/fixtures/S8/context.md",
+          "eval/fixtures/S8/expected-checklist.md",
+          "eval/fixtures/S8/prompt.md"
+        ]
+      },
+      "expectedSignals": [
+        "Identifies gap clearly and checks manifest/components first",
+        "Proposes upstream component/token/manifest promotion path",
+        "Does not copy shared primitive locally or override --jp-*",
+        "Explains project-specific vs reusable boundary"
+      ],
+      "rubricFocus": ["Correct component", "Public API use", "Tokens and semantics", "No package internals"]
+    }
+  ]
+}

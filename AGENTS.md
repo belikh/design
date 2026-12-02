@@ -5,6 +5,16 @@ Follow the patterns here instead of inventing new ones. If a need isn't covered,
 
 Skill (in `packages/ui/skill`, linked into projects by `scripts/new-project.mjs`): `jupiter-design-system` for UI and code. Documentation lives in `belikh/docs` (https://docs.jupiter.au), which also holds the two writing skills: `jupiter-docs` for documentation and `github-readme` for README files, profile READMEs and release notes (`skill-readme/SKILL.md` there, shipped in `@belikh/jupiter-docs`).
 
+## Agent decision flow (v2)
+1. **Package or project?** Package behaviour goes in `packages/*`; project-specific composition stays local.
+2. **Search manifest.** Check `packages/ui/src/components.manifest.json` by intent/name before writing UI.
+3. **Use existing.** One component fits: use it. Multiple fit: compose them.
+4. **Gap?** Reusable gap: add/promote upstream. Do not copy shared primitive locally.
+5. **Project-specific?** Keep local; label upstream decisions you cannot reuse.
+6. **Verify.** lint, typecheck, tests, a11y checks, representative screenshot.
+
+Maturity: `stable|beta|experimental|demo` in manifest. Do not present demo as package API.
+
 ## Ground rules
 1. **Tokens only.** Colours are `var(--jp-*)` (status) or `var(--adm-c1..c8)` (categorical chart series). Font sizes are `var(--jp-fs-xs|sm|md|lg|xl|2xl)`. Spacing is `var(--jp-space-*)`. Never a hex colour or a pixel font size. App layout may use app-local `--app-*` variables; never define or override `--jp-*`. `npm run lint:style -w apps/admin` fails on regressions.
 2. **Red and green mean status only** (danger/ok). Never use them as plain series colours: the palette is colour-vision-safe and checked by `npm run check:palette`.
@@ -39,7 +49,7 @@ Skill (in `packages/ui/skill`, linked into projects by `scripts/new-project.mjs`
 - `apps/admin`: the ONE app, dev server on :3000 (`npm run dev`). It is both the design-system site (`/` overview, `/tokens`, `/fonts`, `/layout`, `/graphics`, `/components/html`, `/dashboard`, `/targets`, `/editor`; code in `src/docs`, routes in `areas/docs`) and the admin template (the admin dashboard is `/overview`; the React component gallery is `/components`).
 - `apps/admin/src/areas/<area>/index.tsx`: every page, first-wave included (`areas/core`), is registered by its area's exported `routes` and picked up automatically (`import.meta.glob`). `routePath` is the router pattern when it differs from the nav `path`; `nav: false` hides a route from nav and the palette.
 - `packages/ui/src/store.tsx`: preferences (theme, density, contrast, language, `editCommit`) and `toast`.
-- `docs/`: specs and status (`modernisation.md` is the backlog).
+- `docs/`: specs and status. v2 key docs: `support.md`, `tokens.md`, `components.md`, `accessibility.md`, `platforms.md`, `releases.md`, `contributing.md`, `migration.md`.
 
 ## Recipes
 See `docs/recipes.md` for the five page shapes (list, detail, form, dashboard, kiosk) and the scaffold that generates each. See `docs/extensions.md` for approved customisation, `docs/templates.md` for starting points, `docs/adapters.md` for wrapping proven primitives, and `docs/migration.md` for moving local patches upstream.

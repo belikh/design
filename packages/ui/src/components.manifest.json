@@ -1,4 +1,11 @@
 {
+  "schemaVersion": 2,
+  "maturityLevels": [
+    "stable",
+    "beta",
+    "experimental",
+    "demo"
+  ],
   "_doc": "Machine-readable index of shared components. Agents: look here before writing UI. `when` says the need it answers; `props` lists the ones that matter. A test checks every entry still exists.",
   "components": [
     {
@@ -17,7 +24,54 @@
         "virtual",
         "urlKey",
         "exports"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [
+        "DataTable.test.tsx",
+        "tableFilters.test.ts"
+      ],
+      "description": "Table for many records: sort, filter, group, paginate, edit, bulk, export.",
+      "examples": [
+        "<DataTable rows={rows} cols={cols} onCommit={save} />"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "ready",
+        "editing",
+        "selected"
+      ],
+      "related": [
+        "Editable",
+        "BulkEditPanel",
+        "Pagination",
+        "SimpleTable",
+        "useCollection"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/DataTable.tsx",
+      "whenNotToUse": [
+        "Small static table (<~20 rows, no edit/sort/filter needs) - use SimpleTable.",
+        "Non-tabular layout - use list/cards."
+      ],
+      "composition": [
+        "cols: ColDef[] with editor/validate/agg/cf",
+        "toolbar/actions via DataTable props",
+        "pairs with useCollection for live data"
+      ],
+      "a11yNotes": [
+        "Grid semantics with keyboard cell navigation.",
+        "Sort/filter controls labelled.",
+        "Announce bulk/edit/save state changes."
+      ],
+      "migration": null
     },
     {
       "name": "Editable",
@@ -32,7 +86,50 @@
         "commit",
         "display",
         "disabled"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [
+        "editable.test.tsx"
+      ],
+      "description": "In-place editor for one value.",
+      "examples": [
+        "<Editable value={name} editor={{kind:'text'}} label='Name' onSave={save} />"
+      ],
+      "states": [
+        "view",
+        "edit",
+        "saving",
+        "error",
+        "disabled"
+      ],
+      "related": [
+        "FieldEditor",
+        "DataTable",
+        "usePrefs"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/editable.tsx",
+      "whenNotToUse": [
+        "Multi-field form submission - use Field + inputs.",
+        "Bulk edit many rows - use DataTable bulk edit."
+      ],
+      "composition": [
+        "editor: EditorSpec",
+        "display: custom view renderer",
+        "wraps FieldEditor internally"
+      ],
+      "a11yNotes": [
+        "View mode exposes editable control with label.",
+        "Edit mode manages focus; Escape cancels.",
+        "Validation/error announced."
+      ],
+      "migration": null
     },
     {
       "name": "FieldEditor",
@@ -44,7 +141,44 @@
         "mode",
         "onCommit",
         "onCancel"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [
+        "editable.test.tsx"
+      ],
+      "description": "Low-level editor control; prefer Editable.",
+      "examples": [
+        "<FieldEditor spec={{kind:'text'}} value={v} mode='edit' onCommit={c} onCancel={x} />"
+      ],
+      "states": [
+        "edit",
+        "error"
+      ],
+      "related": [
+        "Editable",
+        "DataTable"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/editable.tsx",
+      "whenNotToUse": [
+        "Standalone field UX - use Editable.",
+        "Full form layout - use Field + inputs."
+      ],
+      "composition": [
+        "spec: EditorSpec",
+        "Used inside Editable/DataTable cell editors"
+      ],
+      "a11yNotes": [
+        "Inherits label/context from parent; ensure aria-label when standalone.",
+        "Keyboard commit/cancel supported."
+      ],
+      "migration": null
     },
     {
       "name": "BulkEditPanel",
@@ -55,7 +189,46 @@
         "fields",
         "commit",
         "onClose"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [
+        "bulkEdit.test.ts"
+      ],
+      "description": "Bulk edit UI outside DataTable.",
+      "examples": [
+        "<BulkEditPanel rows={rows} fields={fields} commit={save} onClose={close} />"
+      ],
+      "states": [
+        "open",
+        "saving",
+        "error"
+      ],
+      "related": [
+        "DataTable",
+        "useCollection"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/BulkEditPanel.tsx",
+      "whenNotToUse": [
+        "Bulk edit inside DataTable - DataTable already includes it.",
+        "Single-record edit - use Editable/Field."
+      ],
+      "composition": [
+        "fields: bulk field defs",
+        "commit: async bulk commit handler"
+      ],
+      "a11yNotes": [
+        "Focus moves into panel on open.",
+        "Progress/errors announced.",
+        "Confirm/close keyboard accessible."
+      ],
+      "migration": null
     },
     {
       "name": "PageHeader",
@@ -67,7 +240,43 @@
         "crumbs",
         "actions",
         "status"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Page top: title, description, crumbs, actions, status.",
+      "examples": [
+        "<PageHeader title='Users' desc='Manage users' actions={<Btn>Add</Btn>} />"
+      ],
+      "states": [
+        "default"
+      ],
+      "related": [
+        "Panel",
+        "Btn",
+        "Badge"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Section inside page - use Section/Panel.",
+        "No page-level title/action semantics needed."
+      ],
+      "composition": [
+        "title: string|ReactNode (can be Editable)",
+        "crumbs/actions/status slots"
+      ],
+      "a11yNotes": [
+        "Renders semantic heading level appropriate to page.",
+        "Breadcrumb nav labelled.",
+        "Action buttons keyboard reachable."
+      ],
+      "migration": null
     },
     {
       "name": "Panel",
@@ -77,7 +286,42 @@
         "title",
         "actions",
         "flush"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Titled card/section container.",
+      "examples": [
+        "<Panel title='Details'>{children}</Panel>"
+      ],
+      "states": [
+        "default",
+        "flush"
+      ],
+      "related": [
+        "PageHeader",
+        "Section"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Page-level section with kicker/h2 doc style - use Section.",
+        "Settings description/control split - use SettingsSection."
+      ],
+      "composition": [
+        "title/actions header slots",
+        "children body; flush removes padding"
+      ],
+      "a11yNotes": [
+        "Title associated as region heading where appropriate.",
+        "Action controls labelled."
+      ],
+      "migration": null
     },
     {
       "name": "Btn",
@@ -88,7 +332,47 @@
         "sm",
         "icon",
         "disabled"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Button for actions.",
+      "examples": [
+        "<Btn variant='primary'>Save</Btn>"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "disabled",
+        "loading"
+      ],
+      "related": [
+        "Icon",
+        "Menu",
+        "PageHeader"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Navigation to URL - use link/anchor styled as action.",
+        "Toggle selection group - use Segmented/Tabs."
+      ],
+      "composition": [
+        "icon: Icon/name slot",
+        "children label; variant/sm/disabled props"
+      ],
+      "a11yNotes": [
+        "Native button semantics.",
+        "Disabled state exposed; loading should set aria-busy/disabled.",
+        "Icon-only buttons require aria-label."
+      ],
+      "migration": null
     },
     {
       "name": "Badge",
@@ -96,7 +380,43 @@
       "when": "Status chip",
       "props": [
         "s: ok|warn|danger|info"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Status chip.",
+      "examples": [
+        "<Badge s='ok'>Active</Badge>"
+      ],
+      "states": [
+        "ok",
+        "warn",
+        "danger",
+        "info"
+      ],
+      "related": [
+        "StageBadge"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Interactive filter/tag control - use chip/button pattern.",
+        "Complex status with action - use Alert/Callout."
+      ],
+      "composition": [
+        "children text/node",
+        "s: ok|warn|danger|info"
+      ],
+      "a11yNotes": [
+        "Colour not sole meaning; text conveys status.",
+        "Meets contrast in status tokens."
+      ],
+      "migration": null
     },
     {
       "name": "StageBadge",
@@ -104,7 +424,44 @@
       "when": "A note's growth stage (seedling, budding, evergreen) as a badge with its icon",
       "props": [
         "stage: seedling|budding|evergreen"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [
+        "StageBadge.test.tsx"
+      ],
+      "description": "Growth stage badge with icon.",
+      "examples": [
+        "<StageBadge stage='evergreen' />"
+      ],
+      "states": [
+        "seedling",
+        "budding",
+        "evergreen"
+      ],
+      "related": [
+        "Badge",
+        "Icon"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Generic status - use Badge.",
+        "Non-growth-stage taxonomy."
+      ],
+      "composition": [
+        "stage: seedling|budding|evergreen"
+      ],
+      "a11yNotes": [
+        "Icon+text convey stage; not colour-only.",
+        "Label readable by screen reader."
+      ],
+      "migration": null
     },
     {
       "name": "Modal",
@@ -115,7 +472,43 @@
         "onClose",
         "title",
         "size"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Blocking dialog for form or detail.",
+      "examples": [
+        "<Modal open={open} onClose={close} title='Edit'>{body}</Modal>"
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "related": [
+        "Drawer",
+        "ConfirmDelete",
+        "Btn"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Non-blocking side context - use Drawer.",
+        "Transient message - use toast/Alert.",
+        "Destructive confirm only - use ConfirmDelete."
+      ],
+      "composition": [
+        "title, children body, footer actions via children/composition"
+      ],
+      "a11yNotes": [
+        "role=dialog, aria-modal, labelled by title.",
+        "Focus trapped; Escape closes; focus restored on close."
+      ],
+      "migration": null
     },
     {
       "name": "Drawer",
@@ -125,7 +518,42 @@
         "open",
         "onClose",
         "title"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Side panel for record or filters.",
+      "examples": [
+        "<Drawer open={open} onClose={close} title='Filters'>{body}</Drawer>"
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "related": [
+        "Modal",
+        "Panel"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Blocking decision/form requiring full attention - use Modal.",
+        "Small contextual info - use Popover/Tooltip."
+      ],
+      "composition": [
+        "title, children body"
+      ],
+      "a11yNotes": [
+        "Dialog semantics with label.",
+        "Focus trap and Escape close.",
+        "Focus restored on close."
+      ],
+      "migration": null
     },
     {
       "name": "ConfirmDelete",
@@ -135,7 +563,45 @@
         "open",
         "onConfirm",
         "onClose"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Confirmation for irreversible destructive action.",
+      "examples": [
+        "<ConfirmDelete open={open} onConfirm={del} onClose={close} />"
+      ],
+      "states": [
+        "open",
+        "closed",
+        "confirming"
+      ],
+      "related": [
+        "Modal",
+        "Btn",
+        "usePrefs"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Reversible action - use undo toast.",
+        "Non-destructive confirmation - use Modal."
+      ],
+      "composition": [
+        "onConfirm/onClose handlers",
+        "Descriptive content via props/children as supported"
+      ],
+      "a11yNotes": [
+        "Dialog semantics; focus on safe default.",
+        "Destructive action clearly labelled.",
+        "Escape cancels."
+      ],
+      "migration": null
     },
     {
       "name": "Menu",
@@ -144,7 +610,43 @@
       "props": [
         "label",
         "items"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Overflow/action menu.",
+      "examples": [
+        "<Menu label='Actions' items={[{label:'Edit',onSelect:edit}]} />"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "disabled"
+      ],
+      "related": [
+        "Btn",
+        "ConfirmDelete"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Primary navigation - use Tabs/TabBar/nav.",
+        "Form value selection - use Select/Combobox."
+      ],
+      "composition": [
+        "items: {label,onSelect,...}[]",
+        "label trigger"
+      ],
+      "a11yNotes": [
+        "Button+menu roles, arrow key navigation.",
+        "Escape closes; focus returns to trigger."
+      ],
+      "migration": null
     },
     {
       "name": "Tabs",
@@ -155,7 +657,45 @@
         "value",
         "onChange",
         "variant"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Switch views within one page.",
+      "examples": [
+        "<Tabs tabs={tabs} value={v} onChange={setV} />"
+      ],
+      "states": [
+        "active",
+        "inactive",
+        "disabled"
+      ],
+      "related": [
+        "TabBar",
+        "PageHeader"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Route-level primary nav on mobile - use TabBar.",
+        "Sequential workflow - use Stepper/Wizard.",
+        "Independent collapsible sections - use Disclosure/Accordion pattern."
+      ],
+      "composition": [
+        "tabs: {id,label,...}[]",
+        "value/onChange controlled"
+      ],
+      "a11yNotes": [
+        "tablist/tab/tabpanel roles.",
+        "Arrow keys move tabs; Tab moves into panel.",
+        "Selected state exposed."
+      ],
+      "migration": null
     },
     {
       "name": "EmptyState",
@@ -165,7 +705,44 @@
         "spot",
         "title",
         "action"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "No data/results state with one primary action.",
+      "examples": [
+        "<EmptyState spot='empty' title='No rows' action={<Btn>Add</Btn>} />"
+      ],
+      "states": [
+        "empty",
+        "no-results"
+      ],
+      "related": [
+        "Alert",
+        "Skeleton",
+        "Spot",
+        "Btn"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Loading - use Skeleton/PageSkeleton.",
+        "Error with recovery detail - use Alert/ErrorState pattern.",
+        "Tiny inline empty cell - handle locally."
+      ],
+      "composition": [
+        "spot/icon, title, body, action slot"
+      ],
+      "a11yNotes": [
+        "Status conveyed by text, not illustration alone.",
+        "Primary action keyboard reachable."
+      ],
+      "migration": null
     },
     {
       "name": "Skeleton",
@@ -173,7 +750,40 @@
       "when": "Loading placeholder (not a spinner)",
       "props": [
         "w"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Loading placeholder, not spinner.",
+      "examples": [
+        "<Skeleton w='12rem' />"
+      ],
+      "states": [
+        "loading"
+      ],
+      "related": [
+        "PageSkeleton",
+        "EmptyState"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Known short wait with progress meaning - consider progress indicator.",
+        "Full page load - prefer PageSkeleton."
+      ],
+      "composition": [
+        "w/size/shape props"
+      ],
+      "a11yNotes": [
+        "Decorative; avoid announcing as content.",
+        "Pair with loading status/aria-busy on container when appropriate."
+      ],
+      "migration": null
     },
     {
       "name": "Alert",
@@ -183,7 +793,48 @@
         "s",
         "title",
         "onClose"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Inline notice or error.",
+      "examples": [
+        "<Alert s='danger' title='Save failed'>Try again.</Alert>"
+      ],
+      "states": [
+        "info",
+        "ok",
+        "warn",
+        "danger",
+        "dismissed"
+      ],
+      "related": [
+        "Callout",
+        "usePrefs",
+        "EmptyState"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Transient success/info - use toast.",
+        "Long-form documentation note - use Callout.",
+        "Page-empty/error state - use EmptyState."
+      ],
+      "composition": [
+        "s/title/children",
+        "optional onClose"
+      ],
+      "a11yNotes": [
+        "role=status or alert depending on urgency.",
+        "Close button labelled.",
+        "Colour not sole meaning."
+      ],
+      "migration": null
     },
     {
       "name": "Pagination",
@@ -193,7 +844,41 @@
         "page",
         "pages",
         "onChange"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Paged list control outside DataTable.",
+      "examples": [
+        "<Pagination page={1} pages={10} onChange={setPage} />"
+      ],
+      "states": [
+        "default",
+        "disabled"
+      ],
+      "related": [
+        "DataTable"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "DataTable paging - DataTable has built-in pagination.",
+        "Infinite scroll/feed - use list virtualization/feed pattern."
+      ],
+      "composition": [
+        "page/pages/onChange controlled"
+      ],
+      "a11yNotes": [
+        "nav landmark with label.",
+        "Current page indicated via aria-current.",
+        "Buttons labelled."
+      ],
+      "migration": null
     },
     {
       "name": "Field",
@@ -204,7 +889,47 @@
         "hint",
         "error",
         "children(id)"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [
+        "inputs.test.tsx"
+      ],
+      "description": "Label/hint/error wrapper for input.",
+      "examples": [
+        "<Field label='Email' error={err}>{id => <TextInput id={id} value={v} onChange={setV} />}</Field>"
+      ],
+      "states": [
+        "default",
+        "error",
+        "disabled"
+      ],
+      "related": [
+        "TextInput",
+        "useFieldErrors",
+        "FormSummary"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/inputs.tsx",
+      "whenNotToUse": [
+        "In-place table/cell edit - use Editable/FieldEditor.",
+        "Custom control that manages its own label semantics - ensure equivalent a11y."
+      ],
+      "composition": [
+        "label/hint/error",
+        "children render function receiving id"
+      ],
+      "a11yNotes": [
+        "Label associated to input via id.",
+        "Hint/error linked via aria-describedby.",
+        "Error announced."
+      ],
+      "migration": null
     },
     {
       "name": "TextInput",
@@ -214,7 +939,48 @@
         "value",
         "onChange",
         "placeholder"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [
+        "inputs.test.tsx"
+      ],
+      "description": "Single-line text input.",
+      "examples": [
+        "<TextInput value={v} onChange={setV} placeholder='Name' />"
+      ],
+      "states": [
+        "default",
+        "focus",
+        "error",
+        "disabled",
+        "read-only"
+      ],
+      "related": [
+        "Field",
+        "TextArea"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/inputs.tsx",
+      "whenNotToUse": [
+        "Multi-line text - use TextArea.",
+        "Rich text - use dedicated editor.",
+        "Select from options - use Select/Combobox."
+      ],
+      "composition": [
+        "Used inside Field",
+        "value/onChange controlled"
+      ],
+      "a11yNotes": [
+        "Label required via Field or aria-label.",
+        "Error/invalid state exposed via aria-invalid."
+      ],
+      "migration": null
     },
     {
       "name": "TextArea",
@@ -223,7 +989,46 @@
       "props": [
         "value",
         "onChange"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [
+        "inputs.test.tsx"
+      ],
+      "description": "Multi-line text input.",
+      "examples": [
+        "<TextArea value={v} onChange={setV} />"
+      ],
+      "states": [
+        "default",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "related": [
+        "TextInput",
+        "Field"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/inputs.tsx",
+      "whenNotToUse": [
+        "Single-line input - use TextInput.",
+        "Rich formatted text - use dedicated editor."
+      ],
+      "composition": [
+        "Used inside Field",
+        "value/onChange controlled"
+      ],
+      "a11yNotes": [
+        "Label required.",
+        "aria-invalid/aria-describedby for errors."
+      ],
+      "migration": null
     },
     {
       "name": "Select",
@@ -233,7 +1038,49 @@
         "value",
         "onChange",
         "options"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [
+        "inputs.test.tsx"
+      ],
+      "description": "Pick one from short list.",
+      "examples": [
+        "<Select value={v} onChange={setV} options={opts} />"
+      ],
+      "states": [
+        "default",
+        "open",
+        "error",
+        "disabled"
+      ],
+      "related": [
+        "Combobox",
+        "Segmented",
+        "Field"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/inputs.tsx",
+      "whenNotToUse": [
+        "Long/searchable list - use Combobox.",
+        "2-4 visible options - consider Segmented/RadioCards.",
+        "Multi-select tags - use Combobox/tag mode."
+      ],
+      "composition": [
+        "options: {value,label}[]",
+        "Used inside Field"
+      ],
+      "a11yNotes": [
+        "Native select semantics preferred where used.",
+        "Label required.",
+        "Error state exposed."
+      ],
+      "migration": null
     },
     {
       "name": "Combobox",
@@ -243,7 +1090,49 @@
         "options",
         "value",
         "onChange"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [
+        "inputs.test.tsx"
+      ],
+      "description": "Pick/search from long list; supports tags/creatable.",
+      "examples": [
+        "<Combobox options={opts} value={v} onChange={setV} />"
+      ],
+      "states": [
+        "default",
+        "open",
+        "filtered",
+        "selected",
+        "error",
+        "disabled"
+      ],
+      "related": [
+        "Select",
+        "Field"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/inputs.tsx",
+      "whenNotToUse": [
+        "Short fixed list (<~7) - use Select.",
+        "Binary/tiny choice - use Segmented/Switch."
+      ],
+      "composition": [
+        "options/value/onChange",
+        "supports search/tags/creatable as implemented"
+      ],
+      "a11yNotes": [
+        "Combobox/listbox ARIA pattern.",
+        "Keyboard: arrows, Enter, Escape.",
+        "Active descendant/focus managed."
+      ],
+      "migration": null
     },
     {
       "name": "Segmented",
@@ -254,7 +1143,44 @@
         "onChange",
         "options",
         "label"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [
+        "inputs.test.tsx"
+      ],
+      "description": "Pick one of 2-4 options.",
+      "examples": [
+        "<Segmented value={v} onChange={setV} options={opts} label='View' />"
+      ],
+      "states": [
+        "active",
+        "inactive",
+        "disabled"
+      ],
+      "related": [
+        "Select"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/inputs.tsx",
+      "whenNotToUse": [
+        "More than ~4 options - use Select/Combobox.",
+        "Independent toggles - use Checkbox/Switch."
+      ],
+      "composition": [
+        "options/value/onChange/label"
+      ],
+      "a11yNotes": [
+        "Radiogroup or equivalent semantics.",
+        "Arrow key navigation.",
+        "Label/group label required."
+      ],
+      "migration": null
     },
     {
       "name": "Switch",
@@ -263,7 +1189,47 @@
       "props": [
         "checked",
         "onChange"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [
+        "inputs.test.tsx"
+      ],
+      "description": "Boolean toggle setting.",
+      "examples": [
+        "<Switch checked={on} onChange={setOn} />"
+      ],
+      "states": [
+        "on",
+        "off",
+        "disabled",
+        "focus"
+      ],
+      "related": [
+        "Checkbox",
+        "Field"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/inputs.tsx",
+      "whenNotToUse": [
+        "Choice that requires Save/submit to take effect - use Checkbox or form control.",
+        "More than two states - use Select/Segmented."
+      ],
+      "composition": [
+        "checked/onChange",
+        "label via Field/wrapper"
+      ],
+      "a11yNotes": [
+        "role=switch or native checkbox semantics with toggle UI.",
+        "Label required.",
+        "State announced."
+      ],
+      "migration": null
     },
     {
       "name": "Checkbox",
@@ -273,7 +1239,47 @@
         "checked",
         "onChange",
         "label"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [
+        "inputs.test.tsx"
+      ],
+      "description": "Boolean choice in form/list.",
+      "examples": [
+        "<Checkbox checked={on} onChange={setOn} label='Accept' />"
+      ],
+      "states": [
+        "checked",
+        "unchecked",
+        "indeterminate",
+        "disabled",
+        "focus"
+      ],
+      "related": [
+        "Switch",
+        "Field"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/inputs.tsx",
+      "whenNotToUse": [
+        "Immediate-setting toggle with on/off semantics - consider Switch.",
+        "Single choice among many - use Radio/Select."
+      ],
+      "composition": [
+        "checked/onChange/label"
+      ],
+      "a11yNotes": [
+        "Native checkbox semantics.",
+        "Label associated.",
+        "Indeterminate state exposed when used."
+      ],
+      "migration": null
     },
     {
       "name": "Icon",
@@ -282,7 +1288,41 @@
       "props": [
         "name",
         "size"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Line icon from @belikh/jupiter-graphics.",
+      "examples": [
+        "<Icon name='search' size={16} />"
+      ],
+      "states": [
+        "default"
+      ],
+      "related": [
+        "Spot",
+        "Btn"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/Icon.tsx",
+      "whenNotToUse": [
+        "Meaningful illustration - use Spot or image with alt.",
+        "Icon-only without accessible name on interactive parent."
+      ],
+      "composition": [
+        "name from @belikh/jupiter-graphics",
+        "size"
+      ],
+      "a11yNotes": [
+        "Decorative by default; aria-hidden when paired with text.",
+        "If meaningful alone, provide aria-label/title."
+      ],
+      "migration": null
     },
     {
       "name": "Spot",
@@ -291,7 +1331,41 @@
       "props": [
         "name",
         "size"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Spot illustration for empty/error states.",
+      "examples": [
+        "<Spot name='empty' size={96} />"
+      ],
+      "states": [
+        "default"
+      ],
+      "related": [
+        "EmptyState",
+        "Icon"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/Icon.tsx",
+      "whenNotToUse": [
+        "Small inline icon - use Icon.",
+        "Meaningful data graphic - use chart with text alternative."
+      ],
+      "composition": [
+        "name from graphics spots",
+        "size"
+      ],
+      "a11yNotes": [
+        "Usually decorative in EmptyState; hide from AT when redundant.",
+        "If conveying meaning, provide text alternative."
+      ],
+      "migration": null
     },
     {
       "name": "createCollection",
@@ -300,7 +1374,43 @@
       "props": [
         "seed",
         "opts.failWhen"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [
+        "mock.test.ts"
+      ],
+      "description": "Mock async collection with latency/failure injection.",
+      "examples": [
+        "const c = createCollection(seed, { latency: 200 });"
+      ],
+      "states": [
+        "ready"
+      ],
+      "related": [
+        "useCollection",
+        "SyncStatus",
+        "ConflictPrompt"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/mock.ts",
+      "whenNotToUse": [
+        "Real backend integration - implement adapter/service.",
+        "Non-collection state - use appropriate store."
+      ],
+      "composition": [
+        "seed rows",
+        "opts: latency/failWhen/etc"
+      ],
+      "a11yNotes": [
+        "No UI; UI using it must handle loading/error/offline states."
+      ],
+      "migration": null
     },
     {
       "name": "useCollection",
@@ -308,13 +1418,91 @@
       "when": "Live rows + loading state + a save that fits DataTable onCommit",
       "props": [
         "collection"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [
+        "mock.test.ts",
+        "sync.test.tsx"
+      ],
+      "description": "Live collection rows/state/save for DataTable.",
+      "examples": [
+        "const { rows, save, state } = useCollection(collection);"
+      ],
+      "states": [
+        "loading",
+        "ready",
+        "error",
+        "stale",
+        "offline"
+      ],
+      "related": [
+        "createCollection",
+        "DataTable",
+        "SyncStatus",
+        "ConflictPrompt"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/mock.ts",
+      "whenNotToUse": [
+        "Real API with different contract - wrap via adapter matching expected shape.",
+        "Simple local state - use React state."
+      ],
+      "composition": [
+        "collection from createCollection/adapter",
+        "returns rows/state/save/conflict/refresh"
+      ],
+      "a11yNotes": [
+        "No UI; pair with SyncStatus/ConflictPrompt and announce save errors."
+      ],
+      "migration": null
     },
     {
       "name": "usePrefs",
       "file": "store.tsx",
       "when": "Theme, density, language, editCommit, toast (with undo)",
-      "props": []
+      "props": [],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [
+        "store.toast.test.tsx"
+      ],
+      "description": "Preferences hook: theme, density, language, toast, edit mode.",
+      "examples": [
+        "const { toast, prefs } = usePrefs();"
+      ],
+      "states": [
+        "ready"
+      ],
+      "related": [
+        "Editable",
+        "Alert"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/store.tsx",
+      "whenNotToUse": [
+        "App-specific domain state - use domain store.",
+        "Server-synced user settings needing backend source of truth."
+      ],
+      "composition": [
+        "PrefsProvider context",
+        "theme/density/language/editCommit/toast"
+      ],
+      "a11yNotes": [
+        "Toast announcements should use live region; errors persist.",
+        "Theme/contrast changes must preserve readability."
+      ],
+      "migration": null
     },
     {
       "name": "useDraft",
@@ -323,7 +1511,43 @@
       "props": [
         "key",
         "initial"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Persist form draft across reloads.",
+      "examples": [
+        "const [draft, setDraft, clear] = useDraft('key', initial);"
+      ],
+      "states": [
+        "clean",
+        "dirty",
+        "restored"
+      ],
+      "related": [
+        "useAutosave",
+        "useUnsavedGuard",
+        "FormSummary"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/forms.tsx",
+      "whenNotToUse": [
+        "Server-owned draft/versioning - use backend drafts.",
+        "Ephemeral field not worth persisting."
+      ],
+      "composition": [
+        "key, initial",
+        "returns [draft,setDraft,clear,restored] shape as implemented"
+      ],
+      "a11yNotes": [
+        "Restored-draft notice must be visible and announced."
+      ],
+      "migration": null
     },
     {
       "name": "useAutosave",
@@ -333,7 +1557,45 @@
         "value",
         "save",
         "delay"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Autosave form value after edits stop.",
+      "examples": [
+        "const { status, error, retry } = useAutosave({ value, save });"
+      ],
+      "states": [
+        "idle",
+        "saving",
+        "saved",
+        "error"
+      ],
+      "related": [
+        "SaveStatusText",
+        "useDraft",
+        "useUnsavedGuard"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/forms.tsx",
+      "whenNotToUse": [
+        "Explicit submit/approval workflow - use form submit.",
+        "High-risk changes needing confirmation - confirm before save."
+      ],
+      "composition": [
+        "value/save/delay",
+        "returns status/error/retry"
+      ],
+      "a11yNotes": [
+        "Save status exposed via SaveStatusText/aria-live.",
+        "Errors actionable with retry."
+      ],
+      "migration": null
     },
     {
       "name": "SaveStatusText",
@@ -343,7 +1605,42 @@
         "status",
         "error",
         "onRetry"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Autosave status text with retry.",
+      "examples": [
+        "<SaveStatusText status={status} error={error} onRetry={retry} />"
+      ],
+      "states": [
+        "idle",
+        "saving",
+        "saved",
+        "error"
+      ],
+      "related": [
+        "useAutosave"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/forms.tsx",
+      "whenNotToUse": [
+        "Non-autosave forms - use submit feedback/Alert.",
+        "Silent background sync - use SyncStatus."
+      ],
+      "composition": [
+        "status/error/onRetry"
+      ],
+      "a11yNotes": [
+        "Uses polite live region for status changes.",
+        "Retry control keyboard accessible."
+      ],
+      "migration": null
     },
     {
       "name": "useUnsavedGuard",
@@ -351,7 +1648,40 @@
       "when": "Warn before leaving a page with unsaved changes (route links and reload)",
       "props": [
         "dirty"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Warn before leaving with unsaved changes.",
+      "examples": [
+        "useUnsavedGuard(dirty);"
+      ],
+      "states": [
+        "clean",
+        "dirty"
+      ],
+      "related": [
+        "useDraft",
+        "useAutosave"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/forms.tsx",
+      "whenNotToUse": [
+        "Autosave with reliable save state - guard may be unnecessary.",
+        "No navigation risk."
+      ],
+      "composition": [
+        "dirty boolean"
+      ],
+      "a11yNotes": [
+        "Guard dialog/message must be keyboard accessible and clear."
+      ],
+      "migration": null
     },
     {
       "name": "usePublishSelection",
@@ -361,7 +1691,40 @@
         "source",
         "count",
         "actions"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Publish row selection actions to command palette.",
+      "examples": [
+        "usePublishSelection({ source: 'table', count, actions });"
+      ],
+      "states": [
+        "none",
+        "selected"
+      ],
+      "related": [
+        "DataTable",
+        "BulkEditPanel"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/selection.ts",
+      "whenNotToUse": [
+        "Selection not actionable from command palette - skip.",
+        "DataTable selection - DataTable handles publishing."
+      ],
+      "composition": [
+        "source/count/actions"
+      ],
+      "a11yNotes": [
+        "Published actions need clear labels and keyboard access in palette."
+      ],
+      "migration": null
     },
     {
       "name": "parseDateShortcut",
@@ -370,7 +1733,40 @@
       "props": [
         "text",
         "now"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Parse date shortcuts like 'tomorrow', '+3d'.",
+      "examples": [
+        "parseDateShortcut('next mon')"
+      ],
+      "states": [
+        "valid",
+        "invalid"
+      ],
+      "related": [
+        "Editable",
+        "FieldEditor"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/forms.tsx",
+      "whenNotToUse": [
+        "Complex natural-language scheduling - use dedicated parser/service.",
+        "Locale-specific formats beyond supported shortcuts - validate explicitly."
+      ],
+      "composition": [
+        "text, now?"
+      ],
+      "a11yNotes": [
+        "No UI; expose parse errors/accepted format hints in input UI."
+      ],
+      "migration": null
     },
     {
       "name": "usePasteFill",
@@ -379,7 +1775,41 @@
       "props": [
         "ref",
         "onFilled"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Fill form fields from pasted label/value or TSV.",
+      "examples": [
+        "usePasteFill(ref, onFilled);"
+      ],
+      "states": [
+        "idle",
+        "filled"
+      ],
+      "related": [
+        "Field",
+        "useFieldErrors"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/forms.tsx",
+      "whenNotToUse": [
+        "Untrusted paste mapping without review - confirm mapping for sensitive fields.",
+        "Single simple input."
+      ],
+      "composition": [
+        "ref, onFilled handler"
+      ],
+      "a11yNotes": [
+        "Announce filled fields/result.",
+        "Do not silently overwrite without user awareness for sensitive forms."
+      ],
+      "migration": null
     },
     {
       "name": "useFieldErrors",
@@ -388,7 +1818,44 @@
       "props": [
         "values",
         "rules"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Field validation on blur + submit summary.",
+      "examples": [
+        "const { errors, onBlur, onSubmit } = useFieldErrors(values, rules);"
+      ],
+      "states": [
+        "clean",
+        "invalid",
+        "submitted"
+      ],
+      "related": [
+        "FormSummary",
+        "Field",
+        "usePasteFill"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/forms.tsx",
+      "whenNotToUse": [
+        "Schema-form library already owns validation - avoid double ownership.",
+        "Single trivial field with no submit summary need."
+      ],
+      "composition": [
+        "values/rules",
+        "pairs with Field and FormSummary"
+      ],
+      "a11yNotes": [
+        "Errors associated to fields; summary links move focus.",
+        "Validate on blur/submit per pattern."
+      ],
+      "migration": null
     },
     {
       "name": "FormSummary",
@@ -397,7 +1864,42 @@
       "props": [
         "items",
         "onJump"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Submit error summary with jump links.",
+      "examples": [
+        "<FormSummary items={items} onJump={jump} />"
+      ],
+      "states": [
+        "hidden",
+        "visible"
+      ],
+      "related": [
+        "useFieldErrors",
+        "Field"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/forms.tsx",
+      "whenNotToUse": [
+        "Inline-only single error with no submit summary - Field error may suffice.",
+        "No failed submit state."
+      ],
+      "composition": [
+        "items: {id,label,message}[]",
+        "onJump focuses field"
+      ],
+      "a11yNotes": [
+        "role=alert/status on submit failure.",
+        "Jump links keyboard accessible and move focus to field."
+      ],
+      "migration": null
     },
     {
       "name": "SameAsAbove",
@@ -406,7 +1908,42 @@
       "props": [
         "checked",
         "onChange"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Checkbox to copy repeated block values.",
+      "examples": [
+        "<SameAsAbove checked={same} onChange={setSame} />"
+      ],
+      "states": [
+        "checked",
+        "unchecked"
+      ],
+      "related": [
+        "Field",
+        "Checkbox"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/forms.tsx",
+      "whenNotToUse": [
+        "Fields not semantically equivalent - do not copy silently.",
+        "Complex conditional mapping - use explicit controls."
+      ],
+      "composition": [
+        "checked/onChange",
+        "pair with address/block fields"
+      ],
+      "a11yNotes": [
+        "Checkbox label clear about what is copied.",
+        "Copied changes announced or visibly reflected."
+      ],
+      "migration": null
     },
     {
       "name": "Disclosure",
@@ -415,7 +1952,42 @@
       "props": [
         "label",
         "defaultOpen"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Progressive disclosure toggle for advanced fields.",
+      "examples": [
+        "<Disclosure label='Advanced'>{fields}</Disclosure>"
+      ],
+      "states": [
+        "collapsed",
+        "expanded"
+      ],
+      "related": [
+        "Panel",
+        "Section"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Critical required fields - do not hide by default.",
+        "Navigation tabs - use Tabs."
+      ],
+      "composition": [
+        "label/defaultOpen",
+        "children content"
+      ],
+      "a11yNotes": [
+        "Button controls region with aria-expanded/aria-controls.",
+        "Content visible/focusable only when expanded as appropriate."
+      ],
+      "migration": null
     },
     {
       "name": "SyncStatus",
@@ -427,7 +1999,47 @@
         "stale",
         "updatedAt",
         "onRefresh"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [
+        "sync.test.tsx"
+      ],
+      "description": "Offline/pending/stale sync indicator.",
+      "examples": [
+        "<SyncStatus online={online} pending={n} stale={stale} updatedAt={t} onRefresh={refetch} />"
+      ],
+      "states": [
+        "synced",
+        "offline",
+        "pending",
+        "stale"
+      ],
+      "related": [
+        "useCollection",
+        "ConflictPrompt",
+        "createCollection"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/sync.tsx",
+      "whenNotToUse": [
+        "No sync/offline concept - omit.",
+        "Detailed conflict resolution - use ConflictPrompt."
+      ],
+      "composition": [
+        "online/pending/stale/updatedAt/onRefresh"
+      ],
+      "a11yNotes": [
+        "Status changes announced politely.",
+        "Refresh action keyboard accessible.",
+        "Not colour-only."
+      ],
+      "migration": null
     },
     {
       "name": "ConflictPrompt",
@@ -437,13 +2049,82 @@
         "conflict",
         "field",
         "onResolve"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [
+        "sync.test.tsx"
+      ],
+      "description": "Resolve row conflict: keep mine or take theirs.",
+      "examples": [
+        "<ConflictPrompt conflict={c} field='Qty' onResolve={resolve} />"
+      ],
+      "states": [
+        "open",
+        "resolved"
+      ],
+      "related": [
+        "useCollection",
+        "SyncStatus"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/sync.tsx",
+      "whenNotToUse": [
+        "No concurrent edit conflicts - omit.",
+        "Auto-mergeable non-destructive changes - resolve automatically and inform."
+      ],
+      "composition": [
+        "conflict, field, onResolve"
+      ],
+      "a11yNotes": [
+        "Dialog/alert semantics with clear choices.",
+        "Focus managed; choices keyboard accessible."
+      ],
+      "migration": null
     },
     {
       "name": "PageSkeleton",
       "file": "kit.tsx",
       "when": "Suspense fallback for a page: header, tiles and a table, no layout shift",
-      "props": []
+      "props": [],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Page-level suspense skeleton with no layout shift.",
+      "examples": [
+        "<PageSkeleton />"
+      ],
+      "states": [
+        "loading"
+      ],
+      "related": [
+        "Skeleton",
+        "PageHeader",
+        "Panel"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Inline component loading - use Skeleton.",
+        "Content already available."
+      ],
+      "composition": [
+        "No props; full-page placeholder layout"
+      ],
+      "a11yNotes": [
+        "Mark container aria-busy; avoid reading placeholder text as content."
+      ],
+      "migration": null
     },
     {
       "name": "pushUndo",
@@ -453,7 +2134,43 @@
         "label",
         "undo",
         "redo"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Register reversible action for undo/redo.",
+      "examples": [
+        "pushUndo({ label: 'Edit', undo, redo });"
+      ],
+      "states": [
+        "pending",
+        "undone",
+        "redone"
+      ],
+      "related": [
+        "Editable",
+        "usePrefs",
+        "DataTable"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/undo.ts",
+      "whenNotToUse": [
+        "Irreversible destructive action - use ConfirmDelete.",
+        "Server-only irreversible operation without rollback."
+      ],
+      "composition": [
+        "label, undo, redo functions"
+      ],
+      "a11yNotes": [
+        "Undo/redo exposed in UI/keyboard shortcut; announce outcome.",
+        "Toast/action must be keyboard reachable."
+      ],
+      "migration": null
     },
     {
       "name": "Section",
@@ -463,7 +2180,42 @@
         "title",
         "kicker",
         "id"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Titled page section with kicker/h2.",
+      "examples": [
+        "<Section kicker='Overview' title='Status'>{children}</Section>"
+      ],
+      "states": [
+        "default"
+      ],
+      "related": [
+        "Panel",
+        "PageHeader",
+        "SettingsSection"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Card container without doc-style section heading - use Panel.",
+        "Settings split layout - use SettingsSection."
+      ],
+      "composition": [
+        "kicker/title/id",
+        "children content"
+      ],
+      "a11yNotes": [
+        "Semantic heading structure (h2/h3 as designed).",
+        "id supports anchor navigation."
+      ],
+      "migration": null
     },
     {
       "name": "Spotlight",
@@ -476,7 +2228,46 @@
         "actions",
         "children",
         "label"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [
+        "spotlight.test.tsx"
+      ],
+      "description": "Highlighted primary item with tone/status and action.",
+      "examples": [
+        "<Spotlight eyebrow='Now' title='Open incident' tone='warn'>{body}</Spotlight>"
+      ],
+      "states": [
+        "info",
+        "ok",
+        "warn",
+        "danger"
+      ],
+      "related": [
+        "Panel",
+        "Badge",
+        "Btn"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Multiple equal-priority items - use list/cards/table.",
+        "Passive info - use Panel/Alert."
+      ],
+      "composition": [
+        "eyebrow/title/tone/actions/children"
+      ],
+      "a11yNotes": [
+        "Tone not colour-only; label/text conveys meaning.",
+        "Primary action keyboard accessible."
+      ],
+      "migration": null
     },
     {
       "name": "SettingsSection",
@@ -487,7 +2278,42 @@
         "title",
         "desc",
         "children"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Settings group: description left, controls right.",
+      "examples": [
+        "<SettingsSection id='profile' title='Profile' desc='User details'>{controls}</SettingsSection>"
+      ],
+      "states": [
+        "default"
+      ],
+      "related": [
+        "SettingsRail",
+        "Section",
+        "Field"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Non-settings content - use Section/Panel.",
+        "Single small control - use Field/Panel directly."
+      ],
+      "composition": [
+        "id/title/desc",
+        "children controls"
+      ],
+      "a11yNotes": [
+        "Heading/description associated with section.",
+        "id supports SettingsRail anchor nav."
+      ],
+      "migration": null
     },
     {
       "name": "SettingsRail",
@@ -496,7 +2322,41 @@
       "props": [
         "items",
         "label"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Sticky nav for SettingsSection anchors.",
+      "examples": [
+        "<SettingsRail items={[{id:'profile',label:'Profile'}]} />"
+      ],
+      "states": [
+        "default",
+        "active"
+      ],
+      "related": [
+        "SettingsSection"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Short settings page without scroll - omit.",
+        "Primary app navigation - use Sidebar/TabBar."
+      ],
+      "composition": [
+        "items: {id,label}[] matching SettingsSection ids"
+      ],
+      "a11yNotes": [
+        "nav landmark labelled.",
+        "Current section indicated (aria-current/visual).",
+        "Keyboard focusable links."
+      ],
+      "migration": null
     },
     {
       "name": "BrandPicker",
@@ -506,7 +2366,42 @@
         "value",
         "onChange",
         "brands"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [
+        "BrandPicker.test.tsx"
+      ],
+      "description": "Pick data-brand preset from Jupiter palettes.",
+      "examples": [
+        "<BrandPicker value={brand} onChange={setBrand} />"
+      ],
+      "states": [
+        "default",
+        "selected"
+      ],
+      "related": [
+        "usePrefs"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/BrandPicker.tsx",
+      "whenNotToUse": [
+        "Arbitrary colour picker - use colour input/design tool.",
+        "Token-level theme authoring - use token tooling."
+      ],
+      "composition": [
+        "value/onChange/brands presets"
+      ],
+      "a11yNotes": [
+        "Choices labelled with brand names, not colour-only.",
+        "Keyboard/selection state exposed."
+      ],
+      "migration": null
     },
     {
       "name": "Callout",
@@ -515,7 +2410,41 @@
       "props": [
         "variant",
         "title"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Short info/warn/danger note.",
+      "examples": [
+        "<Callout variant='warn' title='Careful'>Text</Callout>"
+      ],
+      "states": [
+        "info",
+        "warn",
+        "danger"
+      ],
+      "related": [
+        "Alert"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Urgent actionable alert - use Alert.",
+        "Form validation error - use Field error/FormSummary."
+      ],
+      "composition": [
+        "variant/title/children"
+      ],
+      "a11yNotes": [
+        "Variant conveyed by text/title, not colour alone.",
+        "Semantic structure readable in outline."
+      ],
+      "migration": null
     },
     {
       "name": "KeyValue",
@@ -523,7 +2452,40 @@
       "when": "A mono key / value list for a few facts",
       "props": [
         "items"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Mono key/value fact list.",
+      "examples": [
+        "<KeyValue items={[{key:'ID',value:'123'}]} />"
+      ],
+      "states": [
+        "default"
+      ],
+      "related": [
+        "Panel",
+        "Section"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/kit.tsx",
+      "whenNotToUse": [
+        "Tabular multi-row dataset - use SimpleTable/DataTable.",
+        "Editable fields - use Field/Editable."
+      ],
+      "composition": [
+        "items: {key,value}[]"
+      ],
+      "a11yNotes": [
+        "Use dl/dt/dd or equivalent semantic structure.",
+        "Readable key/value pairing."
+      ],
+      "migration": null
     },
     {
       "name": "SimpleTable",
@@ -533,7 +2495,41 @@
         "columns",
         "rows",
         "maxHeight"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Small static sortable table; use DataTable for large/editable data.",
+      "examples": [
+        "<SimpleTable columns={cols} rows={rows} />"
+      ],
+      "states": [
+        "default",
+        "sorted",
+        "empty"
+      ],
+      "related": [
+        "DataTable"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/simpletable.tsx",
+      "whenNotToUse": [
+        "Large/editable/filterable/server data - use DataTable.",
+        "Complex cell interactions - use DataTable."
+      ],
+      "composition": [
+        "columns/rows/maxHeight"
+      ],
+      "a11yNotes": [
+        "Semantic table markup with headers.",
+        "Sort state exposed with aria-sort when sortable."
+      ],
+      "migration": null
     },
     {
       "name": "StatTile",
@@ -545,7 +2541,44 @@
         "delta",
         "spark",
         "sub"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "KPI tile with value, delta, sparkline.",
+      "examples": [
+        "<StatTile label='Users' value='1,024' delta='+4%' />"
+      ],
+      "states": [
+        "default",
+        "up",
+        "down",
+        "neutral"
+      ],
+      "related": [
+        "LineChart",
+        "BarChart",
+        "Panel"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/Charts.tsx",
+      "whenNotToUse": [
+        "Complex chart analysis - use LineChart/BarChart.",
+        "Non-KPI decorative number - use text."
+      ],
+      "composition": [
+        "label/value/delta/spark/sub"
+      ],
+      "a11yNotes": [
+        "Value and delta readable as text.",
+        "Sparkline has text alternative/aria-hidden if redundant."
+      ],
+      "migration": null
     },
     {
       "name": "LineChart",
@@ -557,7 +2590,46 @@
         "area",
         "smooth",
         "height"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Line/area time series chart with tooltip and table toggle.",
+      "examples": [
+        "<LineChart series={series} labels={labels} />"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "hover",
+        "table-view"
+      ],
+      "related": [
+        "BarChart",
+        "Donut",
+        "StatTile"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/Charts.tsx",
+      "whenNotToUse": [
+        "Part-to-whole at one point - use Donut/BarChart.",
+        "Tiny KPI trend only - use StatTile spark.",
+        "Precise table-first reading - use SimpleTable/DataTable."
+      ],
+      "composition": [
+        "series/labels/area/smooth/height"
+      ],
+      "a11yNotes": [
+        "Provide data-table toggle/text alternative.",
+        "Tooltip not sole info carrier.",
+        "Colour + pattern/label differentiation; reduced motion respected."
+      ],
+      "migration": null
     },
     {
       "name": "BarChart",
@@ -565,7 +2637,44 @@
       "when": "Categorical bars (horizontal or vertical)",
       "props": [
         "data"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Categorical bar chart (vertical/horizontal).",
+      "examples": [
+        "<BarChart data={data} />"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "hover",
+        "table-view"
+      ],
+      "related": [
+        "LineChart",
+        "Donut",
+        "StatTile"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/Charts.tsx",
+      "whenNotToUse": [
+        "Continuous time-series trend emphasis - consider LineChart.",
+        "Part-to-whole single composition - consider Donut."
+      ],
+      "composition": [
+        "data series/categories"
+      ],
+      "a11yNotes": [
+        "Data-table toggle/text alternative.",
+        "Axis/values labelled; colour not sole meaning."
+      ],
+      "migration": null
     },
     {
       "name": "Donut",
@@ -573,7 +2682,44 @@
       "when": "Part-to-whole ring with a centre label",
       "props": [
         "data"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "stable",
+      "since": "1.0.0",
+      "a11y": "reviewed",
+      "tests": [],
+      "description": "Part-to-whole ring chart with centre label.",
+      "examples": [
+        "<Donut data={data} />"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "hover",
+        "table-view"
+      ],
+      "related": [
+        "LineChart",
+        "BarChart",
+        "StatTile"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/Charts.tsx",
+      "whenNotToUse": [
+        "Many categories or precise comparison - use BarChart/SimpleTable.",
+        "Time series - use LineChart."
+      ],
+      "composition": [
+        "data segments, centre label"
+      ],
+      "a11yNotes": [
+        "Data-table/text alternative available.",
+        "Segments labelled; not colour-only."
+      ],
+      "migration": null
     },
     {
       "name": "Terrain",
@@ -589,7 +2735,45 @@
         "height",
         "title",
         "summary"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [
+        "Terrain.test.tsx"
+      ],
+      "description": "Contour map of linked items as SVG.",
+      "examples": [
+        "<Terrain nodes={nodes} links={links} layout='links' />"
+      ],
+      "states": [
+        "default",
+        "focus",
+        "empty"
+      ],
+      "related": [
+        "Icon",
+        "StageBadge"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/Terrain.tsx",
+      "whenNotToUse": [
+        "Precise geographic map - use map component.",
+        "Large dense graph needing graph-specific controls - evaluate dedicated graph."
+      ],
+      "composition": [
+        "nodes/links/layout/focus/legend"
+      ],
+      "a11yNotes": [
+        "SVG has title/summary.",
+        "Links/nodes keyboard reachable as real links where applicable.",
+        "Provide text alternative/list for key data."
+      ],
+      "migration": null
     },
     {
       "name": "Planner",
@@ -605,7 +2789,47 @@
         "compact",
         "maxHeight",
         "ariaLabel"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [
+        "Planner.test.tsx"
+      ],
+      "description": "Grid planner: rows by resource, columns by time/day.",
+      "examples": [
+        "<Planner columns={cols} rows={rows} cell={cell} />"
+      ],
+      "states": [
+        "default",
+        "selected",
+        "compact",
+        "empty"
+      ],
+      "related": [
+        "PlanChip",
+        "PlanLegend"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/Planner.tsx",
+      "whenNotToUse": [
+        "Simple list/calendar event feed - use list/calendar view.",
+        "DataTable-style record editing - use DataTable."
+      ],
+      "composition": [
+        "columns/rows/cell renderer",
+        "PlanChip/PlanLegend companions"
+      ],
+      "a11yNotes": [
+        "Grid semantics/labels for rows and columns.",
+        "Arrow key navigation; selection announced.",
+        "Sticky headers maintain context."
+      ],
+      "migration": null
     },
     {
       "name": "PlanChip",
@@ -614,7 +2838,44 @@
       "props": [
         "block (code, label, series, tone, note, quiet, pending)",
         "compact"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [
+        "Planner.test.tsx"
+      ],
+      "description": "Single plan block chip.",
+      "examples": [
+        "<PlanChip block={{code:'A',label:'Shift',tone:'ok'}} />"
+      ],
+      "states": [
+        "default",
+        "quiet",
+        "pending"
+      ],
+      "related": [
+        "Planner",
+        "PlanLegend"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/Planner.tsx",
+      "whenNotToUse": [
+        "Interactive selection outside Planner context without semantics - add button semantics.",
+        "Generic badge - use Badge."
+      ],
+      "composition": [
+        "block: {code,label,series,tone,note,quiet,pending}"
+      ],
+      "a11yNotes": [
+        "Text/code conveys meaning; colour not sole.",
+        "If interactive, use button semantics and focus styles."
+      ],
+      "migration": null
     },
     {
       "name": "PlanLegend",
@@ -623,7 +2884,41 @@
       "props": [
         "items",
         "label"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [
+        "Planner.test.tsx"
+      ],
+      "description": "Legend for Planner codes/colours.",
+      "examples": [
+        "<PlanLegend items={items} />"
+      ],
+      "states": [
+        "default"
+      ],
+      "related": [
+        "Planner",
+        "PlanChip"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/Planner.tsx",
+      "whenNotToUse": [
+        "Planner not present.",
+        "Legend data embedded elsewhere accessibly."
+      ],
+      "composition": [
+        "items/label"
+      ],
+      "a11yNotes": [
+        "Legend text readable; colours paired with labels/codes."
+      ],
+      "migration": null
     },
     {
       "name": "TabBar",
@@ -633,13 +2928,82 @@
         "items (to, label, icon, end, count)",
         "label",
         "always"
-      ]
+      ],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [
+        "TabBar.test.tsx"
+      ],
+      "description": "Bottom phone navigation, 3-5 destinations.",
+      "examples": [
+        "<TabBar items={[{to:'/home',label:'Home',icon:'home'}]} />"
+      ],
+      "states": [
+        "active",
+        "inactive"
+      ],
+      "related": [
+        "Tabs"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/TabBar.tsx",
+      "whenNotToUse": [
+        "Desktop primary nav - use Sidebar/TopBar.",
+        "More than 5 destinations - use nav patterns.",
+        "In-page content tabs - use Tabs."
+      ],
+      "composition": [
+        "items: {to,label,icon,end,count}[]"
+      ],
+      "a11yNotes": [
+        "nav landmark labelled.",
+        "Active route indicated (aria-current).",
+        "Icon+label visible; count announced."
+      ],
+      "migration": null
     },
     {
       "name": "initTouchMode",
       "file": "touch.ts",
       "when": "Call once at start so phones and tablets get 44px targets (styles/touch.css); keeps a person's own choice",
-      "props": []
+      "props": [],
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "1.0.0",
+      "a11y": "partial",
+      "tests": [],
+      "description": "Init touch target sizing on phones/tablets.",
+      "examples": [
+        "initTouchMode();"
+      ],
+      "states": [
+        "active"
+      ],
+      "related": [
+        "TabBar"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "import": "@belikh/jupiter-ui/touch.ts",
+      "whenNotToUse": [
+        "Non-web/non-DOM environment.",
+        "Designs that must never adapt touch targets - avoid overriding accessibility defaults."
+      ],
+      "composition": [
+        "Call once at app start; works with touch.css"
+      ],
+      "a11yNotes": [
+        "Ensures >=44px touch targets where applied.",
+        "Respects user choice where implemented."
+      ],
+      "migration": null
     }
   ]
 }

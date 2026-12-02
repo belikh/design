@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "kind": "jupiter-performance-baseline",
+  "measuredAt": "2026-12-02T08:29:34.634Z",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "command": "node scripts/measure-performance.mjs",
+  "checkOnly": false,
+  "distInventory": {
+    "tokenCss": {
+      "count": 9,
+      "totalBytes": 239056,
+      "totalGzipBytes": 29055,
+      "files": [
+        {
+          "path": "packages/tokens/dist/jupiter-components.css",
+          "bytes": 18521,
+          "gzipBytes": 4031
+        },
+        {
+          "path": "packages/tokens/dist/jupiter-fonts.css",
+          "bytes": 2479,
+          "gzipBytes": 424
+        },
+        {
+          "path": "packages/tokens/dist/jupiter-gtk-dark.css",
+          "bytes": 3214,
+          "gzipBytes": 707
+        },
+        {
+          "path": "packages/tokens/dist/jupiter-gtk-light.css",
+          "bytes": 3183,
+          "gzipBytes": 703
+        },
+        {
+          "path": "packages/tokens/dist/jupiter-gtk-widgets.css",
+          "bytes": 2124,
+          "gzipBytes": 599
+        },
+        {
+          "path": "packages/tokens/dist/jupiter-kiosk.css",
+          "bytes": 1235,
+          "gzipBytes": 524
+        },
+        {
+          "path": "packages/tokens/dist/jupiter-tailwind.css",
+          "bytes": 1178,
+          "gzipBytes": 437
+        },
+        {
+          "path": "packages/tokens/dist/jupiter-tokens.css",
+          "bytes": 94422,
+          "gzipBytes": 8874
+        },
+        {
+          "path": "packages/tokens/dist/jupiter.css",
+          "bytes": 112700,
+          "gzipBytes": 12756
+        }
+      ]
+    },
+    "adminAssets": {
+      "jsCount": 386,
+      "cssCount": 19,
+      "jsTotalBytes": 7954530,
+      "jsTotalGzipBytes": 2738185,
+      "cssTotalBytes": 362700,
+      "cssTotalGzipBytes": 63821,
+      "maxJs": {
+        "path": "apps/admin/dist/assets/index-aEka5TER.js",
+        "bytes": 605943,
+        "gzipBytes": 187303
+      },
+      "maxCss": {
+        "path": "apps/admin/dist/assets/index-KnfBCHeU.css",
+        "bytes": 176457,
+        "gzipBytes": 23490
+      }
+    }
+  },
+  "budgets": [
+    {
+      "id": "core-js-gzip",
+      "area": "Core package JS",
+      "metric": "Minimal consumer JS bundle (gzip), app importing @belikh/jupiter-ui/core only",
+      "threshold": 61440,
+      "thresholdUnit": "gzipBytes",
+      "thresholdLabel": "<= 60 KB gzip",
+      "status": "unknown",
+      "enforce": false,
+      "manual": false,
+      "harness": null,
+      "current": {
+        "value": null,
+        "bytes": null,
+        "gzipBytes": null,
+        "source": "no clean consumer fixture build output in repo"
+      },
+      "evidence": "not measured; requires clean Vite consumer fixture importing @belikh/jupiter-ui/core only",
+      "measuredAt": null
+    },
+    {
+      "id": "core-css-gzip",
+      "area": "Core package CSS",
+      "metric": "Initial CSS bundle (gzip), tokens + core components",
+      "threshold": 35840,
+      "thresholdUnit": "gzipBytes",
+      "thresholdLabel": "<= 35 KB gzip",
+      "status": "pass",
+      "enforce": true,
+      "manual": false,
+      "harness": null,
+      "current": {
+        "value": 12756,
+        "bytes": 112700,
+        "gzipBytes": 12756,
+        "source": "packages/tokens/dist/jupiter.css"
+      },
+      "evidence": "packages/tokens/dist/jupiter.css",
+      "measuredAt": "2026-12-02T08:29:34.634Z"
+    },
+    {
+      "id": "charts-js-gzip",
+      "area": "Charts",
+      "metric": "Additional JS (gzip) when importing @belikh/jupiter-ui/charts",
+      "threshold": 46080,
+      "thresholdUnit": "gzipBytes",
+      "thresholdLabel": "<= 45 KB gzip",
+      "status": "unknown",
+      "enforce": false,
+      "manual": false,
+      "harness": null,
+      "current": {
+        "value": null,
+        "bytes": null,
+        "gzipBytes": null,
+        "source": "no clean core-vs-charts consumer fixture build output in repo"
+      },
+      "evidence": "not measured; requires core-vs-charts consumer fixtures and gzip delta",
+      "measuredAt": null
+    },
+    {
+      "id": "charts-render-100pts",
+      "area": "Charts",
+      "metric": "Chart render/update cost, 100 points, 60 fps target",
+      "threshold": 16,
+      "thresholdUnit": "ms",
+      "thresholdLabel": "<= 16 ms render, <= 8 ms update",
+      "status": "pending-manual",
+      "enforce": false,
+      "manual": true,
+      "harness": {
+        "type": "browser-bench",
+        "status": "pending",
+        "command": "node scripts/measure-performance.mjs --manual charts-render-100pts",
+        "fixture": "bench/charts-100pts (to be implemented)",
+        "notes": "Capture render/update median+p95 with Performance API/Playwright on representative runner."
+      },
+      "current": {
+        "value": null,
+        "unit": "ms",
+        "renderMs": null,
+        "updateMs": null,
+        "source": "manual harness pending"
+      },
+      "evidence": "manual/pending; browser benchmark harness not implemented",
+      "measuredAt": "2026-12-02T08:29:34.634Z"
+    },
+    {
+      "id": "icons-route-payload",
+      "area": "Icons/graphics",
+      "metric": "Icon/spot asset payload per route (gzip/transfer), lazy-loaded",
+      "threshold": 20480,
+      "thresholdUnit": "gzipBytes",
+      "thresholdLabel": "<= 20 KB initial, <= 100 KB route",
+      "status": "unknown",
+      "enforce": false,
+      "manual": false,
+      "harness": null,
+      "current": {
+        "value": null,
+        "bytes": null,
+        "gzipBytes": null,
+        "source": "no route-level network payload capture in repo"
+      },
+      "evidence": "not measured; requires Playwright route network capture on representative routes",
+      "measuredAt": null
+    },
+    {
+      "id": "table-render-100",
+      "area": "Tables",
+      "metric": "DataTable render, 100 rows, comfortable mode",
+      "threshold": 100,
+      "thresholdUnit": "ms",
+      "thresholdLabel": "<= 100 ms",
+      "status": "pending-manual",
+      "enforce": false,
+      "manual": true,
+      "harness": {
+        "type": "browser-bench",
+        "status": "pending",
+        "command": "node scripts/measure-performance.mjs --manual table-render-100",
+        "fixture": "bench/datatable-100 (to be implemented)",
+        "notes": "Use React profiler/browser performance marks in deterministic fixture."
+      },
+      "current": {
+        "value": null,
+        "unit": "ms",
+        "source": "manual harness pending"
+      },
+      "evidence": "manual/pending; table benchmark harness not implemented",
+      "measuredAt": "2026-12-02T08:29:34.634Z"
+    },
+    {
+      "id": "table-render-10k-virtual",
+      "area": "Tables",
+      "metric": "DataTable render, 10,000 rows, virtualised",
+      "threshold": 300,
+      "thresholdUnit": "ms",
+      "thresholdLabel": "<= 300 ms initial, <= 16 ms scroll frame budget",
+      "status": "pending-manual",
+      "enforce": false,
+      "manual": true,
+      "harness": {
+        "type": "browser-bench",
+        "status": "pending",
+        "command": "node scripts/measure-performance.mjs --manual table-render-10k-virtual",
+        "fixture": "bench/datatable-10k-virtual (to be implemented)",
+        "notes": "Measure initial render and scroll-frame p95 in virtualised fixture."
+      },
+      "current": {
+        "value": null,
+        "unit": "ms",
+        "initialMs": null,
+        "scrollP95Ms": null,
+        "source": "manual harness pending"
+      },
+      "evidence": "manual/pending; virtualised table benchmark harness not implemented",
+      "measuredAt": "2026-12-02T08:29:34.634Z"
+    },
+    {
+      "id": "table-render-100k-server",
+      "area": "Tables",
+      "metric": "DataTable render, 100,000 rows, server/virtual mode",
+      "threshold": 500,
+      "thresholdUnit": "ms",
+      "thresholdLabel": "<= 500 ms initial, <= 16 ms scroll frame budget",
+      "status": "pending-manual",
+      "enforce": false,
+      "manual": true,
+      "harness": {
+        "type": "browser-bench",
+        "status": "pending",
+        "command": "node scripts/measure-performance.mjs --manual table-render-100k-server",
+        "fixture": "bench/datatable-100k-server (to be implemented)",
+        "notes": "Mock server adapter; confirm no full-DOM row mount; capture initial render and scroll p95."
+      },
+      "current": {
+        "value": null,
+        "unit": "ms",
+        "initialMs": null,
+        "scrollP95Ms": null,
+        "source": "manual harness pending"
+      },
+      "evidence": "manual/pending; server/virtual table benchmark harness not implemented",
+      "measuredAt": "2026-12-02T08:29:34.634Z"
+    },
+    {
+      "id": "package-install-unpacked",
+      "area": "Package install",
+      "metric": "Minimal package install size (@belikh/jupiter-tokens + @belikh/jupiter-ui + peers excluded)",
+      "threshold": 2097152,
+      "thresholdUnit": "bytes",
+      "thresholdLabel": "<= 2 MB unpacked",
+      "status": "pass",
+      "enforce": true,
+      "manual": false,
+      "harness": null,
+      "current": {
+        "value": 1059913,
+        "bytes": 1059913,
+        "gzipBytes": null,
+        "source": "npm pack --dry-run --json (tokens+ui)",
+        "detail": {
+          "tokens": {
+            "unpackedSize": 423052,
+            "filename": "belikh-jupiter-tokens-1.10.4.tgz"
+          },
+          "ui": {
+            "unpackedSize": 636861,
+            "filename": "belikh-jupiter-ui-1.10.4.tgz"
+          }
+        }
+      },
+      "evidence": "npm pack --dry-run --json (tokens+ui)",
+      "measuredAt": "2026-12-02T08:29:34.634Z"
+    },
+    {
+      "id": "consumer-tti",
+      "area": "Consumer TTI",
+      "metric": "Time-to-interactive, minimal consumer route, representative CI runner",
+      "threshold": 2500,
+      "thresholdUnit": "ms",
+      "thresholdLabel": "<= 2.5 s",
+      "status": "pending-manual",
+      "enforce": false,
+      "manual": true,
+      "harness": {
+        "type": "browser-trace",
+        "status": "pending",
+        "command": "node scripts/measure-performance.mjs --manual consumer-tti",
+        "fixture": "examples/consumer or clean fixture route (to be implemented)",
+        "notes": "Capture Playwright+Lighthouse/trace on built consumer fixture; record environment details."
+      },
+      "current": {
+        "value": null,
+        "unit": "ms",
+        "source": "manual harness pending"
+      },
+      "evidence": "manual/pending; consumer TTI trace harness not implemented",
+      "measuredAt": "2026-12-02T08:29:34.634Z"
+    },
+    {
+      "id": "route-chunk-growth",
+      "area": "Route growth",
+      "metric": "Route chunk growth per PR",
+      "threshold": 10240,
+      "thresholdUnit": "gzipBytes",
+      "thresholdLabel": "<= 10 KB gzip regression without justification",
+      "status": "unknown",
+      "enforce": false,
+      "manual": false,
+      "harness": null,
+      "current": {
+        "value": null,
+        "bytes": null,
+        "gzipBytes": null,
+        "source": "no PR baseline comparison wired"
+      },
+      "evidence": "not measured; requires committed/CI baseline comparison per PR",
+      "measuredAt": null
+    },
+    {
+      "id": "admin-max-js-chunk",
+      "area": "Showcase/admin chunk",
+      "metric": "Monolithic admin/showcase chunk",
+      "threshold": 2097152,
+      "thresholdUnit": "bytes",
+      "thresholdLabel": "no > 2 MB monolithic chunk",
+      "status": "pass",
+      "enforce": true,
+      "manual": false,
+      "harness": null,
+      "current": {
+        "value": 605943,
+        "bytes": 605943,
+        "gzipBytes": 187303,
+        "source": "apps/admin/dist/assets/index-aEka5TER.js"
+      },
+      "evidence": "apps/admin/dist/assets/index-aEka5TER.js",
+      "measuredAt": "2026-12-02T08:29:34.634Z"
+    },
+    {
+      "id": "build-release-time",
+      "area": "Build/release",
+      "metric": "Package build and release time",
+      "threshold": 600000,
+      "thresholdUnit": "ms",
+      "thresholdLabel": "<= 10 min CI package build, <= 20 min release job",
+      "status": "pending-manual",
+      "enforce": false,
+      "manual": true,
+      "harness": {
+        "type": "ci-duration",
+        "status": "pending",
+        "command": "node scripts/measure-performance.mjs --manual build-release-time",
+        "fixture": "CI workflow timings",
+        "notes": "Record CI job durations from workflow run metadata/artifacts; alert on regression trend."
+      },
+      "current": {
+        "value": null,
+        "unit": "ms",
+        "source": "manual harness pending"
+      },
+      "evidence": "manual/pending; CI duration capture not wired",
+      "measuredAt": "2026-12-02T08:29:34.634Z"
+    },
+    {
+      "id": "generated-asset-growth",
+      "area": "Generated assets",
+      "metric": "Generated asset count and total size",
+      "threshold": null,
+      "thresholdUnit": "percent",
+      "thresholdLabel": "track; no unreviewed growth > 10%",
+      "status": "measured",
+      "enforce": false,
+      "manual": false,
+      "harness": null,
+      "current": {
+        "value": null,
+        "count": 291,
+        "bytes": 1606860,
+        "gzipBytes": 492751,
+        "source": "packages/*/dist generated outputs"
+      },
+      "evidence": "packages/*/dist generated outputs",
+      "measuredAt": "2026-12-02T08:29:34.634Z"
+    }
+  ],
+  "summary": {
+    "total": 14,
+    "pass": 3,
+    "fail": 0,
+    "measured": 1,
+    "unknown": 4,
+    "pendingManual": 6
+  }
+}

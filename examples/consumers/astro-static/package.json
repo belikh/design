@@ -1,0 +1,15 @@
+{
+  "name": "jupiter-consumer-astro-static",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@belikh/jupiter-tokens": "file:../../../packages/tokens",
+    "astro": "^5.7.0"
+  }
+}

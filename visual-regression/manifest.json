@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 1,
+  "suite": "jupiter-ds-stable-package-visual-regression",
+  "scope": "Representative stable/beta package surfaces. Not admin route crawl.",
+  "baselinePolicy": {
+    "noFakeBaselines": true,
+    "humanReviewRequired": true,
+    "deterministicFixturesRequired": true,
+    "updateCommand": "node scripts/visual-regression-harness.mjs --update --url <fixture-base-url>",
+    "compareCommand": "node scripts/visual-regression-harness.mjs --url <fixture-base-url>",
+    "baselineDir": "visual-regression/baselines",
+    "diffThreshold": {
+      "meanLuminanceDelta": 2.5,
+      "maxCellDelta": 45,
+      "grid": [
+        24,
+        14
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "typography-tokens",
+      "surface": "Typography and tokens",
+      "package": "@belikh/jupiter-ui",
+      "maturity": "stable",
+      "scope": "package",
+      "owner": "ui",
+      "fixture": "fixtures/typography-tokens.html",
+      "states": [
+        "type-scale",
+        "spacing",
+        "colour-roles",
+        "focus-ring-sample"
+      ],
+      "variants": [
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "dark",
+          "contrast": "normal",
+          "reducedMotion": false
+        }
+      ],
+      "status": "auto-captured",
+      "priority": "P0",
+      "baselineReviewed": false,
+      "baselineCapturedAt": "2026-12-02"
+    },
+    {
+      "id": "page-shells",
+      "surface": "Page shells",
+      "package": "@belikh/jupiter-ui",
+      "maturity": "stable",
+      "scope": "package",
+      "owner": "ui",
+      "fixture": "fixtures/page-shells.html",
+      "states": [
+        "app-shell-sidebar-topbar",
+        "page-header",
+        "content-container"
+      ],
+      "variants": [
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "dark",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "tablet",
+            "width": 834,
+            "height": 1112
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "mobile",
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        }
+      ],
+      "status": "auto-captured",
+      "priority": "P0",
+      "baselineReviewed": false,
+      "baselineCapturedAt": "2026-12-02"
+    },
+    {
+      "id": "recipes-list-detail-form-dashboard",
+      "surface": "List/detail/form/dashboard recipes",
+      "package": "@belikh/jupiter-ui",
+      "maturity": "stable",
+      "scope": "package",
+      "owner": "ui",
+      "fixture": "fixtures/recipes.html",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "offline"
+      ],
+      "variants": [
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "dark",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "tablet",
+            "width": 834,
+            "height": 1112
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "mobile",
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        }
+      ],
+      "status": "auto-captured",
+      "priority": "P0",
+      "baselineReviewed": false,
+      "baselineCapturedAt": "2026-12-02"
+    },
+    {
+      "id": "data-table",
+      "surface": "Data table",
+      "package": "@belikh/jupiter-ui",
+      "maturity": "stable",
+      "scope": "package",
+      "owner": "ui",
+      "fixture": "fixtures/data-table.html",
+      "states": [
+        "comfortable",
+        "dense",
+        "sorted",
+        "filtered",
+        "selected-row",
+        "empty",
+        "loading",
+        "error"
+      ],
+      "variants": [
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "dark",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "tablet",
+            "width": 834,
+            "height": 1112
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        }
+      ],
+      "status": "auto-captured",
+      "priority": "P0",
+      "baselineReviewed": false,
+      "baselineCapturedAt": "2026-12-02"
+    },
+    {
+      "id": "primary-form-states",
+      "surface": "Primary form states",
+      "package": "@belikh/jupiter-ui",
+      "maturity": "stable",
+      "scope": "package",
+      "owner": "ui",
+      "fixture": "fixtures/form-states.html",
+      "states": [
+        "default",
+        "focus",
+        "filled",
+        "validation-error",
+        "disabled",
+        "dirty-save"
+      ],
+      "variants": [
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "dark",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "mobile",
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        }
+      ],
+      "status": "auto-captured",
+      "priority": "P0",
+      "baselineReviewed": false,
+      "baselineCapturedAt": "2026-12-02"
+    },
+    {
+      "id": "dialogs-menus",
+      "surface": "Dialogs and menus",
+      "package": "@belikh/jupiter-ui",
+      "maturity": "stable",
+      "scope": "package",
+      "owner": "ui",
+      "fixture": "fixtures/dialogs-menus.html",
+      "states": [
+        "modal",
+        "drawer",
+        "confirm-destructive",
+        "menu-popover-open",
+        "focus-return-target"
+      ],
+      "variants": [
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "dark",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "mobile",
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        }
+      ],
+      "status": "auto-captured",
+      "priority": "P0",
+      "baselineReviewed": false,
+      "baselineCapturedAt": "2026-12-02"
+    },
+    {
+      "id": "feedback-states",
+      "surface": "Feedback states",
+      "package": "@belikh/jupiter-ui",
+      "maturity": "stable",
+      "scope": "package",
+      "owner": "ui",
+      "fixture": "fixtures/feedback.html",
+      "states": [
+        "alert",
+        "toast-progress",
+        "empty",
+        "skeleton",
+        "error",
+        "offline"
+      ],
+      "variants": [
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "dark",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "mobile",
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        }
+      ],
+      "status": "auto-captured",
+      "priority": "P0",
+      "baselineReviewed": false,
+      "baselineCapturedAt": "2026-12-02"
+    },
+    {
+      "id": "chart-type-legend-states",
+      "surface": "Chart type and legend states",
+      "package": "@belikh/jupiter-ui",
+      "maturity": "beta",
+      "scope": "package",
+      "owner": "ui",
+      "fixture": "fixtures/charts.html",
+      "states": [
+        "line",
+        "bar",
+        "donut",
+        "stat",
+        "legend-tooltip",
+        "empty-data-fallback"
+      ],
+      "variants": [
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "dark",
+          "contrast": "normal",
+          "reducedMotion": false
+        }
+      ],
+      "status": "auto-captured",
+      "priority": "P1",
+      "baselineReviewed": false,
+      "baselineCapturedAt": "2026-12-02"
+    },
+    {
+      "id": "kiosk-touch-layouts",
+      "surface": "Kiosk/touch layouts",
+      "package": "@belikh/jupiter-ui",
+      "maturity": "beta",
+      "scope": "package",
+      "owner": "ui",
+      "fixture": "fixtures/kiosk.html",
+      "states": [
+        "large-targets",
+        "no-hover-only-affordance",
+        "kiosk-viewport"
+      ],
+      "variants": [
+        {
+          "viewport": {
+            "name": "kiosk",
+            "width": 1024,
+            "height": 768
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "tablet",
+            "width": 834,
+            "height": 1112
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false
+        }
+      ],
+      "status": "auto-captured",
+      "priority": "P1",
+      "baselineReviewed": false,
+      "baselineCapturedAt": "2026-12-02"
+    },
+    {
+      "id": "accessibility-modes",
+      "surface": "Accessibility modes",
+      "package": "@belikh/jupiter-ui",
+      "maturity": "beta",
+      "scope": "package",
+      "owner": "ui",
+      "fixture": "fixtures/a11y-modes.html",
+      "states": [
+        "high-contrast",
+        "forced-colours",
+        "reduced-motion",
+        "zoom-200"
+      ],
+      "variants": [
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "light",
+          "contrast": "high",
+          "reducedMotion": false
+        },
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": true
+        },
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 800
+          },
+          "theme": "light",
+          "contrast": "normal",
+          "reducedMotion": false,
+          "zoom": 2
+        }
+      ],
+      "status": "auto-captured",
+      "priority": "P1",
+      "baselineReviewed": false,
+      "baselineCapturedAt": "2026-12-02"
+    }
+  ]
+}

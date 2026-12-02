@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 2.0.0
+- v2 foundations: manifest v2 validation/catalog, public API snapshot/export-map checks, docs index/tokens contract/consumer matrix/a11y matrix gates, deprecation registry, versioning policy, showcase separation plan, agent-eval/perf/visual regression scaffolds and checks
+- Add `check-all-gates.mjs` aggregator and wire gates into `npm run lint` and CI; add compat-aliases and ui-contract checks
+- Add consumer fixtures (react-vite, next-client, astro-static, plain-html, node-ssr-import), clean install matrix script, a11y static/evidence scripts, perf measurement/baseline evidence, visual regression harness/fixtures and auto-captured baselines (pending human review)
+- UI package: add group subpath barrels (`./core`, `./overlays`, `./navigation`, `./feedback`, `./preferences`, `./patterns`), remove `./*` wildcard export, keep explicit compat aliases documented
+- Add versioned-docs snapshot/publish helper scripts, build-evidence capture, showcase proof, and external `design-showcase` registry/tarball install proof
+- Docs: add v2 status/completion audit, gates/contracts/evidence docs, and update consuming/migration/support/release guidance
+
 ## 1.10.4
 - Add approved extension-point docs (`docs/extensions.md`), templates (`docs/templates.md`), migration guide (`docs/migration.md`), and adapter/wrapper guidance (`docs/adapters.md`)
 - Add scaffolds: `scripts/add-brand.mjs`, `scripts/new-component.mjs`, `scripts/promote-experiment.mjs`

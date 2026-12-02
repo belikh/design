@@ -1,19 +1,412 @@
 {
   "name": "@belikh/jupiter-ui",
-  "version": "1.10.4",
-  "description": "Jupiter UI components (React): DataTable with edit in place and bulk edit, inputs, forms, feedback, charts, preferences, mock data layer. Ships as TypeScript/CSS source for Vite and other bundlers; styled only by @belikh/jupiter-tokens variables.",
+  "version": "2.0.0",
+  "description": "Jupiter UI components (React): DataTable with edit in place and bulk edit, inputs, forms, feedback, charts, preferences, mock data layer. Ships as TypeScript/CSS source for Vite and other bundlers, with emitted declaration files for publish/type tooling; styled only by @belikh/jupiter-tokens variables.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "sideEffects": [
     "**/*.css",
     "./src/store.tsx"
   ],
   "exports": {
     "./components.manifest.json": "./src/components.manifest.json",
-    "./*": "./src/*",
+    "./kit": "./src/kit.tsx",
+    "./inputs": "./src/inputs.tsx",
+    "./forms": "./src/forms.tsx",
+    "./core": "./src/core.ts",
+    "./overlays": "./src/overlays.ts",
+    "./navigation": "./src/navigation.ts",
+    "./feedback": "./src/feedback.ts",
+    "./preferences": "./src/preferences.ts",
+    "./patterns": "./src/patterns.ts",
+    "./table": "./src/DataTable.tsx",
+    "./DataTable": "./src/DataTable.tsx",
+    "./charts": "./src/Charts.tsx",
+    "./Charts": "./src/Charts.tsx",
+    "./store": "./src/store.tsx",
+    "./store.tsx": "./src/store.tsx",
+    "./extra": "./src/extra.tsx",
+    "./Icon": "./src/Icon.tsx",
+    "./BrandPicker": "./src/BrandPicker.tsx",
+    "./TabBar": "./src/TabBar.tsx",
+    "./Planner": "./src/Planner.tsx",
+    "./Terrain": "./src/Terrain.tsx",
+    "./sync": "./src/sync.tsx",
+    "./editable": "./src/editable.tsx",
+    "./BrandPicker.tsx": "./src/BrandPicker.tsx",
+    "./BulkEditPanel": "./src/BulkEditPanel.tsx",
+    "./BulkEditPanel.tsx": "./src/BulkEditPanel.tsx",
+    "./Charts.tsx": "./src/Charts.tsx",
+    "./DataTable.tsx": "./src/DataTable.tsx",
+    "./ErrorBoundary": "./src/ErrorBoundary.tsx",
+    "./ErrorBoundary.tsx": "./src/ErrorBoundary.tsx",
+    "./Icon.tsx": "./src/Icon.tsx",
+    "./Planner.tsx": "./src/Planner.tsx",
+    "./TabBar.tsx": "./src/TabBar.tsx",
+    "./Terrain.tsx": "./src/Terrain.tsx",
+    "./bulkEdit": "./src/bulkEdit.ts",
+    "./bulkEdit.ts": "./src/bulkEdit.ts",
+    "./chartTools": "./src/chartTools.tsx",
+    "./chartTools.tsx": "./src/chartTools.tsx",
+    "./dataTable.css": "./src/dataTable.css",
+    "./editable.css": "./src/editable.css",
+    "./editable.tsx": "./src/editable.tsx",
+    "./extra.tsx": "./src/extra.tsx",
+    "./forms.tsx": "./src/forms.tsx",
+    "./i18n": "./src/i18n.ts",
+    "./i18n.ts": "./src/i18n.ts",
+    "./inputs.tsx": "./src/inputs.tsx",
+    "./kit.tsx": "./src/kit.tsx",
+    "./mock": "./src/mock.ts",
+    "./mock.ts": "./src/mock.ts",
+    "./selection": "./src/selection.ts",
+    "./selection.ts": "./src/selection.ts",
+    "./simpletable": "./src/simpletable.tsx",
+    "./simpletable.tsx": "./src/simpletable.tsx",
+    "./stage": "./src/stage.ts",
+    "./stage.ts": "./src/stage.ts",
+    "./sync.tsx": "./src/sync.tsx",
+    "./tableExport": "./src/tableExport.ts",
+    "./tableExport.ts": "./src/tableExport.ts",
+    "./tableFilters": "./src/tableFilters.ts",
+    "./tableFilters.ts": "./src/tableFilters.ts",
+    "./tableUtils": "./src/tableUtils.ts",
+    "./tableUtils.ts": "./src/tableUtils.ts",
+    "./touch": "./src/touch.ts",
+    "./touch.ts": "./src/touch.ts",
+    "./undo": "./src/undo.ts",
+    "./undo.ts": "./src/undo.ts",
+    "./styles/a11y.css": "./src/styles/a11y.css",
+    "./styles/base.css": "./src/styles/base.css",
+    "./styles/charts.css": "./src/styles/charts.css",
+    "./styles/docs.css": "./src/styles/docs.css",
+    "./styles/extra.css": "./src/styles/extra.css",
+    "./styles/inputs.css": "./src/styles/inputs.css",
+    "./styles/layout.css": "./src/styles/layout.css",
+    "./styles/overlays.css": "./src/styles/overlays.css",
+    "./styles/planner.css": "./src/styles/planner.css",
+    "./styles/prefs.css": "./src/styles/prefs.css",
+    "./styles/responsive.css": "./src/styles/responsive.css",
+    "./styles/shell.css": "./src/styles/shell.css",
+    "./styles/tabbar.css": "./src/styles/tabbar.css",
+    "./styles/tabs.css": "./src/styles/tabs.css",
+    "./styles/terrain.css": "./src/styles/terrain.css",
+    "./styles/touch.css": "./src/styles/touch.css",
     "./package.json": "./package.json"
   },
+  "typesVersions": {
+    "*": {
+      "components.manifest.json": [
+        "src/components.manifest.json"
+      ],
+      "kit": [
+        "src/kit.tsx",
+        "src/kit.ts"
+      ],
+      "inputs": [
+        "src/inputs.tsx",
+        "src/inputs.ts"
+      ],
+      "forms": [
+        "src/forms.tsx",
+        "src/forms.ts"
+      ],
+      "core": [
+        "src/core.ts"
+      ],
+      "overlays": [
+        "src/overlays.ts"
+      ],
+      "navigation": [
+        "src/navigation.ts"
+      ],
+      "feedback": [
+        "src/feedback.ts"
+      ],
+      "preferences": [
+        "src/preferences.ts"
+      ],
+      "patterns": [
+        "src/patterns.ts"
+      ],
+      "table": [
+        "src/DataTable.tsx",
+        "src/DataTable.ts"
+      ],
+      "DataTable": [
+        "src/DataTable.tsx",
+        "src/DataTable.ts"
+      ],
+      "charts": [
+        "src/Charts.tsx",
+        "src/Charts.ts"
+      ],
+      "Charts": [
+        "src/Charts.tsx",
+        "src/Charts.ts"
+      ],
+      "store": [
+        "src/store.tsx",
+        "src/store.ts"
+      ],
+      "store.tsx": [
+        "src/store.tsx",
+        "src/store.ts"
+      ],
+      "extra": [
+        "src/extra.tsx",
+        "src/extra.ts"
+      ],
+      "Icon": [
+        "src/Icon.tsx",
+        "src/Icon.ts"
+      ],
+      "BrandPicker": [
+        "src/BrandPicker.tsx",
+        "src/BrandPicker.ts"
+      ],
+      "TabBar": [
+        "src/TabBar.tsx",
+        "src/TabBar.ts"
+      ],
+      "Planner": [
+        "src/Planner.tsx",
+        "src/Planner.ts"
+      ],
+      "Terrain": [
+        "src/Terrain.tsx",
+        "src/Terrain.ts"
+      ],
+      "sync": [
+        "src/sync.tsx",
+        "src/sync.ts"
+      ],
+      "editable": [
+        "src/editable.tsx",
+        "src/editable.ts"
+      ],
+      "BrandPicker.tsx": [
+        "src/BrandPicker.tsx",
+        "src/BrandPicker.ts"
+      ],
+      "BulkEditPanel": [
+        "src/BulkEditPanel.tsx",
+        "src/BulkEditPanel.ts"
+      ],
+      "BulkEditPanel.tsx": [
+        "src/BulkEditPanel.tsx",
+        "src/BulkEditPanel.ts"
+      ],
+      "Charts.tsx": [
+        "src/Charts.tsx",
+        "src/Charts.ts"
+      ],
+      "DataTable.tsx": [
+        "src/DataTable.tsx",
+        "src/DataTable.ts"
+      ],
+      "ErrorBoundary": [
+        "src/ErrorBoundary.tsx",
+        "src/ErrorBoundary.ts"
+      ],
+      "ErrorBoundary.tsx": [
+        "src/ErrorBoundary.tsx",
+        "src/ErrorBoundary.ts"
+      ],
+      "Icon.tsx": [
+        "src/Icon.tsx",
+        "src/Icon.ts"
+      ],
+      "Planner.tsx": [
+        "src/Planner.tsx",
+        "src/Planner.ts"
+      ],
+      "TabBar.tsx": [
+        "src/TabBar.tsx",
+        "src/TabBar.ts"
+      ],
+      "Terrain.tsx": [
+        "src/Terrain.tsx",
+        "src/Terrain.ts"
+      ],
+      "bulkEdit": [
+        "src/bulkEdit.ts",
+        "src/bulkEdit.tsx"
+      ],
+      "bulkEdit.ts": [
+        "src/bulkEdit.ts",
+        "src/bulkEdit.tsx"
+      ],
+      "chartTools": [
+        "src/chartTools.tsx",
+        "src/chartTools.ts"
+      ],
+      "chartTools.tsx": [
+        "src/chartTools.tsx",
+        "src/chartTools.ts"
+      ],
+      "dataTable.css": [
+        "src/dataTable.css"
+      ],
+      "editable.css": [
+        "src/editable.css"
+      ],
+      "editable.tsx": [
+        "src/editable.tsx",
+        "src/editable.ts"
+      ],
+      "extra.tsx": [
+        "src/extra.tsx",
+        "src/extra.ts"
+      ],
+      "forms.tsx": [
+        "src/forms.tsx",
+        "src/forms.ts"
+      ],
+      "i18n": [
+        "src/i18n.ts",
+        "src/i18n.tsx"
+      ],
+      "i18n.ts": [
+        "src/i18n.ts",
+        "src/i18n.tsx"
+      ],
+      "inputs.tsx": [
+        "src/inputs.tsx",
+        "src/inputs.ts"
+      ],
+      "kit.tsx": [
+        "src/kit.tsx",
+        "src/kit.ts"
+      ],
+      "mock": [
+        "src/mock.ts",
+        "src/mock.tsx"
+      ],
+      "mock.ts": [
+        "src/mock.ts",
+        "src/mock.tsx"
+      ],
+      "selection": [
+        "src/selection.ts",
+        "src/selection.tsx"
+      ],
+      "selection.ts": [
+        "src/selection.ts",
+        "src/selection.tsx"
+      ],
+      "simpletable": [
+        "src/simpletable.tsx",
+        "src/simpletable.ts"
+      ],
+      "simpletable.tsx": [
+        "src/simpletable.tsx",
+        "src/simpletable.ts"
+      ],
+      "stage": [
+        "src/stage.ts",
+        "src/stage.tsx"
+      ],
+      "stage.ts": [
+        "src/stage.ts",
+        "src/stage.tsx"
+      ],
+      "sync.tsx": [
+        "src/sync.tsx",
+        "src/sync.ts"
+      ],
+      "tableExport": [
+        "src/tableExport.ts",
+        "src/tableExport.tsx"
+      ],
+      "tableExport.ts": [
+        "src/tableExport.ts",
+        "src/tableExport.tsx"
+      ],
+      "tableFilters": [
+        "src/tableFilters.ts",
+        "src/tableFilters.tsx"
+      ],
+      "tableFilters.ts": [
+        "src/tableFilters.ts",
+        "src/tableFilters.tsx"
+      ],
+      "tableUtils": [
+        "src/tableUtils.ts",
+        "src/tableUtils.tsx"
+      ],
+      "tableUtils.ts": [
+        "src/tableUtils.ts",
+        "src/tableUtils.tsx"
+      ],
+      "touch": [
+        "src/touch.ts",
+        "src/touch.tsx"
+      ],
+      "touch.ts": [
+        "src/touch.ts",
+        "src/touch.tsx"
+      ],
+      "undo": [
+        "src/undo.ts",
+        "src/undo.tsx"
+      ],
+      "undo.ts": [
+        "src/undo.ts",
+        "src/undo.tsx"
+      ],
+      "styles/a11y.css": [
+        "src/styles/a11y.css"
+      ],
+      "styles/base.css": [
+        "src/styles/base.css"
+      ],
+      "styles/charts.css": [
+        "src/styles/charts.css"
+      ],
+      "styles/docs.css": [
+        "src/styles/docs.css"
+      ],
+      "styles/extra.css": [
+        "src/styles/extra.css"
+      ],
+      "styles/inputs.css": [
+        "src/styles/inputs.css"
+      ],
+      "styles/layout.css": [
+        "src/styles/layout.css"
+      ],
+      "styles/overlays.css": [
+        "src/styles/overlays.css"
+      ],
+      "styles/planner.css": [
+        "src/styles/planner.css"
+      ],
+      "styles/prefs.css": [
+        "src/styles/prefs.css"
+      ],
+      "styles/responsive.css": [
+        "src/styles/responsive.css"
+      ],
+      "styles/shell.css": [
+        "src/styles/shell.css"
+      ],
+      "styles/tabbar.css": [
+        "src/styles/tabbar.css"
+      ],
+      "styles/tabs.css": [
+        "src/styles/tabs.css"
+      ],
+      "styles/terrain.css": [
+        "src/styles/terrain.css"
+      ],
+      "styles/touch.css": [
+        "src/styles/touch.css"
+      ]
+    }
+  },
   "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "test": "vitest run",
     "typecheck": "tsc -p . --noEmit"
   },
@@ -47,6 +440,7 @@
     "directory": "packages/ui"
   },
   "files": [
+    "dist",
     "src",
     "skill",
     "README.md"

@@ -1,9 +1,9 @@
 {
   "name": "@belikh/jupiter-tokens",
-  "version": "1.10.4",
+  "version": "2.0.0",
   "description": "Jupiter design tokens: one JSON source, generated CSS, email, terminal, kiosk and mobile outputs.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "sideEffects": [
     "**/*.css"
   ],

@@ -25,19 +25,13 @@ Colour, type and shape for websites, apps, email, terminals, kiosks, mobile, doc
 Is this for you?
 ----------------
 
-Probably not, and that's okay.
+This started as my personal design system — the colours, type and shapes I use across jupiter.au and my own projects. It remains Jupiter-owned and shaped by Jupiter needs, but v2 makes the package/support contract explicit.
 
-This is my personal design system — the colours, type and shapes I use across jupiter.au and my own projects. I'm putting it online because working in public helps me learn and keep track of things, not because I'm trying to build something other teams should adopt.
+- **If you want to use published packages:** read `docs/support.md <docs/support.md>`_, `docs/consuming.md <docs/consuming.md>`_, and `docs/releases.md <docs/releases.md>`_. Pin versions, read migration notes, and treat maturity labels (`stable|beta|experimental|demo`) as the compatibility contract.
+- **If you want a vendor-backed general-purpose system:** use one with a dedicated support team.
+- **If you want to fork, borrow ideas, or send a PR:** go ahead. Take what is useful.
 
-Please don't depend on this for your own project:
-
-- There is no support. I work a full-time job and do this in the hours I have left.
-- Breaking changes happen without notice.
-- If something breaks, you get to keep both pieces.
-
-But if you want to **fork it, copy ideas, borrow a token or two, or even send a pull request**, go right ahead. Yes, you can edit my website. I won't be offended — that's partly why it's public. Take what you find useful and leave the rest.
-
-If you're looking for a design system to use in production, use one that has a team behind it. This one's just mine.
+Honest boundaries still apply: this is not a promise of unlimited external support, and breaking changes can happen on major releases. The difference in v2 is that support, maturity, licensing, and migration expectations are documented rather than implicit.
 
 What is in here
 ---------------

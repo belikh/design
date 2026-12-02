@@ -1,0 +1,9 @@
+{
+  "caseId": "typography-tokens",
+  "variantId": "desktop__dark",
+  "grid": "Lis1MhISEhISEhISEhISEhISEhISEhISHB8SEhISEhISEhISEhISEhISEhISEhISKCsrHyAfHhoSEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhIS",
+  "updatedAt": "2026-12-02T09:39:31.353Z",
+  "fixture": "fixtures/typography-tokens.html",
+  "reviewed": false,
+  "reviewStatus": "auto-captured-pending-human-review"
+}

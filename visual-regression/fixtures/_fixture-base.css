@@ -1,0 +1,17 @@
+/* Deterministic fixture base: stable fonts, no external deps. */
+:root {
+  --jp-font-sans: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+  --jp-font-mono: "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
+}
+html, body { margin: 0; padding: 0; background: var(--jp-bg); color: var(--jp-text); font-family: var(--jp-font-sans); }
+*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }
+.fixture-shell { padding: 24px; min-height: 100vh; box-sizing: border-box; }
+.fixture-title { font-family: var(--jp-font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--jp-text-muted); margin: 0 0 16px; }
+.fixture-grid { display: grid; gap: 16px; }
+.fixture-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+.fixture-section { display: grid; gap: 8px; }
+.fixture-label { font-family: var(--jp-font-mono); font-size: 11px; color: var(--jp-text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.swatch { width: 120px; border: 1px solid var(--jp-border); border-radius: 6px; overflow: hidden; background: var(--jp-surface-raised); }
+.swatch__color { height: 48px; border-bottom: 1px solid var(--jp-border); }
+.swatch__meta { padding: 8px; font-family: var(--jp-font-mono); font-size: 11px; color: var(--jp-text-muted); }
+.swatch__meta b { display: block; color: var(--jp-text); font-size: 12px; margin-bottom: 2px; }

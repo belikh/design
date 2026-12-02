@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiosk / touch layouts</title>
+  <link rel="stylesheet" href="./_jupiter-tokens.css">
+  <link rel="stylesheet" href="./_jupiter-components.css">
+  <link rel="stylesheet" href="./_ui/base.css">
+  <link rel="stylesheet" href="./_ui/layout.css">
+  <link rel="stylesheet" href="./_ui/overlays.css">
+  <link rel="stylesheet" href="./_fixture-base.css">
+  <script src="./_theme.js"></script>
+  <style>
+    .kiosk { display:grid; gap:20px; }
+    .kiosk-hero { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px; border:1px solid var(--jp-border); border-radius:12px; background:var(--jp-surface-raised); }
+    .kiosk-hero h1 { margin:0; font-size: clamp(28px, 4vw, 40px); }
+    .kiosk-hero p { margin:4px 0 0; color:var(--jp-text-muted); font-size:18px; }
+    .clock { font-family:var(--jp-font-mono); font-size: clamp(28px, 4vw, 44px); font-weight:700; }
+    .tiles { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:16px; }
+    .tile { min-height:140px; padding:20px; border:2px solid var(--jp-border); border-radius:12px; background:var(--jp-surface-raised); display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+    .tile b { font-size:24px; font-family:var(--jp-font-mono); }
+    .tile .label { font-size:16px; color:var(--jp-text-muted); }
+    .tile.is-danger { border-color:var(--jp-danger); }
+    .actions { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:12px; }
+    .actions .jp-btn { min-height:56px; font-size:18px; }
+    .no-hover-note { padding:16px; border:1px solid var(--jp-border); border-radius:12px; background:var(--jp-surface); font-size:16px; }
+    @media (max-width: 900px) { .tiles, .actions { grid-template-columns: 1fr; } .kiosk-hero { flex-direction:column; align-items:flex-start; } }
+  </style>
+</head>
+<body>
+  <main class="fixture-shell kiosk">
+    <p class="fixture-title">Kiosk / touch layouts</p>
+
+    <section class="kiosk-hero">
+      <div>
+        <h1>Production floor</h1>
+        <p>Large targets, no hover-only affordance.</p>
+      </div>
+      <div class="clock">14:40</div>
+    </section>
+
+    <section class="tiles" aria-label="Status tiles">
+      <div class="tile"><div class="label">Line A</div><b>Running</b><span class="jp-badge jp-badge--ok" style="align-self:flex-start">OK</span></div>
+      <div class="tile is-danger"><div class="label">Line B</div><b>Stopped</b><span class="jp-badge jp-badge--danger" style="align-self:flex-start">Attention</span></div>
+      <div class="tile"><div class="label">Output</div><b>1,284</b><span class="jp-muted">units today</span></div>
+    </section>
+
+    <section class="actions" aria-label="Touch actions">
+      <button class="jp-btn jp-btn--primary" type="button">Start shift</button>
+      <button class="jp-btn jp-btn--secondary" type="button">Pause line</button>
+      <button class="jp-btn jp-btn--secondary" type="button">Call support</button>
+    </section>
+
+    <section class="no-hover-note">
+      <b>Touch-safe:</b> all actions visible without hover; targets are 56px+ high.
+    </section>
+  </main>
+</body>
+</html>

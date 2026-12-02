@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback states</title>
+  <link rel="stylesheet" href="./_jupiter-tokens.css">
+  <link rel="stylesheet" href="./_jupiter-components.css">
+  <link rel="stylesheet" href="./_ui/base.css">
+  <link rel="stylesheet" href="./_ui/layout.css">
+  <link rel="stylesheet" href="./_ui/overlays.css">
+  <link rel="stylesheet" href="./_ui/inputs.css">
+  <link rel="stylesheet" href="./_fixture-base.css">
+  <script src="./_theme.js"></script>
+  <style>
+    .stack { display:grid; gap:16px; }
+    .row2 { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:16px; }
+    .skeleton-line { height:14px; border-radius:4px; background: color-mix(in srgb, var(--jp-text-muted) 20%, transparent); }
+    @media (max-width: 900px) { .row2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="fixture-shell stack">
+    <p class="fixture-title">Feedback states</p>
+
+    <section class="row2">
+      <div class="jp-panel"><div class="jp-panel__bar"><span class="jp-panel__title">Alert</span></div><div class="jp-panel__body fixture-grid" style="gap:12px">
+        <div class="jp-callout"><p class="jp-callout__title">Info</p><p style="margin:0">Configuration saved.</p></div>
+        <div class="jp-callout jp-callout--warn"><p class="jp-callout__title">Warning</p><p style="margin:0">Retention policy expires in 7 days.</p></div>
+        <div class="jp-callout jp-callout--danger"><p class="jp-callout__title">Danger</p><p style="margin:0">3 devices are offline.</p></div>
+        <div class="jp-callout jp-callout--ok"><p class="jp-callout__title">OK</p><p style="margin:0">Sync completed.</p></div>
+      </div></div>
+
+      <div class="jp-panel"><div class="jp-panel__bar"><span class="jp-panel__title">Toast / progress</span></div><div class="jp-panel__body fixture-grid" style="gap:12px">
+        <div class="adm-toast"><div><b>Upload complete</b><div class="jp-muted" style="font-size:12px">report.csv</div></div><button class="adm-x" type="button" aria-label="Close">×</button></div>
+        <div class="adm-toast adm-toast--warn"><div><b>Sync delayed</b><div class="jp-muted" style="font-size:12px">Retrying in 30 seconds.</div></div><button class="adm-x" type="button" aria-label="Close">×</button></div>
+        <div style="display:grid;gap:6px"><span class="jp-label">Progress</span>
+          <div style="height:8px;background:var(--jp-border);border-radius:999px;overflow:hidden"><div style="height:100%;width:62%;background:var(--jp-accent)"></div></div>
+          <span class="jp-muted" style="font-size:12px">62% uploaded</span>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="row2">
+      <div class="jp-panel"><div class="jp-panel__bar"><span class="jp-panel__title">Empty</span></div><div class="jp-panel__body"><div class="adm-empty"><h3 style="margin:0">No alerts</h3><p style="margin:0">All systems normal. New alerts will appear here.</p><button class="jp-btn jp-btn--secondary" type="button" style="margin-top:8px">Refresh</button></div></div></div>
+      <div class="jp-panel"><div class="jp-panel__bar"><span class="jp-panel__title">Skeleton</span></div><div class="jp-panel__body fixture-grid" style="gap:10px">
+        <div class="skeleton-line" style="width:70%"></div><div class="skeleton-line" style="width:100%"></div><div class="skeleton-line" style="width:94%"></div><div class="skeleton-line" style="width:58%"></div>
+        <div style="display:flex;gap:8px;margin-top:4px"><span class="adm-skel" style="width:80px;height:28px;border-radius:4px;display:inline-block"></span><span class="adm-skel" style="width:80px;height:28px;border-radius:4px;display:inline-block"></span></div>
+      </div></div>
+    </section>
+
+    <section class="row2">
+      <div class="jp-panel"><div class="jp-panel__bar"><span class="jp-panel__title">Error</span></div><div class="jp-panel__body"><div class="jp-callout jp-callout--danger"><p class="jp-callout__title">Request failed</p><p style="margin:0">Could not reach the API. Check connection and retry.</p></div><div style="margin-top:12px"><button class="jp-btn jp-btn--secondary" type="button">Retry</button></div></div></div>
+      <div class="jp-panel"><div class="jp-panel__bar"><span class="jp-panel__title">Offline</span></div><div class="jp-panel__body"><div class="jp-callout jp-callout--warn"><p class="jp-callout__title">Offline</p><p style="margin:0">You are offline. Changes will sync when connected.</p></div></div></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "jupiter-perf-fixture-route-chunks",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "preview": "vite preview",
+    "report": "node ../report-bundle.mjs --dir dist/assets --out dist/chunk-report.json"
+  },
+  "dependencies": {
+    "@belikh/jupiter-tokens": "file:../../../packages/tokens",
+    "@belikh/jupiter-ui": "file:../../../packages/ui",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-router-dom": "7.18.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.0.4",
+    "typescript": "7.0.2",
+    "vite": "8.1.5",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3"
+  }
+}

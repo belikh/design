@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipes</title>
+  <link rel="stylesheet" href="./_jupiter-tokens.css">
+  <link rel="stylesheet" href="./_jupiter-components.css">
+  <link rel="stylesheet" href="./_ui/base.css">
+  <link rel="stylesheet" href="./_ui/layout.css">
+  <link rel="stylesheet" href="./_ui/overlays.css">
+  <link rel="stylesheet" href="./_fixture-base.css">
+  <script src="./_theme.js"></script>
+  <style>
+    .recipes { display:grid; gap:16px; }
+    .kpi-row { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px; }
+    .split { display:grid; grid-template-columns: 2fr 1fr; gap:16px; }
+    .list-row { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--jp-border); }
+    .list-row:last-child { border-bottom:0; padding-bottom:0; }
+    .skeleton { height:12px; border-radius:4px; background: color-mix(in srgb, var(--jp-text-muted) 18%, transparent); }
+    @media (max-width: 900px) { .kpi-row { grid-template-columns: repeat(2, minmax(0,1fr)); } .split { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .kpi-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="fixture-shell recipes">
+    <p class="fixture-title">List / detail / form / dashboard recipes</p>
+
+    <section class="kpi-row" aria-label="Dashboard default">
+      <div class="jp-stat"><div class="jp-stat__label">Orders</div><div class="jp-stat__value">1,284</div><div class="jp-stat__meta"><span class="jp-delta--up">+3.2%</span></div></div>
+      <div class="jp-stat"><div class="jp-stat__label">Pending</div><div class="jp-stat__value">14</div><div class="jp-stat__meta"><span class="jp-muted">Needs review</span></div></div>
+      <div class="jp-stat"><div class="jp-stat__label">Errors</div><div class="jp-stat__value">2</div><div class="jp-stat__meta"><span class="jp-delta--down">-1</span></div></div>
+      <div class="jp-stat"><div class="jp-stat__label">Uptime</div><div class="jp-stat__value">99.9<small>%</small></div><div class="jp-stat__meta"><span class="jp-muted">30 days</span></div></div>
+    </section>
+
+    <section class="split">
+      <div class="jp-panel">
+        <div class="jp-panel__bar"><span class="jp-panel__title">List / detail</span></div>
+        <div class="jp-panel__body">
+          <div class="list-row"><div><b>Station A</b><div class="jp-muted" style="font-size:12px">Last seen 2 min ago</div></div><span class="jp-badge jp-badge--ok">Healthy</span></div>
+          <div class="list-row"><div><b>Station B</b><div class="jp-muted" style="font-size:12px">Calibration due</div></div><span class="jp-badge jp-badge--warn">Warning</span></div>
+          <div class="list-row"><div><b>Station C</b><div class="jp-muted" style="font-size:12px">No heartbeat</div></div><span class="jp-badge jp-badge--danger">Error</span></div>
+        </div>
+      </div>
+
+      <div class="jp-panel">
+        <div class="jp-panel__bar"><span class="jp-panel__title">Form</span></div>
+        <div class="jp-panel__body fixture-grid" style="gap:12px">
+          <label class="jp-field"><span class="jp-label">Name</span><input class="jp-input" value="Station D" readonly></label>
+          <label class="jp-field"><span class="jp-label">Region</span><select class="jp-select"><option>AU-NSW</option></select></label>
+          <button class="jp-btn jp-btn--primary" type="button">Save</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="jp-panel">
+        <div class="jp-panel__bar"><span class="jp-panel__title">Loading</span></div>
+        <div class="jp-panel__body fixture-grid" style="gap:10px">
+          <div class="skeleton" style="width:100%"></div><div class="skeleton" style="width:92%"></div><div class="skeleton" style="width:84%"></div><div class="skeleton" style="width:68%"></div>
+        </div>
+      </div>
+      <div class="jp-panel">
+        <div class="jp-panel__bar"><span class="jp-panel__title">Empty</span></div>
+        <div class="jp-panel__body"><div class="adm-empty" style="padding:24px 8px"><h3 style="margin:0">No reports</h3><p style="margin:0">Create a report to see activity here.</p></div></div>
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="jp-panel">
+        <div class="jp-panel__bar"><span class="jp-panel__title">Error</span></div>
+        <div class="jp-panel__body"><div class="jp-callout jp-callout--danger"><p class="jp-callout__title">Load failed</p><p>Could not fetch dashboard data. Retry when network is available.</p></div></div>
+      </div>
+      <div class="jp-panel">
+        <div class="jp-panel__bar"><span class="jp-panel__title">Offline</span></div>
+        <div class="jp-panel__body"><div class="jp-callout jp-callout--warn"><p class="jp-callout__title">Offline</p><p>Showing cached data from 12:40.</p></div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

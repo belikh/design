@@ -1,0 +1,10 @@
+body {
+  margin: 0;
+  font-family: var(--jp-font-sans);
+  background: var(--jp-color-bg);
+  color: var(--jp-color-fg);
+}
+
+main {
+  padding: var(--jp-space-5);
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Primary form states</title>
+  <link rel="stylesheet" href="./_jupiter-tokens.css">
+  <link rel="stylesheet" href="./_jupiter-components.css">
+  <link rel="stylesheet" href="./_ui/base.css">
+  <link rel="stylesheet" href="./_ui/layout.css">
+  <link rel="stylesheet" href="./_ui/inputs.css">
+  <link rel="stylesheet" href="./_ui/overlays.css">
+  <link rel="stylesheet" href="./_fixture-base.css">
+  <script src="./_theme.js"></script>
+  <style>
+    .form-grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:16px; }
+    .form-card { padding:16px; border:1px solid var(--jp-border); border-radius:8px; background:var(--jp-surface-raised); display:grid; gap:12px; }
+    .state { font-family:var(--jp-font-mono); font-size:11px; color:var(--jp-text-muted); text-transform:uppercase; letter-spacing:.05em; }
+    .sim-focus { outline:2px solid var(--jp-accent) !important; outline-offset:1px; border-color:var(--jp-accent) !important; }
+    .save-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; border:1px solid var(--jp-border); border-radius:8px; background:var(--jp-surface); }
+    @media (max-width: 720px) { .form-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="fixture-shell fixture-grid">
+    <p class="fixture-title">Primary form states</p>
+
+    <section class="form-grid">
+      <div class="form-card">
+        <div class="state">Default</div>
+        <label class="jp-field"><span class="jp-label">Device name</span><input class="jp-input" placeholder="Enter name"></label>
+        <label class="jp-field"><span class="jp-label">Type</span><select class="jp-select"><option>Select type</option></select></label>
+      </div>
+
+      <div class="form-card">
+        <div class="state">Focus</div>
+        <label class="jp-field"><span class="jp-label">Device name</span><input class="jp-input sim-focus" value="Station Alpha" readonly></label>
+        <span class="jp-hint">Focus ring is visible and high contrast.</span>
+      </div>
+
+      <div class="form-card">
+        <div class="state">Filled</div>
+        <label class="jp-field"><span class="jp-label">Device name</span><input class="jp-input" value="Station Alpha" readonly></label>
+        <label class="jp-field"><span class="jp-label">Location</span><input class="jp-input" value="Sydney, NSW" readonly></label>
+      </div>
+
+      <div class="form-card">
+        <div class="state">Validation error</div>
+        <label class="jp-field"><span class="jp-label">Email</span><input class="jp-input" aria-invalid="true" value="ops@" readonly><span class="jp-hint" style="color:var(--jp-danger)">Enter a valid email address.</span></label>
+      </div>
+
+      <div class="form-card">
+        <div class="state">Disabled</div>
+        <label class="jp-field"><span class="jp-label">Device name</span><input class="jp-input" value="Locked device" disabled></label>
+        <label class="jp-field"><span class="jp-label">Mode</span><select class="jp-select" disabled><option>Read only</option></select></label>
+        <button class="jp-btn jp-btn--primary" disabled type="button">Save</button>
+      </div>
+
+      <div class="form-card">
+        <div class="state">Dirty / save state</div>
+        <label class="jp-field"><span class="jp-label">Device name</span><input class="jp-input" value="Station Alpha v2" readonly></label>
+        <div class="save-bar">
+          <span class="jp-badge jp-badge--warn">Unsaved changes</span>
+          <div class="fixture-row"><button class="jp-btn jp-btn--ghost" type="button">Reset</button><button class="jp-btn jp-btn--primary" type="button">Save</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

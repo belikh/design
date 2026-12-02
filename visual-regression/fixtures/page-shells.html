@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page shells</title>
+  <link rel="stylesheet" href="./_jupiter-tokens.css">
+  <link rel="stylesheet" href="./_jupiter-components.css">
+  <link rel="stylesheet" href="./_ui/base.css">
+  <link rel="stylesheet" href="./_ui/layout.css">
+  <link rel="stylesheet" href="./_ui/shell.css">
+  <link rel="stylesheet" href="./_ui/overlays.css">
+  <link rel="stylesheet" href="./_fixture-base.css">
+  <script src="./_theme.js"></script>
+  <style>
+    body { margin: 0; }
+    .demo-shell { min-height: 100vh; display: grid; grid-template-columns: 240px 1fr; grid-template-rows: 56px 1fr; }
+    .demo-side { grid-row: 1 / -1; border-right: 1px solid var(--jp-border); background: var(--jp-surface); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .demo-brand { font-family: var(--jp-font-mono); font-weight: 700; font-size: 14px; padding: 4px 8px 16px; border-bottom: 1px solid var(--jp-border); margin-bottom: 8px; }
+    .demo-nav a { display: block; padding: 8px 10px; border-radius: 6px; color: var(--jp-text); text-decoration: none; font-size: 14px; }
+    .demo-nav a.active { background: var(--jp-surface-raised); color: var(--jp-accent); font-weight: 600; }
+    .demo-top { grid-column: 2; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--jp-border); background: var(--jp-bg); }
+    .demo-top .spacer { flex: 1; }
+    .demo-main { grid-column: 2; padding: 24px; background: var(--jp-bg); }
+    .demo-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--jp-border); }
+    .demo-header h1 { margin: 0; font-size: var(--jp-fs-xl); }
+    .demo-header p { margin: 4px 0 0; color: var(--jp-text-muted); }
+    .demo-content { display: grid; gap: 16px; grid-template-columns: repeat(12, minmax(0,1fr)); }
+    .demo-content .jp-panel { grid-column: span 4; }
+    .demo-content .jp-panel.wide { grid-column: span 8; }
+    @media (max-width: 900px) { .demo-shell { grid-template-columns: 1fr; grid-template-rows: 56px auto 1fr; } .demo-side { grid-row: 2; grid-column: 1; border-right: 0; border-bottom: 1px solid var(--jp-border); flex-direction: row; flex-wrap: wrap; } .demo-brand { border-bottom: 0; margin: 0; padding: 4px 8px; width: 100%; } .demo-nav { display: flex; gap: 4px; flex-wrap: wrap; } .demo-top, .demo-main { grid-column: 1; } .demo-content .jp-panel, .demo-content .jp-panel.wide { grid-column: span 12; } }
+  </style>
+</head>
+<body>
+  <div class="demo-shell">
+    <aside class="demo-side">
+      <div class="demo-brand">Jupiter Ops</div>
+      <nav class="demo-nav" aria-label="Primary">
+        <a class="active" href="#">Dashboard</a>
+        <a href="#">Devices</a>
+        <a href="#">Alerts</a>
+        <a href="#">Settings</a>
+      </nav>
+    </aside>
+    <header class="demo-top">
+      <span class="jp-label">App shell</span>
+      <span class="spacer"></span>
+      <span class="jp-badge jp-badge--ok">Online</span>
+      <button class="jp-btn jp-btn--secondary jp-btn--sm" type="button">Profile</button>
+    </header>
+    <main class="demo-main">
+      <div class="demo-header">
+        <div>
+          <p class="jp-eyebrow">Operations</p>
+          <h1>Fleet overview</h1>
+          <p>Representative app shell, page header and content container.</p>
+        </div>
+        <div class="fixture-row"><button class="jp-btn jp-btn--secondary" type="button">Export</button><button class="jp-btn jp-btn--primary" type="button">New report</button></div>
+      </div>
+      <div class="demo-content">
+        <section class="jp-panel"><div class="jp-panel__bar"><span class="jp-panel__title">Status</span></div><div class="jp-panel__body"><div class="jp-stat"><div class="jp-stat__label">Active devices</div><div class="jp-stat__value">128</div><div class="jp-stat__meta"><span class="jp-delta--up">+4 today</span></div></div></div></section>
+        <section class="jp-panel"><div class="jp-panel__bar"><span class="jp-panel__title">Warnings</span></div><div class="jp-panel__body"><div class="jp-stat"><div class="jp-stat__label">Open alerts</div><div class="jp-stat__value">7</div><div class="jp-stat__meta"><span class="jp-delta--down">-2 today</span></div></div></div></section>
+        <section class="jp-panel"><div class="jp-panel__bar"><span class="jp-panel__title">Latency</span></div><div class="jp-panel__body"><div class="jp-stat"><div class="jp-stat__label">P95 response</div><div class="jp-stat__value">184<small>ms</small></div><div class="jp-stat__meta"><span class="jp-muted">Within target</span></div></div></div></section>
+        <section class="jp-panel wide"><div class="jp-panel__bar"><span class="jp-panel__title">Content container</span></div><div class="jp-panel__body"><p class="jp-muted" style="margin:0">Main content area uses consistent spacing, border, surface, and typography. This fixture is static and deterministic for visual regression.</p></div></section>
+        <section class="jp-panel" style="grid-column:span 4"><div class="jp-panel__bar"><span class="jp-panel__title">Activity</span></div><div class="jp-panel__body"><p style="margin:0">Last deployment <span class="jp-mono">12:40</span></p></div></section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

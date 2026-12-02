@@ -1,12 +1,26 @@
 {
   "name": "@belikh/jupiter-fonts",
-  "version": "1.10.4",
+  "version": "2.0.0",
   "description": "The design system's licensed typefaces (SGI Text and SGI Alt, plus JetBrains Mono). The SGI files are proprietary Bitstream typefaces used with the owner's consent. The woff2 files are committed in apps/admin/public/fonts and packed into this package, which every release attaches as jupiter-fonts.tgz.",
   "type": "module",
   "license": "UNLICENSED",
   "exports": {
     "./fonts.css": "./fonts.css",
-    "./files/*": "./files/*",
+    "./files/JetBrainsMono-OFL.txt": "./files/JetBrainsMono-OFL.txt",
+    "./files/jetbrains-mono-italic.woff2": "./files/jetbrains-mono-italic.woff2",
+    "./files/jetbrains-mono.woff2": "./files/jetbrains-mono.woff2",
+    "./files/sgi-alt-400-italic.woff2": "./files/sgi-alt-400-italic.woff2",
+    "./files/sgi-alt-400.woff2": "./files/sgi-alt-400.woff2",
+    "./files/sgi-alt-700-italic.woff2": "./files/sgi-alt-700-italic.woff2",
+    "./files/sgi-alt-700.woff2": "./files/sgi-alt-700.woff2",
+    "./files/sgi-alt-800-italic.woff2": "./files/sgi-alt-800-italic.woff2",
+    "./files/sgi-alt-800.woff2": "./files/sgi-alt-800.woff2",
+    "./files/sgi-text-400-italic.woff2": "./files/sgi-text-400-italic.woff2",
+    "./files/sgi-text-400.woff2": "./files/sgi-text-400.woff2",
+    "./files/sgi-text-700-italic.woff2": "./files/sgi-text-700-italic.woff2",
+    "./files/sgi-text-700.woff2": "./files/sgi-text-700.woff2",
+    "./files/sgi-text-800-italic.woff2": "./files/sgi-text-800-italic.woff2",
+    "./files/sgi-text-800.woff2": "./files/sgi-text-800.woff2",
     "./package.json": "./package.json"
   },
   "files": [

@@ -3,10 +3,14 @@
 Projects **depend** on the design system; they never copy it. A change to a design constant (`packages/tokens/jupiter.tokens.json`) or a
 component (`packages/ui`) is released once, and every project picks it up with one update command.
 
+Read `docs/support.md` for maturity/licensing/support expectations and `docs/releases.md` for versioning/migration policy.
+
 ## Web / npm projects
 Packages (private, GitHub Packages): `@belikh/jupiter-tokens` (generated CSS and constants), `-graphics` (icons and illustrations), `-ui`
 (React components, preferences, mock data layer), `-fonts` (the licensed typefaces, private), `-esphome` (display widgets).
 They are named the same here and in the monorepo, so imports are identical everywhere.
+
+`@belikh/jupiter-ui` currently ships TypeScript/CSS source for bundler consumers. Exports are explicit (no `./*` wildcard): stable subpath aliases (`./core`, `./inputs`, `./forms`, `./table`, `./charts`, `./overlays`, `./navigation`, `./feedback`, `./preferences`, `./patterns`, `./store`, etc.), explicit public src/style subpaths, and compat aliases such as `./store.tsx`, `./DataTable`, `./Charts`. Deep imports used by repo/consumers should be kept explicit in `packages/ui/package.json`; add a subpath before relying on a new deep import. `npm run build -w @belikh/jupiter-ui` emits declaration files to `dist/` for publish-facing/type tooling.
 
 ```bash
 node scripts/new-project.mjs ../my-project         # from a design-system checkout

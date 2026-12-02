@@ -19,7 +19,24 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint   # one app, one component library, one token source, one class vocabulary (scripts/check-divergence.mjs) + style lint + the agent skill matches the repo (scripts/check-skill.mjs)
+      - run: node scripts/check-a11y-matrix.mjs   # docs/accessibility.md quality matrix + manifest a11y metadata + platforms matrix
+      - run: node scripts/check-public-api.mjs   # package export map, required docs, and public API snapshot
+      - run: node scripts/check-docs-index.mjs   # docs/README.md links resolve and v2 §17 doc refs are present
+      - run: node scripts/check-tokens-contract.mjs   # jupiter.tokens.json groups, roles, brand presets
+      - run: node scripts/check-consumer-matrix.mjs   # docs/consumers.md matrix + known packages
+      - run: node scripts/check-consumer-fixtures.mjs   # docs/consumer-fixtures.md + examples/consumers skeletons; not clean external install proof
+      - run: node scripts/check-agent-eval.mjs   # docs/agent-evaluation.md structure (scenarios/rubric; no fabricated runs)
+      - run: node scripts/check-performance-budgets.mjs   # docs/performance-budgets.md structure; budgets not measured/enforced yet
+      - run: node scripts/check-versioning-doc.mjs   # docs/versioning.md required sections/model
+      - run: node scripts/check-visual-regression.mjs   # docs/visual-regression.md plan structure; no baselines/CI snapshots
+      - run: node scripts/check-showcase-separation.mjs   # docs/showcase-separation.md plan + in-repo reality notes
+      - run: node scripts/check-deprecations.mjs   # docs/deprecations.md registry/manifest consistency
+      - run: node scripts/check-export-map.mjs   # export wildcards/typesVersions audit; warnings allowed, ./* wildcard export fails
+      - run: node scripts/check-compat-aliases.mjs   # compat alias contract and package export mapping
+      - run: node scripts/check-ui-contract.mjs   # UI package contract, exports, and build config
       - run: npm run check:install-paths   # registry setup, new-project scaffolds, offline/vendor flow
+      - run: node scripts/check-a11y-evidence.mjs   # a11y evidence report from tests/e2e artefacts
+      - run: node scripts/check-clean-install-matrix.mjs   # pack/install/build matrix for clean external installs
       - run: npm run typecheck
       - run: npm run check:versions   # every package and the Rust crate share the token version
       - run: npm run check:sample   # examples/data + the generated LaTeX report/invoice match the web fixtures (fix: npm run export:sample)
@@ -36,6 +53,10 @@ jobs:
         run: git diff --exit-code -- packages/rust/src/generated.rs
       - name: Generated GitHub kit (theme, SVG assets, this repo's banner) must be committed and current
         run: git diff --exit-code -- packages/github/src/theme.json packages/github/assets packages/github/graphics .github/assets/banner-light.svg .github/assets/banner-dark.svg .github/assets/social-preview-light.svg .github/assets/social-preview-dark.svg
+      - name: Generated a11y report must be committed and current
+        run: node scripts/generate-a11y-report.mjs --check
+      - name: Generated components doc must be committed and current
+        run: node scripts/generate-components-doc.mjs --check
       - run: scripts/release-assets.sh
       - uses: actions/upload-artifact@v4
         with:

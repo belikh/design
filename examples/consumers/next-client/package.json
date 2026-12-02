@@ -1,0 +1,23 @@
+{
+  "name": "jupiter-consumer-next-client",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@belikh/jupiter-tokens": "file:../../../packages/tokens",
+    "@belikh/jupiter-ui": "file:../../../packages/ui",
+    "next": "15.3.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "typescript": "7.0.2"
+  }
+}

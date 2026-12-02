@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chart states</title>
+  <link rel="stylesheet" href="./_jupiter-tokens.css">
+  <link rel="stylesheet" href="./_jupiter-components.css">
+  <link rel="stylesheet" href="./_ui/base.css">
+  <link rel="stylesheet" href="./_ui/layout.css">
+  <link rel="stylesheet" href="./_ui/charts.css">
+  <link rel="stylesheet" href="./_fixture-base.css">
+  <script src="./_theme.js"></script>
+  <style>
+    .grid { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:16px; }
+    .chart-box { border:1px solid var(--jp-border); border-radius:8px; padding:12px; background:var(--jp-surface-raised); }
+    .chart-title { font-family:var(--jp-font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--jp-text-muted); margin:0 0 8px; }
+    .legend { display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; font-size:12px; }
+    .legend span { display:inline-flex; align-items:center; gap:6px; }
+    .sw { width:12px; height:3px; border-radius:2px; display:inline-block; background:var(--jp-accent); }
+    .bar-swatch { width:12px; height:12px; border-radius:2px; display:inline-block; background:var(--jp-accent); }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="fixture-shell fixture-grid">
+    <p class="fixture-title">Chart type and legend states</p>
+
+    <section class="grid">
+      <div class="chart-box">
+        <div class="chart-title">Line</div>
+        <svg viewBox="0 0 360 160" width="100%" height="160" role="img" aria-label="Line chart">
+          <rect x="0" y="0" width="360" height="160" fill="transparent"></rect>
+          <g stroke="var(--jp-border)" stroke-width="1">
+            <line x1="36" y1="20" x2="36" y2="130"></line><line x1="36" y1="130" x2="340" y2="130"></line>
+          </g>
+          <polyline fill="none" stroke="var(--jp-accent)" stroke-width="2" points="36,110 90,80 150,90 210,50 270,60 330,35"></polyline>
+          <g fill="var(--jp-text-muted)" font-family="monospace" font-size="10">
+            <text x="36" y="146" text-anchor="middle">Mon</text><text x="150" y="146" text-anchor="middle">Wed</text><text x="330" y="146" text-anchor="middle">Fri</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-title">Bar</div>
+        <svg viewBox="0 0 360 160" width="100%" height="160" role="img" aria-label="Bar chart">
+          <g stroke="var(--jp-border)" stroke-width="1"><line x1="36" y1="20" x2="36" y2="130"></line><line x1="36" y1="130" x2="340" y2="130"></line></g>
+          <g fill="var(--jp-accent)">
+            <rect x="60" y="70" width="36" height="60"></rect><rect x="120" y="50" width="36" height="80"></rect>
+            <rect x="180" y="30" width="36" height="100"></rect><rect x="240" y="60" width="36" height="70"></rect>
+          </g>
+          <g fill="var(--jp-text-muted)" font-family="monospace" font-size="10">
+            <text x="78" y="146" text-anchor="middle">A</text><text x="138" y="146" text-anchor="middle">B</text><text x="198" y="146" text-anchor="middle">C</text><text x="258" y="146" text-anchor="middle">D</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-title">Donut</div>
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+          <svg viewBox="0 0 120 120" width="140" height="140" role="img" aria-label="Donut chart">
+            <circle cx="60" cy="60" r="44" fill="none" stroke="var(--jp-border)" stroke-width="18"></circle>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="var(--jp-accent)" stroke-width="18" stroke-dasharray="165 276" stroke-dashoffset="69" transform="rotate(-90 60 60)"></circle>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="var(--jp-warn)" stroke-width="18" stroke-dasharray="60 276" stroke-dashoffset="-96" transform="rotate(-90 60 60)"></circle>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="var(--jp-ok)" stroke-width="18" stroke-dasharray="51 276" stroke-dashoffset="-156" transform="rotate(-90 60 60)"></circle>
+            <text x="60" y="56" text-anchor="middle" font-family="monospace" font-size="18" fill="var(--jp-text)">100</text>
+            <text x="60" y="74" text-anchor="middle" font-size="11" fill="var(--jp-text-muted)">total</text>
+          </svg>
+          <div>
+            <div class="chart-title">Legend / tooltip</div>
+            <div class="legend">
+              <span><i class="bar-swatch" style="background:var(--jp-accent)"></i>Alpha 60%</span>
+              <span><i class="bar-swatch" style="background:var(--jp-warn)"></i>Bravo 22%</span>
+              <span><i class="bar-swatch" style="background:var(--jp-ok)"></i>Charlie 18%</span>
+            </div>
+            <p class="jp-muted" style="margin:8px 0 0;font-size:12px">Tooltip sample: <b>Alpha</b> 60 units</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-title">Stat + empty / data fallback</div>
+        <div class="fixture-grid" style="gap:12px">
+          <div class="jp-stat"><div class="jp-stat__label">Throughput</div><div class="jp-stat__value">42<small>/min</small></div><div class="jp-stat__meta"><span class="jp-delta--up">+8%</span></div></div>
+          <div style="padding:12px;border:1px dashed var(--jp-border);border-radius:6px">
+            <div class="jp-label" style="margin-bottom:6px">Empty data fallback</div>
+            <p class="jp-muted" style="margin:0">No chart data available for this range. Showing table fallback instead.</p>
+            <table class="jp-table" style="margin-top:10px"><thead><tr><th>Label</th><th class="jp-num">Value</th></tr></thead><tbody><tr><td>A</td><td class="jp-num">—</td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

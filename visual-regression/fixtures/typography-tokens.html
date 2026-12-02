@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typography and tokens</title>
+  <link rel="stylesheet" href="./_jupiter-tokens.css">
+  <link rel="stylesheet" href="./_jupiter-components.css">
+  <link rel="stylesheet" href="./_fixture-base.css">
+  <script src="./_theme.js"></script>
+  <style>
+    .type-row { display:grid; grid-template-columns: 120px 1fr; gap:12px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--jp-border); }
+    .type-row:last-child { border-bottom:0; }
+    .space-row { display:flex; align-items:center; gap:12px; }
+    .space-bar { height:16px; background:var(--jp-accent); border-radius:2px; }
+    .focus-sample { width:280px; }
+    .focus-sample .jp-input.sim-focus { outline:2px solid var(--jp-accent); outline-offset:1px; border-color:var(--jp-accent); }
+  </style>
+</head>
+<body>
+  <main class="fixture-shell fixture-grid">
+    <p class="fixture-title">Typography and tokens</p>
+
+    <section class="fixture-section">
+      <div class="fixture-label">Type scale</div>
+      <div class="jp-panel"><div class="jp-panel__body">
+        <div class="type-row"><span class="jp-label">Display / 2xl</span><div class="jp-display">Jupiter Design System</div></div>
+        <div class="type-row"><span class="jp-label">H1 / xl</span><h1>Heading one</h1></div>
+        <div class="type-row"><span class="jp-label">H2 / lg</span><h2>Heading two</h2></div>
+        <div class="type-row"><span class="jp-label">H3 / md</span><h3>Heading three</h3></div>
+        <div class="type-row"><span class="jp-label">Body / sm</span><p>Body text for readable interface content. Tabular numbers: 0123456789.</p></div>
+        <div class="type-row"><span class="jp-label">Label / xs</span><span class="jp-label">Label · Eyebrow · Metadata</span></div>
+        <div class="type-row"><span class="jp-label">Mono</span><code class="jp-mono">const token = "jp-space-4";</code></div>
+      </div></div>
+    </section>
+
+    <section class="fixture-section">
+      <div class="fixture-label">Spacing</div>
+      <div class="jp-panel"><div class="jp-panel__body fixture-grid" style="gap:10px">
+        <div class="space-row"><span class="jp-mono" style="width:90px;font-size:12px;color:var(--jp-text-muted)">space-1</span><div class="space-bar" style="width:var(--jp-space-1)"></div></div>
+        <div class="space-row"><span class="jp-mono" style="width:90px;font-size:12px;color:var(--jp-text-muted)">space-2</span><div class="space-bar" style="width:var(--jp-space-2)"></div></div>
+        <div class="space-row"><span class="jp-mono" style="width:90px;font-size:12px;color:var(--jp-text-muted)">space-3</span><div class="space-bar" style="width:var(--jp-space-3)"></div></div>
+        <div class="space-row"><span class="jp-mono" style="width:90px;font-size:12px;color:var(--jp-text-muted)">space-4</span><div class="space-bar" style="width:var(--jp-space-4)"></div></div>
+        <div class="space-row"><span class="jp-mono" style="width:90px;font-size:12px;color:var(--jp-text-muted)">space-5</span><div class="space-bar" style="width:var(--jp-space-5)"></div></div>
+        <div class="space-row"><span class="jp-mono" style="width:90px;font-size:12px;color:var(--jp-text-muted)">space-6</span><div class="space-bar" style="width:var(--jp-space-6)"></div></div>
+      </div></div>
+    </section>
+
+    <section class="fixture-section">
+      <div class="fixture-label">Colour roles</div>
+      <div class="fixture-row">
+        <div class="swatch"><div class="swatch__color" style="background:var(--jp-bg)"></div><div class="swatch__meta"><b>bg</b>--jp-bg</div></div>
+        <div class="swatch"><div class="swatch__color" style="background:var(--jp-surface)"></div><div class="swatch__meta"><b>surface</b>--jp-surface</div></div>
+        <div class="swatch"><div class="swatch__color" style="background:var(--jp-surface-raised)"></div><div class="swatch__meta"><b>raised</b>--jp-surface-raised</div></div>
+        <div class="swatch"><div class="swatch__color" style="background:var(--jp-accent)"></div><div class="swatch__meta"><b>accent</b>--jp-accent</div></div>
+        <div class="swatch"><div class="swatch__color" style="background:var(--jp-ok)"></div><div class="swatch__meta"><b>ok</b>--jp-ok</div></div>
+        <div class="swatch"><div class="swatch__color" style="background:var(--jp-warn)"></div><div class="swatch__meta"><b>warn</b>--jp-warn</div></div>
+        <div class="swatch"><div class="swatch__color" style="background:var(--jp-danger)"></div><div class="swatch__meta"><b>danger</b>--jp-danger</div></div>
+        <div class="swatch"><div class="swatch__color" style="background:var(--jp-info)"></div><div class="swatch__meta"><b>info</b>--jp-info</div></div>
+      </div>
+    </section>
+
+    <section class="fixture-section">
+      <div class="fixture-label">Focus ring sample</div>
+      <div class="jp-panel"><div class="jp-panel__body fixture-row">
+        <label class="jp-field focus-sample"><span class="jp-label">Default</span><input class="jp-input" value="Station name" readonly></label>
+        <label class="jp-field focus-sample"><span class="jp-label">Focus visible</span><input class="jp-input sim-focus" value="Focused input" readonly></label>
+        <button class="jp-btn jp-btn--primary" type="button">Primary action</button>
+      </div></div>
+    </section>
+  </main>
+</body>
+</html>

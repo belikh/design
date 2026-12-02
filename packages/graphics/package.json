@@ -1,9 +1,9 @@
 {
   "name": "@belikh/jupiter-graphics",
-  "version": "1.10.4",
+  "version": "2.0.0",
   "description": "Jupiter line graphics: every icon, illustration and ornament is one continuous stroke, generated from waypoints.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "sideEffects": [
     "**/*.css"
   ],
@@ -19,7 +19,10 @@
     "./sprite.svg": "./dist/jupiter-graphics.svg",
     "./manifest.json": "./dist/manifest.json",
     "./svg/*": "./dist/svg/*",
-    "./logo/*": "./logo/*",
+    "./logo/README.md": "./logo/README.md",
+    "./logo/favicon.svg": "./logo/favicon.svg",
+    "./logo/jupiter-logo-dark.svg": "./logo/jupiter-logo-dark.svg",
+    "./logo/jupiter-logo-light.svg": "./logo/jupiter-logo-light.svg",
     "./plant.ts": "./src/plant.ts",
     "./package.json": "./package.json"
   },

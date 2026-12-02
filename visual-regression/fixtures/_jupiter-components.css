@@ -1,0 +1,297 @@
+/*!
+ * jupiter 1.10.4: components. Generated from jupiter.tokens.json. Do not edit by hand.
+ * Copyright (c) 2026 Jupiter Belic.
+ * Light follows the OS; force with <html data-theme="light|dark">. Any element may set data-theme.
+ */
+@layer jupiter {
+[data-theme] { background-color: var(--jp-bg); color: var(--jp-text); }
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--jp-bg);
+  color: var(--jp-text);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-fs-sm);
+  line-height: var(--jp-lh-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+:where(h1, h2, h3, h4) { margin: 0; line-height: var(--jp-lh-heading); font-weight: 700; letter-spacing: -0.01em; }
+:where(h1) { font-size: var(--jp-fs-xl); }
+:where(h2) { font-size: var(--jp-fs-lg); }
+:where(h3) { font-size: var(--jp-fs-md); }
+:where(h4) { font-size: var(--jp-fs-sm); }
+:where(p) { margin: 0; }
+:where(a) { color: var(--jp-accent); text-underline-offset: 2px; }
+:where(code, kbd, samp, pre) { font-family: var(--jp-font-mono); font-size: 0.92em; font-variant-ligatures: none; }
+:where(table, input, select, button, td, th) { font-variant-numeric: tabular-nums; }
+:where(hr) { border: 0; border-top: 1px solid var(--jp-border); margin: var(--jp-space-5) 0; }
+::selection { background: var(--jp-accent); color: var(--jp-on-accent); }
+
+.jp-display { font-size: var(--jp-fs-2xl); line-height: var(--jp-lh-heading); font-weight: 800; letter-spacing: -0.02em; }
+.jp-mono { font-family: var(--jp-font-mono); }
+.jp-muted { color: var(--jp-text-muted); }
+.jp-label, .jp-eyebrow {
+  font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); font-weight: 500; line-height: 1.2;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--jp-text-muted);
+}
+.jp-eyebrow { color: var(--jp-accent); }
+.jp-inline { display: inline-flex; align-items: center; gap: var(--jp-space-2); }
+.jp-stack > * + * { margin-top: var(--jp-space-4); }
+
+/* ---------- focus ---------- */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--jp-accent); outline-offset: 2px;
+}
+
+/* ---------- 1. button ---------- */
+.jp-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--jp-space-2);
+  min-height: var(--jp-control-h); padding: 0 var(--jp-space-4);
+  border: 1px solid transparent; border-radius: var(--jp-radius-sm);
+  font-family: var(--jp-font-mono); font-size: var(--jp-fs-sm); font-weight: 500; line-height: 1; letter-spacing: 0.01em;
+  text-decoration: none; cursor: pointer; user-select: none; white-space: nowrap;
+  transition: background-color var(--jp-dur-fast) var(--jp-ease), border-color var(--jp-dur-fast) var(--jp-ease),
+    color var(--jp-dur-fast) var(--jp-ease), transform var(--jp-dur-fast) var(--jp-ease);
+}
+.jp-btn:active:not(:disabled) { transform: translateY(1px); }
+.jp-btn:disabled, .jp-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.jp-btn--primary { background: var(--jp-accent); color: var(--jp-on-accent); }
+.jp-btn--primary:hover:not(:disabled) { background: color-mix(in srgb, var(--jp-accent) 86%, var(--jp-text)); }
+.jp-btn--secondary { background: var(--jp-surface-raised); color: var(--jp-text); border-color: var(--jp-border); }
+.jp-btn--secondary:hover:not(:disabled) { border-color: var(--jp-text-muted); }
+.jp-btn--ghost { background: transparent; color: var(--jp-text); }
+.jp-btn--ghost:hover:not(:disabled) { background: var(--jp-surface); }
+.jp-btn--sm { min-height: calc(var(--jp-control-h) - 8px); padding: 0 var(--jp-space-3); font-size: var(--jp-fs-xs); }
+
+/* ---------- 2. input, select, toggle ---------- */
+.jp-field { display: grid; gap: var(--jp-space-1); min-width: 0; }
+.jp-hint { font-size: var(--jp-fs-xs); color: var(--jp-text-muted); }
+.jp-input, .jp-select {
+  width: 100%; min-height: var(--jp-control-h); padding: 0 var(--jp-space-3);
+  background: var(--jp-surface-raised); color: var(--jp-text);
+  border: 1px solid var(--jp-border); border-radius: var(--jp-radius-sm);
+  font-family: var(--jp-font-sans); font-size: var(--jp-fs-sm); line-height: 1.2;
+  transition: border-color var(--jp-dur-fast) var(--jp-ease), box-shadow var(--jp-dur-fast) var(--jp-ease);
+}
+.jp-input::placeholder { color: var(--jp-text-muted); }
+.jp-input:hover, .jp-select:hover { border-color: var(--jp-text-muted); }
+.jp-input:focus-visible, .jp-select:focus-visible { outline: 2px solid var(--jp-accent); outline-offset: 1px; border-color: var(--jp-accent); }
+.jp-input[aria-invalid="true"] { border-color: var(--jp-danger); }
+.jp-input--mono { font-family: var(--jp-font-mono); }
+.jp-select {
+  appearance: none; padding-right: var(--jp-space-6); cursor: pointer;
+  background-image: linear-gradient(45deg in oklch, transparent 50%, var(--jp-text-muted) 50%),
+    linear-gradient(135deg in oklch, var(--jp-text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+  background-size: 5px 5px; background-repeat: no-repeat;
+}
+.jp-toggle {
+  appearance: none; position: relative; flex: none; margin: 0; cursor: pointer;
+  width: calc(var(--jp-toggle-h) * 1.8); height: var(--jp-toggle-h);
+  border: 1px solid var(--jp-border); border-radius: 9999px; background: var(--jp-surface);
+  transition: background-color var(--jp-dur-base) var(--jp-ease), border-color var(--jp-dur-base) var(--jp-ease);
+}
+.jp-toggle::after {
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: calc(var(--jp-toggle-h) - 6px); height: calc(var(--jp-toggle-h) - 6px);
+  border-radius: 50%; background: var(--jp-text-muted);
+  transition: transform var(--jp-dur-base) var(--jp-ease), background-color var(--jp-dur-base) var(--jp-ease);
+}
+.jp-toggle:checked { background: var(--jp-accent); border-color: var(--jp-accent); }
+.jp-toggle:checked::after { transform: translateX(calc(var(--jp-toggle-h) * 0.8)); background: var(--jp-on-accent); }
+.jp-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- 3. card / panel ---------- */
+.jp-panel { background: var(--jp-surface-raised); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-md); overflow: hidden; min-width: 0; }
+.jp-panel__bar {
+  display: flex; align-items: center; gap: var(--jp-space-2); min-height: 28px; padding: 0 var(--jp-space-2) 0 var(--jp-space-3);
+  background: var(--jp-surface); border-bottom: 1px solid var(--jp-border);
+  font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--jp-text-muted);
+}
+.jp-panel__bar::before { content: ""; flex: none; width: 8px; height: 8px; border: 1px solid currentColor; border-radius: 1px; }
+.jp-panel__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--jp-text); font-weight: 500; }
+.jp-panel__body { padding: var(--jp-space-4); }
+.jp-panel__body--flush { padding: 0; }
+/* A featured item in a panel: an optional graphic beside its title, summary and action. Roomier than a plain panel body; stacks on a phone. */
+.jp-feature { display: grid; grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr); gap: var(--jp-space-5); padding: var(--jp-space-5); align-items: start; }
+.jp-feature__art { max-inline-size: 6.5rem; overflow: hidden; }
+.jp-feature__art .jp-line { inline-size: 100%; }
+.jp-line path { stroke-width: clamp(1.25px, 0.085em, 2.5px); }
+:where(b, strong, th, h1, h2, h3, h4) .jp-line path { stroke-width: clamp(1.5px, 0.11em, 2.75px); }
+.jp-icon-swap { display: inline-grid; place-items: center; }
+.jp-icon-swap > * { grid-area: 1/1; transition: opacity var(--jp-dur-base) var(--jp-ease), filter var(--jp-dur-base) var(--jp-ease), transform var(--jp-dur-base) var(--jp-ease); }
+.jp-icon-swap > .is-out { opacity: 0; filter: blur(4px); transform: scale(0.92); }
+.jp-feature h3 { margin-block: 0 var(--jp-space-4); }
+.jp-feature p + p { margin-block-start: var(--jp-space-3); }
+.jp-feature__action { margin-block-start: var(--jp-space-4); }
+@media (max-width: 40rem) { .jp-feature { grid-template-columns: minmax(0, 1fr); } .jp-feature__art { max-inline-size: 8rem; } }
+
+/* ---------- 4. table ---------- */
+.jp-table-wrap { overflow: auto; max-height: var(--jp-table-max, 24rem); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-md); background: var(--jp-surface-raised); }
+.jp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--jp-fs-sm); }
+.jp-table th, .jp-table td { padding: 6px var(--jp-space-3); text-align: left; border-bottom: 1px solid var(--jp-border); white-space: nowrap; }
+.jp-table thead th {
+  position: sticky; top: 0; z-index: 1; background: var(--jp-surface);
+  font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--jp-text-muted);
+}
+.jp-table th button { all: unset; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.jp-table th button:focus-visible { outline: 2px solid var(--jp-accent); outline-offset: 2px; }
+.jp-table th button::after { content: "\2195"; opacity: 0.5; }
+.jp-table th[aria-sort="ascending"] button::after { content: "\25B2"; opacity: 1; font-size: 0.8em; }
+.jp-table th[aria-sort="descending"] button::after { content: "\25BC"; opacity: 1; font-size: 0.8em; }
+.jp-table th[aria-sort] { color: var(--jp-text); }
+.jp-table .jp-num { font-family: var(--jp-font-mono); text-align: right; }
+.jp-table th.jp-num button { flex-direction: row-reverse; }
+.jp-table tbody tr { transition: background-color var(--jp-dur-fast) var(--jp-ease); }
+.jp-table tbody tr:hover { background: var(--jp-surface); }
+.jp-table tbody tr:last-child td { border-bottom: 0; }
+
+/* ---------- 5. badge / status chip ---------- */
+.jp-badge {
+  display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 var(--jp-space-2);
+  border: 1px solid var(--jp-border); border-radius: var(--jp-radius-sm); background: var(--jp-surface); color: var(--jp-text);
+  font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); font-weight: 500; line-height: 1; white-space: nowrap;
+}
+.jp-badge::before { content: ""; flex: none; width: 8px; height: 8px; background: currentColor; border-radius: 50%; }
+.jp-badge--pill { border-radius: 9999px; }
+.jp-badge--ok { background: var(--jp-ok-bg); color: var(--jp-ok); border-color: transparent; }
+.jp-badge--warn { background: var(--jp-warn-bg); color: var(--jp-warn); border-color: transparent; }
+.jp-badge--warn::before { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.jp-badge--danger { background: var(--jp-danger-bg); color: var(--jp-danger); border-color: transparent; }
+.jp-badge--danger::before { border-radius: 1px; }
+.jp-badge--info { background: var(--jp-info-bg); color: var(--jp-info); border-color: transparent; }
+.jp-badge--info::before { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+
+/* ---------- 6. stat tile ---------- */
+.jp-stat { display: grid; gap: var(--jp-space-1); padding: var(--jp-space-4); background: var(--jp-surface-raised); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-md); min-width: 0; }
+.jp-stat__label { font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--jp-text-muted); }
+.jp-stat__value { font-family: var(--jp-font-mono); font-size: var(--jp-fs-xl); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.jp-stat__value small { font-size: var(--jp-fs-sm); font-weight: 400; color: var(--jp-text-muted); margin-left: 2px; }
+.jp-stat__meta { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--jp-space-3); font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); color: var(--jp-text-muted); }
+.jp-stat__spark { width: 96px; height: 24px; color: var(--jp-accent); flex: none; }
+.jp-stat__spark polyline { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.jp-delta--up { color: var(--jp-ok); }
+.jp-delta--up::before { content: "\25B2 "; }
+.jp-delta--down { color: var(--jp-danger); }
+.jp-delta--down::before { content: "\25BC "; }
+
+/* ---------- 7. code / log block ---------- */
+.jp-code { background: var(--jp-surface); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-md); overflow: hidden; min-width: 0; }
+.jp-code__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--jp-space-2); min-height: 28px; padding-left: var(--jp-space-3);
+  border-bottom: 1px solid var(--jp-border); font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--jp-text-muted);
+}
+.jp-code__copy {
+  all: unset; align-self: stretch; display: inline-flex; align-items: center; padding: 0 var(--jp-space-3); cursor: pointer;
+  border-left: 1px solid var(--jp-border); color: var(--jp-text); font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs);
+  transition: background-color var(--jp-dur-fast) var(--jp-ease);
+}
+.jp-code__copy:hover { background: var(--jp-surface-raised); }
+.jp-code__copy:focus-visible { outline: 2px solid var(--jp-accent); outline-offset: -2px; }
+.jp-code pre { margin: 0; padding: var(--jp-space-3) var(--jp-space-4); overflow: auto; max-height: var(--jp-code-max, 28rem); font-size: var(--jp-fs-xs); line-height: 1.65; color: var(--jp-text); tab-size: 2; }
+.jp-log-ok { color: var(--jp-ok); }
+.jp-log-warn { color: var(--jp-warn); }
+.jp-log-danger { color: var(--jp-danger); }
+.jp-log-info { color: var(--jp-info); }
+.jp-log-dim { color: var(--jp-text-muted); }
+
+/* ---------- 8. callout ---------- */
+.jp-callout {
+  display: grid; gap: var(--jp-space-1); padding: var(--jp-space-3) var(--jp-space-4);
+  border-left: 3px solid currentColor; border-radius: var(--jp-radius-sm);
+  background: var(--jp-info-bg); color: var(--jp-info);
+}
+.jp-callout > * { margin: 0; }
+.jp-callout p { color: var(--jp-text); }
+.jp-callout__title { font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.jp-callout__title::before { content: "[i] "; }
+.jp-callout--warn { background: var(--jp-warn-bg); color: var(--jp-warn); }
+.jp-callout--warn .jp-callout__title::before { content: "[!] "; }
+.jp-callout--danger { background: var(--jp-danger-bg); color: var(--jp-danger); }
+.jp-callout--danger .jp-callout__title::before { content: "[x] "; }
+.jp-callout--ok { background: var(--jp-ok-bg); color: var(--jp-ok); }
+.jp-callout--ok .jp-callout__title::before { content: "[+] "; }
+
+/* ---------- layout ---------- */
+.jp-container { width: 100%; max-width: var(--jp-container-max); margin-inline: auto; padding-inline: var(--jp-gutter); }
+.jp-prose { max-width: var(--jp-measure); font-size: var(--jp-fs-md); }
+.jp-prose > * + * { margin-top: var(--jp-space-4); }
+.jp-prose :where(h2, h3) { margin-top: var(--jp-space-6); }
+.jp-grid { display: grid; grid-template-columns: repeat(var(--jp-columns), minmax(0, 1fr)); gap: var(--jp-space-4); }
+/* Two unequal columns, the wide one first: a main item beside a secondary one. Stacks on a phone. */
+.jp-split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--jp-space-5); align-items: start; }
+@media (max-width: 40rem) { .jp-split { grid-template-columns: minmax(0, 1fr); } }
+.jp-grid > * { grid-column: 1 / -1; }
+
+.jp-grid > .jp-col-1 { grid-column: span 1; }
+.jp-grid > .jp-col-2 { grid-column: span 2; }
+.jp-grid > .jp-col-3 { grid-column: span 3; }
+.jp-grid > .jp-col-4 { grid-column: span 4; }
+.jp-grid > .jp-col-5 { grid-column: span 5; }
+.jp-grid > .jp-col-6 { grid-column: span 6; }
+.jp-grid > .jp-col-7 { grid-column: span 7; }
+.jp-grid > .jp-col-8 { grid-column: span 8; }
+.jp-grid > .jp-col-9 { grid-column: span 9; }
+.jp-grid > .jp-col-10 { grid-column: span 10; }
+.jp-grid > .jp-col-11 { grid-column: span 11; }
+.jp-grid > .jp-col-12 { grid-column: span 12; }
+@media (min-width: 640px) {
+  :root { --jp-gutter: 24px; }
+.jp-grid > .jp-sm-1 { grid-column: span 1; }
+.jp-grid > .jp-sm-2 { grid-column: span 2; }
+.jp-grid > .jp-sm-3 { grid-column: span 3; }
+.jp-grid > .jp-sm-4 { grid-column: span 4; }
+.jp-grid > .jp-sm-5 { grid-column: span 5; }
+.jp-grid > .jp-sm-6 { grid-column: span 6; }
+.jp-grid > .jp-sm-7 { grid-column: span 7; }
+.jp-grid > .jp-sm-8 { grid-column: span 8; }
+.jp-grid > .jp-sm-9 { grid-column: span 9; }
+.jp-grid > .jp-sm-10 { grid-column: span 10; }
+.jp-grid > .jp-sm-11 { grid-column: span 11; }
+.jp-grid > .jp-sm-12 { grid-column: span 12; }
+}
+@media (min-width: 960px) {
+.jp-grid > .jp-md-1 { grid-column: span 1; }
+.jp-grid > .jp-md-2 { grid-column: span 2; }
+.jp-grid > .jp-md-3 { grid-column: span 3; }
+.jp-grid > .jp-md-4 { grid-column: span 4; }
+.jp-grid > .jp-md-5 { grid-column: span 5; }
+.jp-grid > .jp-md-6 { grid-column: span 6; }
+.jp-grid > .jp-md-7 { grid-column: span 7; }
+.jp-grid > .jp-md-8 { grid-column: span 8; }
+.jp-grid > .jp-md-9 { grid-column: span 9; }
+.jp-grid > .jp-md-10 { grid-column: span 10; }
+.jp-grid > .jp-md-11 { grid-column: span 11; }
+.jp-grid > .jp-md-12 { grid-column: span 12; }
+}
+@media (min-width: 1280px) {
+.jp-grid > .jp-lg-1 { grid-column: span 1; }
+.jp-grid > .jp-lg-2 { grid-column: span 2; }
+.jp-grid > .jp-lg-3 { grid-column: span 3; }
+.jp-grid > .jp-lg-4 { grid-column: span 4; }
+.jp-grid > .jp-lg-5 { grid-column: span 5; }
+.jp-grid > .jp-lg-6 { grid-column: span 6; }
+.jp-grid > .jp-lg-7 { grid-column: span 7; }
+.jp-grid > .jp-lg-8 { grid-column: span 8; }
+.jp-grid > .jp-lg-9 { grid-column: span 9; }
+.jp-grid > .jp-lg-10 { grid-column: span 10; }
+.jp-grid > .jp-lg-11 { grid-column: span 11; }
+.jp-grid > .jp-lg-12 { grid-column: span 12; }
+}
+
+/* user preferences that re-point tokens: compact density, high contrast, print */
+[data-density="compact"] { --jp-control-h: 28px; }
+[data-contrast="high"] { --jp-border: var(--jp-text); --jp-text-muted: var(--jp-text); }
+@media print {
+  :root, [data-theme] { --jp-bg: #fff; --jp-surface: #f4f4f4; --jp-surface-raised: #fff; --jp-text: #000; --jp-text-muted: #444; --jp-border: #999; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --jp-dur-fast: 0ms; --jp-dur-base: 0ms; --jp-dur-slow: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0ms !important; scroll-behavior: auto !important; }
+}
+}

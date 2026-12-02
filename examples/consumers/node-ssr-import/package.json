@@ -1,0 +1,17 @@
+{
+  "name": "jupiter-consumer-node-ssr-import",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@belikh/jupiter-esphome": "file:../../../packages/esphome",
+    "@belikh/jupiter-fonts": "file:../../../packages/fonts",
+    "@belikh/jupiter-github": "file:../../../packages/github",
+    "@belikh/jupiter-graphics": "file:../../../packages/graphics",
+    "@belikh/jupiter-tokens": "file:../../../packages/tokens",
+    "@belikh/jupiter-ui": "file:../../../packages/ui"
+  }
+}

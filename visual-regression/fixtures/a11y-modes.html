@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility modes</title>
+  <link rel="stylesheet" href="./_jupiter-tokens.css">
+  <link rel="stylesheet" href="./_jupiter-components.css">
+  <link rel="stylesheet" href="./_ui/base.css">
+  <link rel="stylesheet" href="./_ui/layout.css">
+  <link rel="stylesheet" href="./_ui/overlays.css">
+  <link rel="stylesheet" href="./_ui/inputs.css">
+  <link rel="stylesheet" href="./_fixture-base.css">
+  <script src="./_theme.js"></script>
+  <style>
+    .grid { display:grid; gap:16px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .sample { padding:16px; border:1px solid var(--jp-border); border-radius:8px; background:var(--jp-surface-raised); display:grid; gap:12px; }
+    .sample h2 { margin:0; font-size:18px; }
+    .sample p { margin:0; }
+    .focus-demo:focus-visible, .focus-demo.sim { outline: 3px solid var(--jp-accent); outline-offset: 2px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    @media (forced-colors: active) {
+      .sample, .jp-btn, .jp-input, .jp-badge { forced-color-adjust: auto; border-color: CanvasText; }
+    }
+  </style>
+</head>
+<body>
+  <main class="fixture-shell fixture-grid">
+    <p class="fixture-title">Accessibility modes</p>
+    <p class="jp-muted" style="margin:0">Fixture supports high contrast, forced-colours, reduced motion and zoom variants through browser/harness settings.</p>
+
+    <section class="grid">
+      <div class="sample">
+        <h2>Contrast &amp; focus</h2>
+        <p>Text, borders and controls remain readable in high contrast.</p>
+        <label class="jp-field"><span class="jp-label">Email</span><input class="jp-input focus-demo sim" value="ops@jupiter.au" readonly></label>
+        <div class="fixture-row"><button class="jp-btn jp-btn--primary" type="button">Primary</button><button class="jp-btn jp-btn--secondary" type="button">Secondary</button></div>
+      </div>
+
+      <div class="sample">
+        <h2>Status meaning</h2>
+        <p>Status uses text and shape/label, not colour only.</p>
+        <div class="fixture-row">
+          <span class="jp-badge jp-badge--ok">OK</span>
+          <span class="jp-badge jp-badge--warn">Warning</span>
+          <span class="jp-badge jp-badge--danger">Error</span>
+          <span class="jp-badge jp-badge--info">Info</span>
+        </div>
+        <div class="jp-callout jp-callout--warn"><p class="jp-callout__title">Warning</p><p style="margin:0">Action required before deploy.</p></div>
+      </div>
+
+      <div class="sample">
+        <h2>Reduced motion</h2>
+        <p>Fixture disables animation/transitions; system reduced-motion also supported by DS CSS.</p>
+        <div style="display:flex;gap:12px;align-items:center"><span class="adm-spin" style="width:20px;height:20px" aria-hidden="true"></span><span>Loading indicator (static under reduced motion).</span></div>
+      </div>
+
+      <div class="sample">
+        <h2>Zoom 200%</h2>
+        <p>Layout uses flexible spacing and wraps without clipping.</p>
+        <div class="jp-panel"><div class="jp-panel__body fixture-grid" style="gap:8px">
+          <div class="list-row" style="display:flex;justify-content:space-between;gap:8px"><span>Device</span><b>Station Alpha</b></div>
+          <div class="list-row" style="display:flex;justify-content:space-between;gap:8px"><span>Status</span><span class="jp-badge jp-badge--ok">Healthy</span></div>
+        </div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

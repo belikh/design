@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data table</title>
+  <link rel="stylesheet" href="./_jupiter-tokens.css">
+  <link rel="stylesheet" href="./_jupiter-components.css">
+  <link rel="stylesheet" href="./_ui/base.css">
+  <link rel="stylesheet" href="./_ui/layout.css">
+  <link rel="stylesheet" href="./_ui/overlays.css">
+  <link rel="stylesheet" href="./_ui/inputs.css">
+  <link rel="stylesheet" href="./_dataTable.css">
+  <link rel="stylesheet" href="./_fixture-base.css">
+  <script src="./_theme.js"></script>
+  <style>
+    .table-block { display:grid; gap:16px; }
+    .table-caption { font-family:var(--jp-font-mono); font-size:11px; color:var(--jp-text-muted); text-transform:uppercase; letter-spacing:.05em; margin:0 0 8px; }
+    .adm-dt__wrap { overflow:auto; border:1px solid var(--jp-border); border-radius:var(--jp-radius-md); background:var(--jp-surface-raised); }
+    .adm-table th, .adm-table td { font-size:13px; }
+    .state-grid { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:16px; }
+    @media (max-width: 1000px) { .state-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="fixture-shell table-block">
+    <p class="fixture-title">Data table</p>
+
+    <section>
+      <p class="table-caption">Comfortable / sorted / filtered / selected row</p>
+      <div class="adm-dt__wrap">
+        <table class="adm-table" aria-label="Devices table">
+          <thead><tr>
+            <th class="adm-td-sel"><input type="checkbox" aria-label="Select all"></th>
+            <th><div class="adm-th"><button class="adm-th__btn" type="button">Device ▲</button></div></th>
+            <th><div class="adm-th"><button class="adm-th__btn" type="button">Status</button></div></th>
+            <th><div class="adm-th"><button class="adm-th__btn" type="button">Region</button></div></th>
+            <th class="adm-num"><div class="adm-th" style="justify-content:flex-end"><button class="adm-th__btn" type="button">Latency</button></div></th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="adm-td-sel"><input type="checkbox" aria-label="Select row"></td><td>Alpha-01</td><td><span class="jp-badge jp-badge--ok">Healthy</span></td><td>AU-NSW</td><td class="adm-num">120 ms</td></tr>
+            <tr class="is-sel"><td class="adm-td-sel"><input type="checkbox" checked aria-label="Select row"></td><td>Bravo-02</td><td><span class="jp-badge jp-badge--warn">Warning</span></td><td>AU-VIC</td><td class="adm-num">240 ms</td></tr>
+            <tr><td class="adm-td-sel"><input type="checkbox" aria-label="Select row"></td><td>Charlie-03</td><td><span class="jp-badge jp-badge--ok">Healthy</span></td><td>AU-QLD</td><td class="adm-num">98 ms</td></tr>
+            <tr><td class="adm-td-sel"><input type="checkbox" aria-label="Select row"></td><td>Delta-04</td><td><span class="jp-badge jp-badge--danger">Error</span></td><td>AU-WA</td><td class="adm-num">1,240 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <p class="table-caption">Dense</p>
+      <div class="adm-dt__wrap" data-density="compact">
+        <table class="adm-table adm-table--h-tight" aria-label="Dense table">
+          <thead><tr><th>Device</th><th>Status</th><th>Owner</th><th class="adm-num">CPU</th></tr></thead>
+          <tbody>
+            <tr><td>Edge-11</td><td><span class="jp-badge jp-badge--ok">OK</span></td><td>Ops</td><td class="adm-num">42%</td></tr>
+            <tr class="is-zebra"><td>Edge-12</td><td><span class="jp-badge jp-badge--ok">OK</span></td><td>Ops</td><td class="adm-num">51%</td></tr>
+            <tr><td>Edge-13</td><td><span class="jp-badge jp-badge--warn">Warn</span></td><td>SRE</td><td class="adm-num">77%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="state-grid">
+      <div>
+        <p class="table-caption">Empty</p>
+        <div class="adm-dt__wrap"><div class="adm-tablemsg"><span class="jp-muted">No rows match the current filter.</span></div></div>
+      </div>
+      <div>
+        <p class="table-caption">Loading</p>
+        <div class="adm-dt__wrap"><div class="adm-tablemsg"><span class="adm-spin" style="width:18px;height:18px"></span><span>Loading rows…</span></div></div>
+      </div>
+      <div>
+        <p class="table-caption">Error</p>
+        <div class="adm-dt__wrap"><div class="adm-tablemsg"><span class="jp-badge jp-badge--danger">Error</span><span>Failed to load table data.</span></div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

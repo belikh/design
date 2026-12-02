@@ -52,6 +52,16 @@ Never commit a token. Never `npm link`/copy source into the project to "make it 
 ## 3b. Design rules
 Before drawing, laying out or styling anything visual, read `DESIGN.md` next to this file (type, colour, space, shape, graphics, motion, documents, and a finish checklist). It says how to use the constants; this file says how to depend on them.
 
+## 3c. Agent decision flow (v2)
+1. Package behaviour or project composition? Package behaviour belongs upstream in `packages/*`.
+2. Search `packages/ui/src/components.manifest.json` by intent/name before writing UI.
+3. One component fits: use it. Multiple fit: compose documented primitives.
+4. Reusable gap: add/promote upstream (`scripts/new-component.mjs`, `scripts/promote-experiment.mjs`); never copy shared primitive locally.
+5. Project-specific need: keep local; document which upstream decisions cannot be reused.
+6. Verify: lint, typecheck, tests, a11y, representative screenshot.
+
+Respect maturity in manifest: `stable|beta|experimental|demo`. Never present demo/showcase code as stable package API.
+
 ## 4. Other targets: depend on generated files, fetch them at build time
 These have no npm mechanism. Download the current release file(s) into a **gitignored** directory as part of the build, never commit them:
 `gh release download --repo belikh/design --pattern '<file>' --dir <build-dir> --clobber` (add `--skip-existing` offline).
