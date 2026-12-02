@@ -31,11 +31,13 @@ Some values cannot be a live reference: an `<img>`, a PDF, a README, an email. G
 ## 2. Install and update (web / npm projects)
 The packages live in the private GitHub Packages registry as `@belikh/jupiter-tokens`, `-graphics`, `-ui`, `-fonts`, `-esphome`.
 ```bash
-export NODE_AUTH_TOKEN=$(gh auth token)   # needs the read:packages scope: gh auth refresh -s read:packages
+node scripts/setup-registry.mjs           # writes .npmrc for @belikh scope
+export NODE_AUTH_TOKEN=$(gh auth token)   # needs read:packages: gh auth refresh -s read:packages
 npm install                               # .npmrc maps @belikh to https://npm.pkg.github.com
 npm run update:design                     # pulls the newest design-system release
 ```
-Never commit a token. Never `npm link`/copy source into the project to "make it work": ask for the token or fix the registry config.
+Offline/airgapped: `node scripts/pack-design-packages.mjs --out ./vendor/design-system --include-fonts`, then `node scripts/new-project.mjs <dir> --vendor ./vendor/design-system`.
+Never commit a token. Never `npm link`/copy source into the project to "make it work": fix the registry config or use the vendored tarball flow.
 
 ## 3. Use it
 - Import `@belikh/jupiter-fonts/fonts.css`, `@belikh/jupiter-tokens/tokens.css`, `@belikh/jupiter-tokens/components.css`, then components from
@@ -43,9 +45,9 @@ Never commit a token. Never `npm link`/copy source into the project to "make it 
   `PrefsProvider` (`@belikh/jupiter-ui/store.tsx`) inside a react-router router. `examples/consumer` is the smallest working project.
 - Before writing a component, look it up in `components.manifest.json`. KPI tiles are `StatTile`, charts are in `Charts.tsx` (`LineChart`, `BarChart`, `Donut`...). Tables with editing, bulk edit and paste are `DataTable`; single
   values are `Editable`; forms use `useFieldErrors`, `useDraft`, `useAutosave`; data comes through `createCollection`/`useCollection`.
-- Start a page from one of the five recipes (list, detail, form, dashboard, kiosk).
-- Your own CSS may only use `var(--jp-*)` (chart series `var(--adm-c1..c8)`), logical properties (`margin-inline-start`, not `margin-left`),
-  and layout. Red and green mean status only.
+- Start a page from one of the five recipes (list, detail, form, dashboard, kiosk). See `docs/recipes.md`, `docs/templates.md`, and `docs/extensions.md`.
+- Use approved customisation points: `data-brand` presets, `data-theme`/`data-density`/`data-contrast`, component props/className/composition. App-local `--app-*` variables are allowed for app layout semantics when mapped to layout/CSS you own; never define or override `--jp-*`.
+- Your own CSS may only use `var(--jp-*)` and app-local `--app-*` variables, logical properties (`margin-inline-start`, not `margin-left`), and layout. Red and green mean status only.
 
 ## 3b. Design rules
 Before drawing, laying out or styling anything visual, read `DESIGN.md` next to this file (type, colour, space, shape, graphics, motion, documents, and a finish checklist). It says how to use the constants; this file says how to depend on them.
@@ -81,12 +83,14 @@ The design system is copyright Jupiter Belic. Keep the notice in every design-sy
 - Copy design-system source, CSS or generated files into the project, or keep a fork "for now".
 - Define or override a `--jp-*` variable; restyle a shared component locally; add Tailwind/shadcn, another component, table, chart or icon library.
 - Hard-code a hex colour, pixel font size, z-index, box-shadow or chrome size; hand-roll a table, editor, modal, menu or toast.
+- Use app-local `--app-*` variables only for app layout semantics; they are not a backdoor for design tokens.
 
 ## 6. When the system lacks something
 Change it upstream, in the design-system repo, not in the project: a constant in `packages/tokens/jupiter.tokens.json`, a component in
-`packages/ui`. Then `node scripts/bump-version.mjs X.Y.Z`, `npm run build`, `npm run lint`, `npm test`, `npm run check:consumer`, push (the release publishes
+`packages/ui`. Use scaffolds: `node scripts/add-brand.mjs --slug ... --label ... --colors ...`, `node scripts/new-component.mjs --name ...`, `node scripts/promote-experiment.mjs --name ... --source ...`.
+Then `node scripts/bump-version.mjs X.Y.Z`, `npm run build`, `npm run lint`, `npm test`, `npm run check:consumer`, push (the release publishes
 the packages). Then, back in the project, `npm run update:design`. If you cannot change upstream right now, say so and leave a clearly marked
-TODO; do not patch around it locally.
+TODO; do not patch around it locally. See `docs/migration.md` for moving local patches upstream.
 
 ## 7. Before you finish
 Work through the checklist at the end of `DESIGN.md` (light and dark, 390px and desktop, squint test, keyboard).

@@ -20,7 +20,13 @@
     "export:sample": "node scripts/export-sample.mjs",
     "check:sample": "node scripts/export-sample.mjs --check",
     "check:consumer": "node scripts/consumer-check.mjs",
-    "check:skill": "node scripts/check-skill.mjs"
+    "check:skill": "node scripts/check-skill.mjs",
+    "check:install-paths": "node scripts/check-install-paths.mjs",
+    "pack:packages": "node scripts/pack-design-packages.mjs",
+    "setup:registry": "node scripts/setup-registry.mjs",
+    "new:component": "node scripts/new-component.mjs",
+    "new:brand": "node scripts/add-brand.mjs",
+    "promote:experiment": "node scripts/promote-experiment.mjs"
   },
   "devDependencies": {
     "vitest": "^5.1.0"

@@ -11,12 +11,45 @@ They are named the same here and in the monorepo, so imports are identical every
 ```bash
 node scripts/new-project.mjs ../my-project         # from a design-system checkout
 cd ../my-project
-export NODE_AUTH_TOKEN=$(gh auth token)           # token needs read:packages (gh auth refresh -s read:packages)
+node ../design/scripts/setup-registry.mjs          # or: export NODE_AUTH_TOKEN=$(gh auth token)
 npm install && npm run dev
 npm run update:design                              # later: take the newest design-system release
 ```
-The generated `.npmrc` maps the `@belikh` scope to `https://npm.pkg.github.com` and reads the token from the environment. In CI, set
-`NODE_AUTH_TOKEN` from a secret with read access to the packages.
+
+### Registry setup (GitHub Packages)
+The generated `.npmrc` maps the `@belikh` scope to `https://npm.pkg.github.com` and reads the token from the environment. Do not commit tokens.
+
+```bash
+# bootstrap auth and .npmrc
+gh auth refresh -s read:packages
+export NODE_AUTH_TOKEN=$(gh auth token)
+node scripts/setup-registry.mjs
+node scripts/setup-registry.mjs --check
+```
+
+In CI, set `NODE_AUTH_TOKEN` from a secret with read access to the packages.
+
+### Offline / vendored tarball install
+For airgapped or constrained environments, pack the design-system packages and scaffold from tarballs:
+
+```bash
+# in design-system checkout
+npm run build:packages
+node scripts/pack-design-packages.mjs --out ./vendor/design-system --include-fonts
+
+# scaffold a project that depends on local tarballs
+node scripts/new-project.mjs ../my-project --vendor ./vendor/design-system
+cd ../my-project && npm install
+```
+
+To update a vendored project, pack a newer release and replace tarballs, then run `npm install`.
+
+### Local design-system development
+Use `--local` only when the same task changes the design system itself:
+
+```bash
+node scripts/new-project.mjs ../my-project --local
+```
 
 Why real names rather than aliases such as `@jupiter/ui` -> `npm:@belikh/jupiter-ui`: npm 12 refuses registry installs through aliases
 (`allow-remote`), and GitHub Packages requires the scope to be the repo owner.
@@ -36,7 +69,7 @@ without the files they fall back to free fonts.
 ## Other targets (no npm mechanism)
 Rust, Go, Slint, GTK, Qt, KDE, LaTeX, ESPHome YAML, email, terminal and mobile consume generated files from the release. Fetch them into a
 gitignored directory at build time (`gh release download --repo belikh/design --pattern <file> --dir <build-dir> --clobber`); never commit them.
-The list of files per target is in `packages/ui/skill/SKILL.md` and `README.md`.
+The list of files per target is in `packages/ui/skill/SKILL.md` and `README.rst`.
 
 ## GitHub (READMEs, profiles, social preview)
 `jupiter-github.tgz` (also `@belikh/jupiter-github`) carries light and dark SVGs generated from the tokens: banner, divider, stat tile, status badges and the

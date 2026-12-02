@@ -6,7 +6,7 @@ Follow the patterns here instead of inventing new ones. If a need isn't covered,
 Skill (in `packages/ui/skill`, linked into projects by `scripts/new-project.mjs`): `jupiter-design-system` for UI and code. Documentation lives in `belikh/docs` (https://docs.jupiter.au), which also holds the two writing skills: `jupiter-docs` for documentation and `github-readme` for README files, profile READMEs and release notes (`skill-readme/SKILL.md` there, shipped in `@belikh/jupiter-docs`).
 
 ## Ground rules
-1. **Tokens only.** Colours are `var(--jp-*)` (status) or `var(--adm-c1..c8)` (categorical chart series). Font sizes are `var(--jp-fs-xs|sm|md|lg|xl|2xl)`. Spacing is `var(--jp-space-*)`. Never a hex colour or a pixel font size. `npm run lint:style -w apps/admin` fails on regressions.
+1. **Tokens only.** Colours are `var(--jp-*)` (status) or `var(--adm-c1..c8)` (categorical chart series). Font sizes are `var(--jp-fs-xs|sm|md|lg|xl|2xl)`. Spacing is `var(--jp-space-*)`. Never a hex colour or a pixel font size. App layout may use app-local `--app-*` variables; never define or override `--jp-*`. `npm run lint:style -w apps/admin` fails on regressions.
 2. **Red and green mean status only** (danger/ok). Never use them as plain series colours: the palette is colour-vision-safe and checked by `npm run check:palette`.
 3. **No real backend.** `useCollection` gives every page optimistic saves, an offline queue, conflict handling and stale-data refresh; show them with `SyncStatus` and `ConflictPrompt`. Pages talk to async functions that simulate latency and can fail. Saves return `null` on success or an error string; the UI rolls back and shows the message. Never call `fetch` to a made-up API.
 4. **Editing is in place.** No separate "edit mode" pages, no `window.confirm`. Reversible edits get an **Undo toast**; only irreversible ones get a `ConfirmDelete`/`Modal`.
@@ -42,7 +42,7 @@ Skill (in `packages/ui/skill`, linked into projects by `scripts/new-project.mjs`
 - `docs/`: specs and status (`modernisation.md` is the backlog).
 
 ## Recipes
-See `docs/recipes.md` for the five page shapes (list, detail, form, dashboard, kiosk) and the scaffold that generates each. Short version:
+See `docs/recipes.md` for the five page shapes (list, detail, form, dashboard, kiosk) and the scaffold that generates each. See `docs/extensions.md` for approved customisation, `docs/templates.md` for starting points, `docs/adapters.md` for wrapping proven primitives, and `docs/migration.md` for moving local patches upstream.
 **List page**: `PageHeader` → `Panel` → `DataTable` with `cols` (give editable columns an `editor`), `onCommit`, `facet`, `exports`. Copy `areas/tables/EditLab.tsx`.
 **Detail page**: a column of `Editable` fields in a `Panel`; no Edit button. Titles are `Editable` too.
 **Form page**: `Field` + inputs, validation on blur, autosave for settings pages; an unsaved-changes guard for long forms.
