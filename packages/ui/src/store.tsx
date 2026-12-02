@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 
 export type Theme = "auto" | "light" | "dark";
 export type Density = "comfortable" | "compact";
+export type Brand = string;
 type Toast = { id: number; kind: "ok" | "warn" | "danger" | "info"; title: string; body?: string; undo?: () => void; /** How many identical toasts were folded into this one. */ count?: number };
 type Ctx = {
   theme: Theme; setTheme: (t: Theme) => void;
@@ -10,6 +11,8 @@ type Ctx = {
   resolvedTheme: "light" | "dark";
   density: Density; setDensity: (d: Density) => void;
   contrast: "normal" | "high"; setContrast: (c: "normal" | "high") => void;
+  /** Named colour theme (accent/onAccent). "default" uses the base tokens. */
+  brand: Brand; setBrand: (b: Brand) => void;
   /** How inline edits commit: when focus leaves ("blur") or only with Save / Enter ("explicit"). Every Editable defaults to this. */
   editCommit: "blur" | "explicit"; setEditCommit: (m: "blur" | "explicit") => void;
   lang: Lang; setLang: (l: Lang) => void; t: (s: string) => string;
@@ -38,6 +41,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   const [density, setDensityS] = useState<Density>(() => pick(read("jp-density"), DENSITIES, "comfortable"));
   const [editCommit, setEditCommitS] = useState<"blur" | "explicit">(() => pick(read("jp-edit-commit"), COMMITS, "blur"));
   const [contrast, setContrastS] = useState<"normal" | "high">(() => pick(read("jp-contrast"), CONTRASTS, "normal"));
+  const [brand, setBrandS] = useState<Brand>(() => params.get("brand") ?? read("jp-brand") ?? "default");
   const [lang, setLangS] = useState<Lang>(() => pick(params.get("lang") ?? read("jp-lang"), LANG_CODES, "en"));
   const osIsDark = useSyncExternalStore(subscribeOs, osDark, () => false);
   const resolvedTheme: "light" | "dark" = theme === "auto" ? (osIsDark ? "dark" : "light") : theme;
@@ -48,13 +52,15 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     if (theme === "auto") el.removeAttribute("data-theme"); else el.setAttribute("data-theme", theme);
     if (density === "compact") el.setAttribute("data-density", "compact"); else el.removeAttribute("data-density");
     if (contrast === "high") el.setAttribute("data-contrast", "high"); else el.removeAttribute("data-contrast");
+    if (brand && brand !== "default") el.setAttribute("data-brand", brand); else el.removeAttribute("data-brand");
     const L = LANGS.find((x) => x.code === lang) ?? LANGS[0]; el.setAttribute("lang", L.code); el.setAttribute("dir", L.dir);
-  }, [theme, density, contrast, lang]);
+  }, [theme, density, contrast, brand, lang]);
 
   const setTheme = useCallback((t: Theme) => { setThemeS(t); write("jp-theme", t); }, []);
   const setDensity = useCallback((d: Density) => { setDensityS(d); write("jp-density", d); }, []);
   const setEditCommit = useCallback((m: "blur" | "explicit") => { setEditCommitS(m); write("jp-edit-commit", m); }, []);
   const setContrast = useCallback((c: "normal" | "high") => { setContrastS(c); write("jp-contrast", c); }, []);
+  const setBrand = useCallback((b: Brand) => { setBrandS(b); write("jp-brand", b); }, []);
   const setLang = useCallback((l: Lang) => { setLangS(l); write("jp-lang", l); }, []);
   const t = useCallback((x: string) => tr(lang, x), [lang]);
   const timers = useRef(new Map<number, ReturnType<typeof setTimeout>>());
@@ -71,7 +77,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
       return next;
     });
   }, [dismiss]);
-  const value = useMemo(() => ({ theme, setTheme, resolvedTheme, density, setDensity, editCommit, setEditCommit, contrast, setContrast, lang, setLang, t, toast }), [theme, resolvedTheme, density, setTheme, setDensity, editCommit, setEditCommit, contrast, setContrast, lang, setLang, t, toast]);
+  const value = useMemo(() => ({ theme, setTheme, resolvedTheme, density, setDensity, editCommit, setEditCommit, contrast, setContrast, brand, setBrand, lang, setLang, t, toast }), [theme, resolvedTheme, density, setTheme, setDensity, editCommit, setEditCommit, contrast, setContrast, brand, setBrand, lang, setLang, t, toast]);
 
   return (
     <C.Provider value={value}>

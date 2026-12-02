@@ -322,7 +322,30 @@ export function generateFontsCSS(t: Tokens, fontBase = "fonts/"): string {
   return `${banner(t, "font faces")}${fontFaces(fontBase)}\n`;
 }
 
-/** CSS custom properties only (colours for light/dark, type, space, radius, motion, layout). No selectors beyond :root / [data-theme]. */
+function brandVars(t: Tokens): string {
+  const b = t.brand ?? {};
+  const names = Object.keys(b);
+  if (!names.length) return "";
+  const pal = (n: string, indent = "  ") => (b[n].palette ?? []).map((c, i) => `${indent}--jp-brand-${i + 1}: ${c};`).join("\n");
+  const light = names.map((n) => {
+    const v = colorVars({ ...t.color.light, ...b[n].light } as ColorSet, "  ");
+    const p = pal(n);
+    return `[data-brand="${n}"],\n[data-theme="light"][data-brand="${n}"] {\n${v}${p ? "\n" + p : ""}\n  color-scheme: light;\n}`;
+  }).join("\n");
+  const darkMedia = names.map((n) => {
+    const v = colorVars({ ...t.color.dark, ...b[n].dark } as ColorSet, "    ");
+    const p = pal(n, "    ");
+    return `  :root:not([data-theme="light"])[data-brand="${n}"] {\n${v}${p ? "\n" + p : ""}\n    color-scheme: dark;\n  }`;
+  }).join("\n");
+  const dark = names.map((n) => {
+    const v = colorVars({ ...t.color.dark, ...b[n].dark } as ColorSet, "  ");
+    const p = pal(n);
+    return `[data-theme="dark"][data-brand="${n}"] {\n${v}${p ? "\n" + p : ""}\n  color-scheme: dark;\n}`;
+  }).join("\n");
+  return `\n${light}\n@media (prefers-color-scheme: dark) {\n${darkMedia}\n}\n${dark}\n`;
+}
+
+/** CSS custom properties only (colours for light/dark, type, space, radius, motion, layout, brands). */
 export function generateTokensCSS(t: Tokens, opts: Pick<CssOptions, "bare"> = {}): string {
   return `${opts.bare ? "" : banner(t, "design tokens (CSS variables)")}
 :root,
@@ -340,7 +363,7 @@ ${colorVars(t.color.dark, "    ")}
 ${colorVars(t.color.dark)}
   color-scheme: dark;
 }
-
+${brandVars(t)}
 :root {
   --jp-font-sans: ${t.font.sans};
   --jp-font-mono: ${t.font.mono};

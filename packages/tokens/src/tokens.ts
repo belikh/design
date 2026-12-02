@@ -24,6 +24,13 @@ export interface ColorSet {
 
 export type ColorRole = keyof ColorSet;
 
+export interface BrandPreset {
+  label?: string;
+  palette?: string[];
+  light: Partial<ColorSet>;
+  dark: Partial<ColorSet>;
+}
+
 export interface Tokens {
   name: string;
   version: string;
@@ -46,11 +53,13 @@ export interface Tokens {
   device?: { fontSizes: number[] };
   /** Per-density values (applied with data-density="compact"). */
   density?: { comfortable: DensitySet; compact: DensitySet };
+  /** Named colour themes that override colour roles (usually accent/onAccent) per app. Applied with data-brand="name". */
+  brand?: Record<string, BrandPreset>;
 }
 export interface DensitySet { control: number; cellY: number; pad: number }
 /** The tokens with every optional group filled from the defaults, so older saved or imported token files keep working. */
 export function withDefaults(t: Tokens): Required<Tokens> {
-  return { ...t, elevation: t.elevation ?? DEFAULT_TOKENS.elevation!, z: t.z ?? DEFAULT_TOKENS.z!, chrome: t.chrome ?? DEFAULT_TOKENS.chrome!, density: t.density ?? DEFAULT_TOKENS.density!, device: t.device ?? DEFAULT_TOKENS.device! } as Required<Tokens>;
+  return { ...t, elevation: t.elevation ?? DEFAULT_TOKENS.elevation!, z: t.z ?? DEFAULT_TOKENS.z!, chrome: t.chrome ?? DEFAULT_TOKENS.chrome!, density: t.density ?? DEFAULT_TOKENS.density!, device: t.device ?? DEFAULT_TOKENS.device!, brand: t.brand ?? DEFAULT_TOKENS.brand ?? {} } as Required<Tokens>;
 }
 
 export const SANS_FALLBACK = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
