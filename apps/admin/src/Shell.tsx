@@ -6,6 +6,7 @@ import { AREA_ROUTES } from "./areas/registry.ts";
 import { usePrefs } from "@belikh/jupiter-ui/store.tsx";
 import { Icon } from "@belikh/jupiter-ui/Icon.tsx";
 import { Avatar, Badge, Btn, CrumbSiblings, Kbd, Menu, Modal } from "@belikh/jupiter-ui/kit.tsx";
+import { BrandPicker } from "@belikh/jupiter-ui/BrandPicker.tsx";
 import { UnsavedGuardHost } from "@belikh/jupiter-ui/forms.tsx";
 import { useSelectionContext } from "@belikh/jupiter-ui/selection.ts";
 import { recordVisit, useRecent, usePinned, togglePin } from "./shell/recents.ts";
@@ -62,8 +63,8 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
 
 const crumbSiblings = (crumb: string) => ROUTES.filter((r) => r.group === crumb).map((r) => ({ label: r.label, path: r.path }));
 export function Shell() {
-  const { theme, setTheme, density, setDensity, lang, setLang, t, resolvedTheme } = usePrefs(); const { tokens, isCustom } = useDs();
-  const [rail, setRail] = useState(false); const [navOpen, setNavOpen] = useState(false); const [pal, setPal] = useState(false); const [keys, setKeys] = useState(false); const [help, setHelp] = useState(false); const loc = useLocation();
+  const { theme, setTheme, density, setDensity, lang, setLang, brand, setBrand, t, resolvedTheme } = usePrefs(); const { tokens, isCustom } = useDs();
+  const [rail, setRail] = useState(false); const [navOpen, setNavOpen] = useState(false); const [pal, setPal] = useState(false); const [keys, setKeys] = useState(false); const [help, setHelp] = useState(false); const [brandOpen, setBrandOpen] = useState(false); const loc = useLocation();
   const [sideW, setSideW] = useState(() => { try { return Math.min(420, Math.max(200, Number(localStorage.getItem("jp-side-w")) || 260)); } catch { return 260; } });
   const setW = useCallback((w: number) => { const v = Math.min(420, Math.max(200, Math.round(w))); setSideW(v); try { localStorage.setItem("jp-side-w", String(v)); } catch { /* ignore */ } }, []);
   const [drag, setDrag] = useState(false); const pinned = usePinned(); const nav = useNavigate();
@@ -100,6 +101,7 @@ export function Shell() {
         <Btn variant="ghost" sm aria-label="Keyboard shortcuts" onClick={() => setKeys(true)}><Icon name="help" size={18} /></Btn>
         <Menu label="Display" icon="sliders" items={[
           ...(["auto", "light", "dark"] as const).map((v) => ({ label: `${theme === v ? "✓ " : ""}Theme: ${v[0].toUpperCase()}${v.slice(1)}`, onSelect: () => setTheme(v) })), "sep" as const,
+          { label: `Colour theme: ${brand === "default" ? "Default" : brand}`, onSelect: () => setBrandOpen(true) }, "sep" as const,
           ...(["comfortable", "compact"] as const).map((v) => ({ label: `${density === v ? "✓ " : ""}Density: ${v[0].toUpperCase()}${v.slice(1)}`, onSelect: () => setDensity(v) })), "sep" as const,
           ...LANGS.map((l) => ({ label: `${lang === l.code ? "✓ " : ""}Language: ${l.label}`, onSelect: () => setLang(l.code) })),
         ]} />
@@ -114,6 +116,9 @@ export function Shell() {
       <CommandPalette open={pal} onClose={() => setPal(false)} />
       <HelpPanel open={help} onClose={() => setHelp(false)} />
       <ShortcutSheet open={keys} onClose={() => setKeys(false)} />
+      <Modal open={brandOpen} onClose={() => setBrandOpen(false)} title="Colour theme" size="lg">
+        <BrandPicker value={brand} onChange={setBrand} />
+      </Modal>
     </div>
     </CrumbSiblings.Provider>
   );

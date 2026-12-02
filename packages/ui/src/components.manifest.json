@@ -499,6 +499,16 @@
       ]
     },
     {
+      "name": "BrandPicker",
+      "file": "BrandPicker.tsx",
+      "when": "Pick a colour theme (data-brand preset) from the design system's brand palettes",
+      "props": [
+        "value",
+        "onChange",
+        "brands"
+      ]
+    },
+    {
       "name": "Callout",
       "file": "kit.tsx",
       "when": "A short info, warn or danger note with a text prefix (the generated .jp-callout markup)",
