@@ -16,7 +16,7 @@ import { SideNav } from "./areas/chrome/nav.tsx";
 import { Banners, ConsentBar, EnvBadge, HelpPanel, ShortcutSheet, StatusBar, WorkspaceMenu } from "./areas/chrome/shellparts.tsx";
 import { useShortcut } from "./areas/chrome/shortcuts.ts";
 import { system } from "./areas/chrome/system.ts";
-import { applyTouchMode, touchModeSaved } from "./areas/chrome/touchMode.ts";
+import { applyTouchMode, touchModeSaved } from "@belikh/jupiter-ui/touch.ts";
 
 function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [q, setQ] = useState(""); const [hi, setHi] = useState(0); const nav = useNavigate(); const { setTheme, setDensity, toast } = usePrefs();

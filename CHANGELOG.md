@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 1.9.3
+- Build colour palettes in OKLCH and use alpha borders (`rgb(0 0 0 / 0.12)`, `rgb(255 255 255 / 0.12)`) so borders blend into any background
+- Add `in oklch` to colour-interpolating gradients across tokens, UI, and admin styles to avoid grey midpoints
+- Match icon stroke width to adjacent text weight; add `.jp-icon-swap` utility with outgoing blur (`filter: blur(4px)`)
+- Fade carousel edges with `mask-image: linear-gradient(90deg in oklch, transparent, black 15% 85%, transparent)`
+- Dark mode: show depth with lighter raised surfaces; token contrast parser now handles hex/rgb/oklch and alpha compositing
+
 ## 1.6.0
 - Planner in @belikh/jupiter-ui (`Planner.tsx`): a plan as a grid, a row per person or resource against days or time slots with one block per cell, for rosters, lane rotations and bookings. Sticky headers, arrow-key movement, summary rows, a compact mode; `PlanChip` and `PlanLegend` show a block and the key on their own
 - TabBar in @belikh/jupiter-ui (`TabBar.tsx`): bottom navigation for phones, placed last in `.adm-shell`
