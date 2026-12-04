@@ -50,7 +50,7 @@ Never commit a token. Never `npm link`/copy source into the project to "make it 
 - Your own CSS may only use `var(--jp-*)` and app-local `--app-*` variables, logical properties (`margin-inline-start`, not `margin-left`), and layout. Red and green mean status only.
 
 ## 3b. Design rules
-Before drawing, laying out or styling anything visual, read `DESIGN.md` next to this file (type, colour, space, shape, graphics, motion, documents, and a finish checklist). It says how to use the constants; this file says how to depend on them.
+Before drawing, laying out or styling anything visual, read `DESIGN.md` next to this file (type, colour, space, shape, graphics, motion, documents, writing, and a finish checklist). It says how to use the constants; this file says how to depend on them.
 
 ## 3c. Agent decision flow (v2)
 1. Package behaviour or project composition? Package behaviour belongs upstream in `packages/*`.

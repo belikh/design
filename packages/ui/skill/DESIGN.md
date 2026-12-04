@@ -66,7 +66,11 @@ LaTeX, PDF and generated docs follow the same rules with room to be bolder. Embe
 
 ## Writing
 
-Plain words that say what a thing does. No slogans, no "X, not Y", no filler, no emoji. See the `github-readme` skill for the full list.
+- Plain words that say what a thing does, in connected paragraphs. Reserve bullet lists for real enumerations (hosts, specs, steps), not walls of bold-lead fragments.
+- Use "you" for guides and reference. Use first person ("I") for personal sites, bench notes and solo project write-ups, rather than detached passive voice or third-person biography (keep third person for `<meta name="description">` and JSON-LD only).
+- State concrete, verified behaviour and inline caveats (real hardware vs emulator, uncalibrated values, unbuilt parts) instead of internal milestone shorthand or theatrical disclaimers.
+- No slogans, no `X, not Y`, no pet filler phrases, no em dashes, no emoji. Stop when the technical point ends; never add a neat closing aphorism.
+- See `VOICE.md` in the `jupiter-docs` skill (and `github-readme` for READMEs) for the full rules and the `jupiter-docs voice` check.
 
 ## Before you finish
 
