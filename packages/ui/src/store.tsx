@@ -13,6 +13,8 @@ type Ctx = {
   contrast: "normal" | "high"; setContrast: (c: "normal" | "high") => void;
   /** Named colour theme (accent/onAccent). "default" uses the base tokens. */
   brand: Brand; setBrand: (b: Brand) => void;
+  /** Opt-in brand-palette stroke gradient on single-stroke line art (data-line-gradient="on"). */
+  lineGradient: boolean; setLineGradient: (on: boolean) => void;
   /** How inline edits commit: when focus leaves ("blur") or only with Save / Enter ("explicit"). Every Editable defaults to this. */
   editCommit: "blur" | "explicit"; setEditCommit: (m: "blur" | "explicit") => void;
   lang: Lang; setLang: (l: Lang) => void; t: (s: string) => string;
@@ -42,6 +44,10 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   const [editCommit, setEditCommitS] = useState<"blur" | "explicit">(() => pick(read("jp-edit-commit"), COMMITS, "blur"));
   const [contrast, setContrastS] = useState<"normal" | "high">(() => pick(read("jp-contrast"), CONTRASTS, "normal"));
   const [brand, setBrandS] = useState<Brand>(() => params.get("brand") ?? read("jp-brand") ?? "default");
+  const [lineGradient, setLineGradientS] = useState<boolean>(() => {
+    const v = params.get("lineGradient") ?? read("jp-line-gradient");
+    return v === "on" || v === "true";
+  });
   const [lang, setLangS] = useState<Lang>(() => pick(params.get("lang") ?? read("jp-lang"), LANG_CODES, "en"));
   const osIsDark = useSyncExternalStore(subscribeOs, osDark, () => false);
   const resolvedTheme: "light" | "dark" = theme === "auto" ? (osIsDark ? "dark" : "light") : theme;
@@ -53,14 +59,16 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     if (density === "compact") el.setAttribute("data-density", "compact"); else el.removeAttribute("data-density");
     if (contrast === "high") el.setAttribute("data-contrast", "high"); else el.removeAttribute("data-contrast");
     if (brand && brand !== "default") el.setAttribute("data-brand", brand); else el.removeAttribute("data-brand");
+    if (lineGradient) el.setAttribute("data-line-gradient", "on"); else el.removeAttribute("data-line-gradient");
     const L = LANGS.find((x) => x.code === lang) ?? LANGS[0]; el.setAttribute("lang", L.code); el.setAttribute("dir", L.dir);
-  }, [theme, density, contrast, brand, lang]);
+  }, [theme, density, contrast, brand, lineGradient, lang]);
 
   const setTheme = useCallback((t: Theme) => { setThemeS(t); write("jp-theme", t); }, []);
   const setDensity = useCallback((d: Density) => { setDensityS(d); write("jp-density", d); }, []);
   const setEditCommit = useCallback((m: "blur" | "explicit") => { setEditCommitS(m); write("jp-edit-commit", m); }, []);
   const setContrast = useCallback((c: "normal" | "high") => { setContrastS(c); write("jp-contrast", c); }, []);
   const setBrand = useCallback((b: Brand) => { setBrandS(b); write("jp-brand", b); }, []);
+  const setLineGradient = useCallback((on: boolean) => { setLineGradientS(on); write("jp-line-gradient", on ? "on" : "off"); }, []);
   const setLang = useCallback((l: Lang) => { setLangS(l); write("jp-lang", l); }, []);
   const t = useCallback((x: string) => tr(lang, x), [lang]);
   const timers = useRef(new Map<number, ReturnType<typeof setTimeout>>());
@@ -77,10 +85,20 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
       return next;
     });
   }, [dismiss]);
-  const value = useMemo(() => ({ theme, setTheme, resolvedTheme, density, setDensity, editCommit, setEditCommit, contrast, setContrast, brand, setBrand, lang, setLang, t, toast }), [theme, resolvedTheme, density, setTheme, setDensity, editCommit, setEditCommit, contrast, setContrast, brand, setBrand, lang, setLang, t, toast]);
+  const value = useMemo(() => ({ theme, setTheme, resolvedTheme, density, setDensity, editCommit, setEditCommit, contrast, setContrast, brand, setBrand, lineGradient, setLineGradient, lang, setLang, t, toast }), [theme, resolvedTheme, density, setTheme, setDensity, editCommit, setEditCommit, contrast, setContrast, brand, setBrand, lineGradient, setLineGradient, lang, setLang, t, toast]);
 
   return (
     <C.Provider value={value}>
+      <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute", width: 0, height: 0, overflow: "hidden", pointerEvents: "none" }}>
+        <defs>
+          <linearGradient id="jp-line-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="var(--jp-brand-1, var(--jp-accent))" />
+            <stop offset="35%" stopColor="var(--jp-brand-2, var(--jp-accent-2, var(--jp-accent)))" />
+            <stop offset="70%" stopColor="var(--jp-brand-3, var(--jp-accent-3, var(--jp-accent)))" />
+            <stop offset="100%" stopColor="var(--jp-brand-4, var(--jp-accent-4, var(--jp-accent-2, var(--jp-accent))))" />
+          </linearGradient>
+        </defs>
+      </svg>
       {children}
       <div className="adm-toasts" role="region" aria-label="Notifications" aria-live="polite">
         {toasts.map((t) => (

@@ -3,15 +3,15 @@
 .adm-terrain { display: block; inline-size: 100%; min-inline-size: 40rem; block-size: auto; }
 /* on a narrow container the component lays the map out again as a tall one, so it fits without scrolling */
 .adm-terrain--narrow { min-inline-size: 0; }
-.adm-terrain__contours path { fill: none; stroke: var(--jp-text-muted); stroke-width: 1; stroke-linecap: round; opacity: 0.4; vector-effect: non-scaling-stroke; }
-.adm-terrain__contours path.is-index { stroke: var(--jp-text); stroke-width: 1.5; opacity: 0.8; }
-.adm-terrain__trails line { stroke: var(--jp-text-muted); stroke-width: 1; stroke-dasharray: 2 5; stroke-linecap: round; opacity: 0.7; vector-effect: non-scaling-stroke; transition: opacity var(--jp-dur-base) var(--jp-ease); }
+.adm-terrain__contours path { fill: none; stroke: var(--jp-accent-3, var(--jp-text-muted)); stroke-width: 1; stroke-linecap: round; opacity: 0.4; vector-effect: non-scaling-stroke; }
+.adm-terrain__contours path.is-index { stroke: var(--jp-accent-2, var(--jp-text)); stroke-width: 1.5; opacity: 0.8; }
+.adm-terrain__trails line { stroke: var(--jp-accent-4, var(--jp-text-muted)); stroke-width: 1; stroke-dasharray: 2 5; stroke-linecap: round; opacity: 0.7; vector-effect: non-scaling-stroke; transition: opacity var(--jp-dur-base) var(--jp-ease); }
 .adm-terrain__trails line.is-dim { opacity: 0.15; }
 .adm-terrain__trails line.is-hot { stroke: var(--jp-accent); stroke-width: 2; opacity: 1; }
 .adm-terrain__node { color: var(--jp-text); text-decoration: none; transition: opacity var(--jp-dur-base) var(--jp-ease); }
 a.adm-terrain__node { cursor: pointer; }
 .adm-terrain__node.is-dim { opacity: 0.3; }
-.adm-terrain__dot { fill: var(--jp-bg); stroke: var(--jp-text); stroke-width: 1; }
+.adm-terrain__dot { fill: var(--jp-bg); stroke: var(--jp-accent-2, var(--jp-text)); stroke-width: 1.25; }
 .adm-terrain__node.is-hot .adm-terrain__dot, .adm-terrain__node:focus-visible .adm-terrain__dot { stroke: var(--jp-accent); stroke-width: 2; }
 .adm-terrain__icon { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .adm-terrain__node.is-hot .adm-terrain__icon { stroke: var(--jp-accent); }

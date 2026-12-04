@@ -61,6 +61,11 @@ writeFileSync(join(dist, "jupiter-graphics.css"), `/* @belikh/jupiter-graphics $
   /* Draw the line on. Works for any graphic because every path has pathLength="1". */
   .jp-line--draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: jp-line-draw var(--jp-line-duration, 2.4s) var(--jp-line-ease, cubic-bezier(0.6, 0, 0.2, 1)) var(--jp-line-delay, 0s) forwards; }
   .jp-line--loop path { animation-iteration-count: infinite; animation-direction: alternate; }
+  /* Opt-in brand-palette stroke gradient for larger line art; small 20px .jp-line--icon chrome stays crisp in currentColor. */
+  [data-line-gradient="on"] :is(.jp-line--spot, .jp-line--scene, .jp-line--rule, .jp-line--draw:not(.jp-line--icon)),
+  [data-line-gradient="on"] :is(.jp-line--spot, .jp-line--scene, .jp-line--rule, .jp-line--draw:not(.jp-line--icon)) :is(path, circle, rect, line, polyline, polygon),
+  .jp-line--grad,
+  .jp-line--grad :is(path, circle, rect, line, polyline, polygon) { stroke: url(#jp-line-grad); }
   @keyframes jp-line-draw { to { stroke-dashoffset: 0; } }
   @media (prefers-reduced-motion: reduce) { .jp-line--draw path { animation: none; stroke-dashoffset: 0; } }
 }

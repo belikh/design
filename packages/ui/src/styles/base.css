@@ -10,6 +10,10 @@
   --adm-c7: var(--jp-text-muted); --adm-c8: color-mix(in oklch, var(--jp-text-muted) 55%, var(--jp-accent));
   --adm-side: var(--jp-size-sidebar); --adm-top: var(--jp-size-topbar); --adm-pad: var(--jp-space-5);
 }
+[data-brand] {
+  --adm-c1: var(--jp-accent); --adm-c2: var(--jp-accent-2); --adm-c3: var(--jp-accent-3); --adm-c4: var(--jp-accent-4);
+  --adm-c5: color-mix(in oklch, var(--jp-accent-2) 65%, var(--jp-bg)); --adm-c6: color-mix(in oklch, var(--jp-accent-3) 65%, var(--jp-text));
+}
 [data-density="compact"] { --adm-cellpy: 4px; --adm-pad: var(--jp-space-4); }
 :root { --adm-cellpy: 10px; }
 html, body, #root { height: 100%; }

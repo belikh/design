@@ -91,7 +91,7 @@ body {
   font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); font-weight: 500; line-height: 1.2;
   text-transform: uppercase; letter-spacing: 0.06em; color: var(--jp-text-muted);
 }
-.jp-eyebrow { color: var(--jp-accent); }
+.jp-eyebrow { color: var(--jp-accent-2, var(--jp-accent)); }
 .jp-inline { display: inline-flex; align-items: center; gap: var(--jp-space-2); }
 .jp-stack > * + * { margin-top: var(--jp-space-4); }
 
@@ -165,7 +165,7 @@ body {
   background: var(--jp-surface); border-bottom: 1px solid var(--jp-border);
   font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--jp-text-muted);
 }
-.jp-panel__bar::before { content: ""; flex: none; width: 8px; height: 8px; border: 1px solid currentColor; border-radius: 1px; }
+.jp-panel__bar::before { content: ""; flex: none; width: 8px; height: 8px; border: 1px solid var(--jp-accent-2, currentColor); border-radius: 1px; }
 .jp-panel__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--jp-text); font-weight: 500; }
 .jp-panel__body { padding: var(--jp-space-4); }
 .jp-panel__body--flush { padding: 0; }
@@ -209,7 +209,7 @@ body {
   border: 1px solid var(--jp-border); border-radius: var(--jp-radius-sm); background: var(--jp-surface); color: var(--jp-text);
   font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); font-weight: 500; line-height: 1; white-space: nowrap;
 }
-.jp-badge::before { content: ""; flex: none; width: 8px; height: 8px; background: currentColor; border-radius: 50%; }
+.jp-badge::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--jp-accent-3, currentColor); border-radius: 50%; }
 .jp-badge--pill { border-radius: 9999px; }
 .jp-badge--ok { background: var(--jp-ok-bg); color: var(--jp-ok); border-color: transparent; }
 .jp-badge--warn { background: var(--jp-warn-bg); color: var(--jp-warn); border-color: transparent; }
@@ -218,6 +218,7 @@ body {
 .jp-badge--danger::before { border-radius: 1px; }
 .jp-badge--info { background: var(--jp-info-bg); color: var(--jp-info); border-color: transparent; }
 .jp-badge--info::before { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.jp-badge--ok::before, .jp-badge--warn::before, .jp-badge--danger::before, .jp-badge--info::before { background: currentColor; }
 
 /* ---------- 6. stat tile ---------- */
 .jp-stat { display: grid; gap: var(--jp-space-1); padding: var(--jp-space-4); background: var(--jp-surface-raised); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-md); min-width: 0; }
@@ -341,17 +342,89 @@ function mixHue(base: number, accent: number, t: number): number {
   return base + d * t;
 }
 
-/** Derive a full themed colour set from a brand accent, keeping semantic status roles stable. */
-function deriveBrandColors(base: ColorSet, preset: Partial<ColorSet>, scheme: "light" | "dark"): Partial<ColorSet> {
+function mixOklch(a: string, b: string, t = 0.5): string {
+  const pa = parseOklch(a);
+  const pb = parseOklch(b);
+  if (!pa || !pb) return a;
+  const h = pa.c < 0.005 ? pb.h : pb.c < 0.005 ? pa.h : mixHue(pa.h, pb.h, t);
+  return fmtOklch(pa.l + (pb.l - pa.l) * t, pa.c + (pb.c - pa.c) * t, h);
+}
+
+/** Clamp an OKLCH colour's lightness (then chroma if needed) so it meets `min` contrast against `against`. */
+function clampL(color: string, against: string, min: number, dir: -1 | 1): string {
+  const p = parseOklch(color);
+  if (!p) return color;
+  const tryDir = (d: -1 | 1) => {
+    let l = p.l;
+    for (let i = 0; i < 90 && contrastRatio(fmtOklch(l, p.c, p.h, p.a), against) < min; i++) l += d * 0.01;
+    l = Math.max(0, Math.min(1, l));
+    return { l, c: contrastRatio(fmtOklch(l, p.c, p.h, p.a), against) };
+  };
+  const a = tryDir(dir);
+  const b = a.c >= min ? a : tryDir(dir === 1 ? -1 : 1);
+  let best = a.c >= b.c ? a : b;
+  let c = p.c;
+  for (let i = 0; i < 40 && best.c < min && c > 0; i++) {
+    c = Math.max(0, c - 0.01);
+    const r = contrastRatio(fmtOklch(best.l, c, p.h, p.a), against);
+    if (r > best.c) best = { l: best.l, c: r };
+    if (r >= min) return fmtOklch(best.l, c, p.h, p.a);
+  }
+  return fmtOklch(best.l, c, p.h, p.a);
+}
+
+function clampAccentAgainst(color: string, surfaces: string[], min: number, dir: -1 | 1): string {
+  let out = color;
+  for (const bg of surfaces) {
+    if (contrastRatio(out, bg) < min) out = clampL(out, bg, min, dir);
+  }
+  return out;
+}
+
+/** Derive AA-contrast-clamped secondary, tertiary and quaternary accent tokens. */
+function accentExtraVars(resolved: ColorSet, scheme: "light" | "dark", palette?: string[], indent = "  "): string {
+  if (!palette || palette.length === 0) {
+    return [
+      `${indent}--jp-accent-2: ${resolved.info};`,
+      `${indent}--jp-accent-3: ${resolved.warn};`,
+      `${indent}--jp-accent-4: ${resolved.textMuted};`,
+    ].join("\n");
+  }
+  const p0 = palette[0] ?? resolved.accent;
+  const p1 = palette[1] ?? p0;
+  const p2 = palette[2] ?? mixOklch(p0, p1, 0.5);
+  const p3 = palette[3] ?? (palette[2] ? mixOklch(p0, p2, 0.5) : mixOklch(p1, p0, 0.3));
+  const dir: -1 | 1 = scheme === "light" ? -1 : 1;
+  const surfaces = scheme === "light"
+    ? [resolved.surface, resolved.bg, resolved.surfaceRaised]
+    : [resolved.surfaceRaised, resolved.surface, resolved.bg];
+  const a2 = clampAccentAgainst(p1, surfaces, 4.5, dir);
+  const a3 = clampAccentAgainst(p2, surfaces, 4.5, dir);
+  const a4 = clampAccentAgainst(p3, surfaces, 4.5, dir);
+  return [
+    `${indent}--jp-accent-2: ${a2};`,
+    `${indent}--jp-accent-3: ${a3};`,
+    `${indent}--jp-accent-4: ${a4};`,
+  ].join("\n");
+}
+
+/** Derive a full themed colour set from a brand palette, keeping semantic status roles stable. */
+function deriveBrandColors(base: ColorSet, preset: Partial<ColorSet>, scheme: "light" | "dark", palette: string[] = []): Partial<ColorSet> {
   const accent = parseOklch(String(preset.accent ?? base.accent));
   if (!accent) return preset;
   const h = accent.h;
+  const p1 = palette[1] ? parseOklch(palette[1]) : null;
+  const p2 = palette[2] ? parseOklch(palette[2]) : null;
+  const h2 = p1 && p1.c >= 0.015 ? p1.h : h;
+  const h3 = p2 && p2.c >= 0.015 ? p2.h : h2;
+  const neutral2 = !!(p1 && p1.c < 0.015);
+  const neutral3 = !!(p2 && p2.c < 0.015);
   const out: Partial<ColorSet> = {};
   if (scheme === "light") {
     out.bg = fmtOklch(0.985, 0.010, h);
-    out.surface = fmtOklch(0.965, 0.016, h);
+    out.surface = fmtOklch(0.958, neutral2 ? 0.006 : 0.022, h2);
     out.surfaceRaised = fmtOklch(0.995, 0.006, h);
-    out.border = `oklch(0.560 0.030 ${h.toFixed(1)} / 0.18)`;
+    out.border = `oklch(0.540 ${neutral3 ? "0.012" : "0.045"} ${h3.toFixed(1)} / 0.24)`;
     out.text = fmtOklch(0.220, 0.020, mixHue(277.8, h, 0.35));
     out.textMuted = fmtOklch(0.460, 0.035, mixHue(271.0, h, 0.45));
     out.okBg = fmtOklch(0.955, 0.020, mixHue(152.2, h, 0.15));
@@ -360,9 +433,9 @@ function deriveBrandColors(base: ColorSet, preset: Partial<ColorSet>, scheme: "l
     out.infoBg = fmtOklch(0.950, 0.020, mixHue(207.6, h, 0.15));
   } else {
     out.bg = fmtOklch(0.175, 0.020, h);
-    out.surface = fmtOklch(0.225, 0.026, h);
-    out.surfaceRaised = fmtOklch(0.275, 0.030, h);
-    out.border = `oklch(0.780 0.030 ${h.toFixed(1)} / 0.16)`;
+    out.surface = fmtOklch(0.225, neutral2 ? 0.010 : 0.030, h2);
+    out.surfaceRaised = fmtOklch(0.275, neutral2 ? 0.012 : 0.032, h2);
+    out.border = `oklch(0.780 ${neutral3 ? "0.012" : "0.045"} ${h3.toFixed(1)} / 0.22)`;
     out.text = fmtOklch(0.920, 0.012, mixHue(88.6, h, 0.25));
     out.textMuted = fmtOklch(0.720, 0.030, mixHue(267.7, h, 0.35));
     out.okBg = fmtOklch(0.265, 0.035, mixHue(156.4, h, 0.15));
@@ -374,26 +447,6 @@ function deriveBrandColors(base: ColorSet, preset: Partial<ColorSet>, scheme: "l
   for (const [k, v] of Object.entries(preset)) if (v !== undefined) (out as Record<string, string>)[k] = v as string;
 
   // keep key pairs readable when a preset accent is too light/dark for its scheme
-  const clampL = (color: string, against: string, min: number, dir: -1 | 1) => {
-    const p = parseOklch(color); if (!p) return color;
-    const tryDir = (d: -1 | 1) => {
-      let l = p.l;
-      for (let i = 0; i < 60 && contrastRatio(fmtOklch(l, p.c, p.h, p.a), against) < min; i++) l += d * 0.01;
-      l = Math.max(0, Math.min(1, l));
-      return { l, c: contrastRatio(fmtOklch(l, p.c, p.h, p.a), against) };
-    };
-    const a = tryDir(dir);
-    const b = a.c >= min ? a : tryDir(dir === 1 ? -1 : 1);
-    let best = a.c >= b.c ? a : b;
-    let c = p.c;
-    for (let i = 0; i < 40 && best.c < min && c > 0; i++) {
-      c = Math.max(0, c - 0.01);
-      const r = contrastRatio(fmtOklch(best.l, c, p.h, p.a), against);
-      if (r > best.c) best = { l: best.l, c: r };
-      if (r >= min) return fmtOklch(best.l, c, p.h, p.a);
-    }
-    return fmtOklch(best.l, c, p.h, p.a);
-  };
   const bg = String(out.bg ?? base.bg);
   const accentV = String(out.accent ?? base.accent);
   const onAccentV = String(out.onAccent ?? base.onAccent);
@@ -413,21 +466,23 @@ function brandVars(t: Tokens): string {
   const names = Object.keys(b);
   if (!names.length) return "";
   const pal = (n: string, indent = "  ") => (b[n].palette ?? []).map((c, i) => `${indent}--jp-brand-${i + 1}: ${c};`).join("\n");
-  const light = names.map((n) => {
-    const v = colorVars({ ...t.color.light, ...deriveBrandColors(t.color.light, b[n].light, "light") } as ColorSet, "  ");
-    const p = pal(n);
-    return `[data-brand="${n}"],\n[data-theme="light"][data-brand="${n}"] {\n${v}${p ? "\n" + p : ""}\n  color-scheme: light;\n}`;
-  }).join("\n");
-  const darkMedia = names.map((n) => {
-    const v = colorVars({ ...t.color.dark, ...deriveBrandColors(t.color.dark, b[n].dark, "dark") } as ColorSet, "    ");
-    const p = pal(n, "    ");
-    return `  :root:not([data-theme="light"])[data-brand="${n}"] {\n${v}${p ? "\n" + p : ""}\n    color-scheme: dark;\n  }`;
-  }).join("\n");
-  const dark = names.map((n) => {
-    const v = colorVars({ ...t.color.dark, ...deriveBrandColors(t.color.dark, b[n].dark, "dark") } as ColorSet, "  ");
-    const p = pal(n);
-    return `[data-theme="dark"][data-brand="${n}"] {\n${v}${p ? "\n" + p : ""}\n  color-scheme: dark;\n}`;
-  }).join("\n");
+  const chartSeries = (indent = "  ") => [
+    `${indent}--adm-c1: var(--jp-accent);`,
+    `${indent}--adm-c2: var(--jp-accent-2);`,
+    `${indent}--adm-c3: var(--jp-accent-3);`,
+    `${indent}--adm-c4: var(--jp-accent-4);`,
+  ].join("\n");
+  const block = (n: string, scheme: "light" | "dark", indent = "  ") => {
+    const resolved = { ...t.color[scheme], ...deriveBrandColors(t.color[scheme], b[n][scheme], scheme, b[n].palette) } as ColorSet;
+    const v = colorVars(resolved, indent);
+    const extras = accentExtraVars(resolved, scheme, b[n].palette, indent);
+    const p = pal(n, indent);
+    const c = chartSeries(indent);
+    return `${v}\n${extras}${p ? "\n" + p : ""}\n${c}\n${indent}color-scheme: ${scheme};`;
+  };
+  const light = names.map((n) => `[data-brand="${n}"],\n[data-theme="light"][data-brand="${n}"] {\n${block(n, "light")}\n}`).join("\n");
+  const darkMedia = names.map((n) => `  :root:not([data-theme="light"])[data-brand="${n}"] {\n${block(n, "dark", "    ")}\n  }`).join("\n");
+  const dark = names.map((n) => `[data-theme="dark"][data-brand="${n}"] {\n${block(n, "dark")}\n}`).join("\n");
   return `\n${light}\n@media (prefers-color-scheme: dark) {\n${darkMedia}\n}\n${dark}\n`;
 }
 
@@ -437,16 +492,19 @@ export function generateTokensCSS(t: Tokens, opts: Pick<CssOptions, "bare"> = {}
 :root,
 [data-theme="light"] {
 ${colorVars(t.color.light)}
+${accentExtraVars(t.color.light, "light")}
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
 ${colorVars(t.color.dark, "    ")}
+${accentExtraVars(t.color.dark, "dark", undefined, "    ")}
     color-scheme: dark;
   }
 }
 [data-theme="dark"] {
 ${colorVars(t.color.dark)}
+${accentExtraVars(t.color.dark, "dark")}
   color-scheme: dark;
 }
 ${brandVars(t)}

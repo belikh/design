@@ -48,7 +48,7 @@ Flat, quiet and precise, with thin flowing line art as the one decorative idea. 
 
 ## Graphics
 
-- Graphics come from `@belikh/jupiter-graphics` and nowhere else: no emoji, no icon fonts, no other icon sets, no stock images, no gradients, no drop shadows.
+- Graphics come from `@belikh/jupiter-graphics` and nowhere else: no emoji, no icon fonts, no other icon sets, no stock images, no drop shadows. Gradients remain forbidden on general UI surfaces, with one explicit opt-in exception for brand-palette line-art strokes (`data-line-gradient="on"`).
 - Four tiers with a constant stroke weight inside each tier, so a page of graphics looks drawn by one hand. `icon`: 48 canvas, stroke 1.75, shown 20 to 64px. `spot`: 240, stroke 2, 120px and up. `scene`: 480 x 240, stroke 2, wide hero art. `rule`: 480 x 48, stroke 2, dividers stretched to the measure.
 - Icons sit beside a label at 20px. They do not decorate headings or fill space.
 - A rule separates major blocks. `end` is the default. One spot or scene per page at most, for an empty state, an intro or a cover.
