@@ -75,15 +75,36 @@ export function LineChart({ labels: labelsIn, series: seriesIn, height = 240, ar
   }, [anomalies, shown, n]);
   const lblEvery = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(W / 78))));
   const exportName = title.toLowerCase().replace(/\W+/g, "-");
+  const capturePointer = (el: HTMLElement, pointerId: number) => {
+    try { el.setPointerCapture?.(pointerId); } catch {}
+  };
+  const releasePointer = (el: HTMLElement, pointerId: number) => {
+    try { if (el.hasPointerCapture?.(pointerId)) el.releasePointerCapture?.(pointerId); } catch {}
+  };
   return (
     <div className="adm-chart">
       {tools && <ChartTools plot={wrap} name={exportName} labels={labels} series={shown} table={table} onTable={setTable} />}
       {range && <button className="jp-btn jp-btn--secondary jp-btn--sm adm-zoomreset" onClick={() => setRange(null)}>Reset zoom</button>}
       {table ? <ChartTable labels={labels} series={shown} caption={`${title}: data`} /> : (
-        <div className="adm-chart__plot" ref={wrap} style={{ cursor: zoomable ? "crosshair" : undefined }}
-          onMouseMove={(e) => { const i = idxAt(e.clientX); setHover(i); if (sel) setSel([sel[0], i]); }} onMouseLeave={() => { setHover(null); setSel(null); }}
-          onMouseDown={(e) => zoomable && e.button === 0 && setSel([idxAt(e.clientX), idxAt(e.clientX)])}
-          onMouseUp={() => { if (sel && Math.abs(sel[1] - sel[0]) >= 2) { const [a, b] = [Math.min(...sel), Math.max(...sel)]; setRange([r0 + a, r0 + b]); } setSel(null); }}>
+        <div className="adm-chart__plot" ref={wrap} style={{ cursor: zoomable ? "crosshair" : undefined, touchAction: zoomable ? "pan-y" : undefined }}
+          onPointerMove={(e) => { const i = idxAt(e.clientX); setHover(i); if (sel) setSel([sel[0], i]); }}
+          onPointerLeave={(e) => { setHover(null); if (!e.currentTarget.hasPointerCapture?.(e.pointerId)) setSel(null); }}
+          onPointerDown={(e) => {
+            if (!zoomable || e.button !== 0) return;
+            const i = idxAt(e.clientX);
+            setSel([i, i]);
+            capturePointer(e.currentTarget, e.pointerId);
+          }}
+          onPointerUp={(e) => {
+            releasePointer(e.currentTarget, e.pointerId);
+            if (sel && Math.abs(sel[1] - sel[0]) >= 2) { const [a, b] = [Math.min(...sel), Math.max(...sel)]; setRange([r0 + a, r0 + b]); }
+            setSel(null);
+          }}
+          onPointerCancel={(e) => {
+            releasePointer(e.currentTarget, e.pointerId);
+            setHover(null);
+            setSel(null);
+          }}>
           <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}: ${series_names(seriesIn)}${anomalies && outliers.length ? `. ${outliers.length} anomalies` : ""}`} style={{ height }}>
             {ticks.map((t) => (<g key={t}><line x1={m.l} x2={W - m.r} y1={y(t)} y2={y(t)} className="adm-gl" /><text x={m.l - 6} y={y(t) + 4} textAnchor="end" className="adm-axis">{yFmt(t)}</text></g>))}
             {hasY2 && [0, 0.5, 1].map((f) => <text key={f} x={W - m.r + 6} y={yy(f * yMax2, 2) + 4} className="adm-axis">{yFmt(f * yMax2)}</text>)}
@@ -107,7 +128,7 @@ export function LineChart({ labels: labelsIn, series: seriesIn, height = 240, ar
             <Tooltip x={Math.min(Math.max((x(hover) / W) * 100, 12), 78)} y={0}>
               <b>{labels[hover]}</b>
               {shown.map((s) => <div key={s.name}><i style={{ background: s.color }} />{s.name}{s.axis === 2 ? " (R)" : ""}<span>{yFmt(s.data[hover])}</span></div>)}
-              {outliers.filter((o) => o.i === hover).map((o) => <div key={o.s} style={{ color: "var(--jp-danger)" }}>⚠ anomaly in {o.s}</div>)}
+              {outliers.filter((o) => o.i === hover).map((o) => <div key={o.s} style={{ color: "var(--jp-danger)" }}>Anomaly: {o.s}</div>)}
             </Tooltip>
           )}
         </div>

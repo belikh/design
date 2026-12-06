@@ -6,6 +6,35 @@ import { ROLE_LABELS, ROLE_ORDER, TYPE_NAMES, cssVarName, withDefaults, type Col
 const px = (n: number) => `${n}px`;
 const ms = (n: number) => `${n}ms`;
 
+function toHex6(color: string, fallbackBg = "#ffffff"): string {
+  const [r, g, b, a] = parseColor(color);
+  if (a >= 1) return rgbToHex([r, g, b]);
+  const [br, bg, bb] = parseColor(fallbackBg);
+  return rgbToHex([r * a + br * (1 - a), g * a + bg * (1 - a), b * a + bb * (1 - a)]);
+}
+
+function toCssRgba(color: string): string {
+  const [r, g, b, a] = parseColor(color);
+  if (a >= 1) return rgbToHex([r, g, b]);
+  return `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, ${Number(a.toFixed(3))})`;
+}
+
+function toHex8Or6(color: string): string {
+  const [r, g, b, a] = parseColor(color);
+  const base = rgbToHex([r, g, b]);
+  if (a >= 1) return base;
+  const aa = Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, "0");
+  return `${base}${aa}`;
+}
+
+function toQmlHex(color: string): string {
+  const [r, g, b, a] = parseColor(color);
+  const base = rgbToHex([r, g, b]);
+  if (a >= 1) return base;
+  const aa = Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, "0");
+  return `#${aa}${base.slice(1)}`;
+}
+
 function colorVars(c: ColorSet, indent = "  "): string {
   return ROLE_ORDER.map((r) => `${indent}${cssVarName(r)}: ${c[r]};`).join("\n");
 }
@@ -61,11 +90,12 @@ function fontFaces(base: string): string {
 const COMPONENTS_CSS = String.raw`
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--jp-border) transparent; scrollbar-width: thin; }
 body {
   margin: 0;
   background: var(--jp-bg);
   color: var(--jp-text);
+  caret-color: var(--jp-accent);
   font-family: var(--jp-font-sans);
   font-size: var(--jp-fs-sm);
   line-height: var(--jp-lh-body);
@@ -113,7 +143,7 @@ body {
 .jp-btn:active:not(:disabled) { transform: translateY(1px); }
 .jp-btn:disabled, .jp-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 .jp-btn--primary { background: var(--jp-accent); color: var(--jp-on-accent); }
-.jp-btn--primary:hover:not(:disabled) { background: color-mix(in srgb, var(--jp-accent) 86%, var(--jp-text)); }
+.jp-btn--primary:hover:not(:disabled) { background: color-mix(in oklch, var(--jp-accent) 86%, var(--jp-text)); }
 .jp-btn--secondary { background: var(--jp-surface-raised); color: var(--jp-text); border-color: var(--jp-border); }
 .jp-btn--secondary:hover:not(:disabled) { border-color: var(--jp-text-muted); }
 .jp-btn--ghost { background: transparent; color: var(--jp-text); }
@@ -136,7 +166,7 @@ body {
 .jp-input[aria-invalid="true"] { border-color: var(--jp-danger); }
 .jp-input--mono { font-family: var(--jp-font-mono); }
 .jp-select {
-  appearance: none; padding-right: var(--jp-space-6); cursor: pointer;
+  appearance: none; padding-inline-end: var(--jp-space-6); cursor: pointer;
   background-image: linear-gradient(45deg in oklch, transparent 50%, var(--jp-text-muted) 50%),
     linear-gradient(135deg in oklch, var(--jp-text-muted) 50%, transparent 50%);
   background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
@@ -161,7 +191,7 @@ body {
 /* ---------- 3. card / panel ---------- */
 .jp-panel { background: var(--jp-surface-raised); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-md); overflow: hidden; min-width: 0; }
 .jp-panel__bar {
-  display: flex; align-items: center; gap: var(--jp-space-2); min-height: 28px; padding: 0 var(--jp-space-2) 0 var(--jp-space-3);
+  display: flex; align-items: center; gap: var(--jp-space-2); min-height: 28px; padding-block: 0; padding-inline: var(--jp-space-3) var(--jp-space-2);
   background: var(--jp-surface); border-bottom: 1px solid var(--jp-border);
   font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--jp-text-muted);
 }
@@ -184,9 +214,9 @@ body {
 @media (max-width: 40rem) { .jp-feature { grid-template-columns: minmax(0, 1fr); } .jp-feature__art { max-inline-size: 8rem; } }
 
 /* ---------- 4. table ---------- */
-.jp-table-wrap { overflow: auto; max-height: var(--jp-table-max, 24rem); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-md); background: var(--jp-surface-raised); }
+.jp-table-wrap { overflow: auto; max-height: var(--jp-table-max, 24rem); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-md); background: var(--jp-surface-raised); scrollbar-width: thin; }
 .jp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--jp-fs-sm); }
-.jp-table th, .jp-table td { padding: 6px var(--jp-space-3); text-align: left; border-bottom: 1px solid var(--jp-border); white-space: nowrap; }
+.jp-table th, .jp-table td { padding: 6px var(--jp-space-3); text-align: start; border-bottom: 1px solid var(--jp-border); white-space: nowrap; }
 .jp-table thead th {
   position: sticky; top: 0; z-index: 1; background: var(--jp-surface);
   font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--jp-text-muted);
@@ -197,7 +227,7 @@ body {
 .jp-table th[aria-sort="ascending"] button::after { content: "\25B2"; opacity: 1; font-size: 0.8em; }
 .jp-table th[aria-sort="descending"] button::after { content: "\25BC"; opacity: 1; font-size: 0.8em; }
 .jp-table th[aria-sort] { color: var(--jp-text); }
-.jp-table .jp-num { font-family: var(--jp-font-mono); text-align: right; }
+.jp-table .jp-num { font-family: var(--jp-font-mono); text-align: end; }
 .jp-table th.jp-num button { flex-direction: row-reverse; }
 .jp-table tbody tr { transition: background-color var(--jp-dur-fast) var(--jp-ease); }
 .jp-table tbody tr:hover { background: var(--jp-surface); }
@@ -224,7 +254,7 @@ body {
 .jp-stat { display: grid; gap: var(--jp-space-1); padding: var(--jp-space-4); background: var(--jp-surface-raised); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-md); min-width: 0; }
 .jp-stat__label { font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--jp-text-muted); }
 .jp-stat__value { font-family: var(--jp-font-mono); font-size: var(--jp-fs-xl); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
-.jp-stat__value small { font-size: var(--jp-fs-sm); font-weight: 400; color: var(--jp-text-muted); margin-left: 2px; }
+.jp-stat__value small { font-size: var(--jp-fs-sm); font-weight: 400; color: var(--jp-text-muted); margin-inline-start: 2px; }
 .jp-stat__meta { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--jp-space-3); font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); color: var(--jp-text-muted); }
 .jp-stat__spark { width: 96px; height: 24px; color: var(--jp-accent); flex: none; }
 .jp-stat__spark polyline { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
@@ -236,17 +266,17 @@ body {
 /* ---------- 7. code / log block ---------- */
 .jp-code { background: var(--jp-surface); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-md); overflow: hidden; min-width: 0; }
 .jp-code__bar {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--jp-space-2); min-height: 28px; padding-left: var(--jp-space-3);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--jp-space-2); min-height: 28px; padding-inline-start: var(--jp-space-3);
   border-bottom: 1px solid var(--jp-border); font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--jp-text-muted);
 }
 .jp-code__copy {
   all: unset; align-self: stretch; display: inline-flex; align-items: center; padding: 0 var(--jp-space-3); cursor: pointer;
-  border-left: 1px solid var(--jp-border); color: var(--jp-text); font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs);
+  border-inline-start: 1px solid var(--jp-border); color: var(--jp-text); font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs);
   transition: background-color var(--jp-dur-fast) var(--jp-ease);
 }
 .jp-code__copy:hover { background: var(--jp-surface-raised); }
 .jp-code__copy:focus-visible { outline: 2px solid var(--jp-accent); outline-offset: -2px; }
-.jp-code pre { margin: 0; padding: var(--jp-space-3) var(--jp-space-4); overflow: auto; max-height: var(--jp-code-max, 28rem); font-size: var(--jp-fs-xs); line-height: 1.65; color: var(--jp-text); tab-size: 2; }
+.jp-code pre { margin: 0; padding: var(--jp-space-3) var(--jp-space-4); overflow: auto; max-height: var(--jp-code-max, 28rem); font-size: var(--jp-fs-xs); line-height: 1.65; color: var(--jp-text); tab-size: 2; scrollbar-width: thin; }
 .jp-log-ok { color: var(--jp-ok); }
 .jp-log-warn { color: var(--jp-warn); }
 .jp-log-danger { color: var(--jp-danger); }
@@ -256,7 +286,7 @@ body {
 /* ---------- 8. callout ---------- */
 .jp-callout {
   display: grid; gap: var(--jp-space-1); padding: var(--jp-space-3) var(--jp-space-4);
-  border-left: 3px solid currentColor; border-radius: var(--jp-radius-sm);
+  border-inline-start: 3px solid currentColor; border-radius: var(--jp-radius-sm);
   background: var(--jp-info-bg); color: var(--jp-info);
 }
 .jp-callout > * { margin: 0; }
@@ -356,13 +386,16 @@ function clampL(color: string, against: string, min: number, dir: -1 | 1): strin
   if (!p) return color;
   const tryDir = (d: -1 | 1) => {
     let l = p.l;
-    for (let i = 0; i < 90 && contrastRatio(fmtOklch(l, p.c, p.h, p.a), against) < min; i++) l += d * 0.01;
-    l = Math.max(0, Math.min(1, l));
+    for (let i = 0; i < 100 && contrastRatio(fmtOklch(l, p.c, p.h, p.a), against) < min; i++) {
+      l = Math.max(0, Math.min(1, l + d * 0.01));
+      if (l === 0 || l === 1) break;
+    }
     return { l, c: contrastRatio(fmtOklch(l, p.c, p.h, p.a), against) };
   };
   const a = tryDir(dir);
   const b = a.c >= min ? a : tryDir(dir === 1 ? -1 : 1);
   let best = a.c >= b.c ? a : b;
+  if (best.c >= min) return fmtOklch(best.l, p.c, p.h, p.a);
   let c = p.c;
   for (let i = 0; i < 40 && best.c < min && c > 0; i++) {
     c = Math.max(0, c - 0.01);
@@ -409,7 +442,7 @@ function accentExtraVars(resolved: ColorSet, scheme: "light" | "dark", palette?:
 }
 
 /** Derive a full themed colour set from a brand palette, keeping semantic status roles stable. */
-function deriveBrandColors(base: ColorSet, preset: Partial<ColorSet>, scheme: "light" | "dark", palette: string[] = []): Partial<ColorSet> {
+export function deriveBrandColors(base: ColorSet, preset: Partial<ColorSet>, scheme: "light" | "dark", palette: string[] = []): Partial<ColorSet> {
   const accent = parseOklch(String(preset.accent ?? base.accent));
   if (!accent) return preset;
   const h = accent.h;
@@ -448,16 +481,22 @@ function deriveBrandColors(base: ColorSet, preset: Partial<ColorSet>, scheme: "l
 
   // keep key pairs readable when a preset accent is too light/dark for its scheme
   const bg = String(out.bg ?? base.bg);
+  const surface = String(out.surface ?? base.surface);
+  const surfaceRaised = String(out.surfaceRaised ?? base.surfaceRaised);
+  const surfaces = [bg, surface, surfaceRaised];
+  const dir: -1 | 1 = scheme === "light" ? -1 : 1;
   const accentV = String(out.accent ?? base.accent);
   const onAccentV = String(out.onAccent ?? base.onAccent);
-  let adjAccent = clampL(accentV, bg, 3, scheme === "light" ? -1 : 1);
+  let adjAccent = clampAccentAgainst(accentV, surfaces, 4.5, dir);
   out.accent = adjAccent;
   out.onAccent = clampL(onAccentV, adjAccent, 4.5, scheme === "light" ? 1 : -1);
   if (contrastRatio(String(out.onAccent), String(out.accent)) < 4.5) {
-    adjAccent = clampL(String(out.accent), bg, 4.5, scheme === "light" ? -1 : 1);
+    adjAccent = clampAccentAgainst(String(out.accent), surfaces, 4.6, dir);
     out.accent = adjAccent;
     out.onAccent = clampL(onAccentV, adjAccent, 4.5, scheme === "light" ? 1 : -1);
   }
+  if (out.text) out.text = clampAccentAgainst(String(out.text), surfaces, 4.5, dir);
+  if (out.textMuted) out.textMuted = clampAccentAgainst(String(out.textMuted), surfaces, 4.5, dir);
   return out;
 }
 
@@ -604,27 +643,28 @@ export interface AnsiColor {
 
 export function ansiPalette(t: Tokens): { bg: string; fg: string; cursor: string; colors: AnsiColor[] } {
   const d = t.color.dark;
+  const hex6 = (color: string) => toHex6(color, d.bg);
   const bright = (h: string) => mix(h, "#ffffff", 0.25);
   const base: [string, string, string][] = [
-    ["black", d.surface, "surface"],
-    ["red", d.danger, "danger"],
-    ["green", d.ok, "ok"],
-    ["yellow", d.warn, "warn"],
+    ["black", hex6(d.surface), "surface"],
+    ["red", hex6(d.danger), "danger"],
+    ["green", hex6(d.ok), "ok"],
+    ["yellow", hex6(d.warn), "warn"],
     ["blue", mix(d.accent, d.info, 0.35), "accent→info"],
-    ["magenta", d.accent, "accent"],
-    ["cyan", d.info, "info"],
-    ["white", d.textMuted, "text-muted"],
+    ["magenta", hex6(d.accent), "accent"],
+    ["cyan", hex6(d.info), "info"],
+    ["white", hex6(d.textMuted), "text-muted"],
   ];
   const colors: AnsiColor[] = [
     ...base.map(([name, hex, role], i) => ({ index: i, name, hex, role })),
     ...base.map(([name, hex, role], i) => ({
       index: i + 8,
       name: `bright ${name}`,
-      hex: i === 0 ? d.border : i === 7 ? d.text : bright(hex),
+      hex: i === 0 ? hex6(d.border) : i === 7 ? hex6(d.text) : bright(hex),
       role: i === 0 ? "border" : i === 7 ? "text" : `${role} +25%`,
     })),
   ];
-  return { bg: d.bg, fg: d.text, cursor: d.accent, colors };
+  return { bg: hex6(d.bg), fg: hex6(d.text), cursor: hex6(d.accent), colors };
 }
 
 export function generateTerminalSh(t: Tokens): string {
@@ -691,7 +731,10 @@ export function generateMobileJSON(t: Tokens): string {
 
 /* ---------- email (table-based, inline styles, light-safe) ---------- */
 export function generateEmailHTML(t: Tokens): string {
-  const c = t.color.light;
+  const raw = t.color.light;
+  const c = Object.fromEntries(
+    ROLE_ORDER.map((r) => [r, toHex6(raw[r], r === "border" ? raw.surfaceRaised : raw.bg)]),
+  ) as unknown as ColorSet;
   const sans = `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif`;
   const mono = `ui-monospace, Menlo, Consolas, 'Courier New', monospace`;
   const s = t.space;
@@ -711,7 +754,7 @@ export function generateEmailHTML(t: Tokens): string {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light only">
   <meta name="supported-color-schemes" content="light">
-  <title>Jupiter — weekly status</title>
+  <title>Jupiter: weekly status</title>
   <!-- ${t.name}-email.html — generated from ${t.name}.tokens.json. Styles are inline; system fonts only. -->
 </head>
 <body style="margin:0;padding:0;background:${c.bg};">
@@ -781,7 +824,10 @@ const EMAIL_ASSETS = "https://raw.githubusercontent.com/belikh/design/main/packa
  * Same inline-style, light-safe rules as the status email; the body is plain paragraphs to overwrite.
  */
 export function generateEmailLetterHTML(t: Tokens): string {
-  const c = t.color.light;
+  const raw = t.color.light;
+  const c = Object.fromEntries(
+    ROLE_ORDER.map((r) => [r, toHex6(raw[r], r === "border" ? raw.surfaceRaised : raw.bg)]),
+  ) as unknown as ColorSet;
   const sans = `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif`;
   const mono = `ui-monospace, Menlo, Consolas, 'Courier New', monospace`;
   const s = t.space;
@@ -794,7 +840,7 @@ export function generateEmailLetterHTML(t: Tokens): string {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light only">
   <meta name="supported-color-schemes" content="light">
-  <title>Jupiter — letter</title>
+  <title>Jupiter: letter</title>
   <!-- ${t.name}-email-letter.html — generated from ${t.name}.tokens.json. Styles are inline; system fonts only. -->
 </head>
 <body style="margin:0;padding:0;background:${c.bg};">
@@ -846,7 +892,7 @@ export function generateGoTheme(t: Tokens): string {
   const w = Math.max(...ROLE_ORDER.map((r) => goName(r).length));
   const fields = ROLE_ORDER.map((r) => `\t${goName(r).padEnd(w)} string`).join("\n");
   const vals = (scheme: "light" | "dark") =>
-    ROLE_ORDER.map((r) => `\t\t${`${goName(r)}:`.padEnd(w + 1)} "${t.color[scheme][r]}",`).join("\n");
+    ROLE_ORDER.map((r) => `\t\t${`${goName(r)}:`.padEnd(w + 1)} "${toHex6(t.color[scheme][r], t.color[scheme].bg)}",`).join("\n");
   const ansi = ansiPalette(t).colors.map((c) => `\t{Name: "${c.name}", Hex: "${c.hex}"},`).join("\n");
   return `// Code generated from jupiter.tokens.json (${t.name} ${t.version}). DO NOT EDIT.
 
@@ -890,14 +936,14 @@ const snake = (role: string) => role.replace(/[A-Z]/g, (c) => `_${c.toLowerCase(
  */
 export function generateRustTheme(t: Tokens): string {
   const dd = withDefaults(t).density;
-  const rgb = (h: string) => {
-    const [r, g, b] = hexToRgb(h);
+  const rgb = (h: string, bg?: string) => {
+    const [r, g, b] = hexToRgb(toHex6(h, bg));
     return `Rgb(${r}, ${g}, ${b})`;
   };
   const fields = ROLE_ORDER.map((r) => `    pub ${snake(r)}: Rgb,`).join("\n");
-  const vals = (scheme: "light" | "dark") => ROLE_ORDER.map((r) => `    ${snake(r)}: ${rgb(t.color[scheme][r])},`).join("\n");
+  const vals = (scheme: "light" | "dark") => ROLE_ORDER.map((r) => `    ${snake(r)}: ${rgb(t.color[scheme][r], t.color[scheme].bg)},`).join("\n");
   const a = ansiPalette(t);
-  const ansi = a.colors.map((c) => `    AnsiColor { index: ${c.index}, name: "${c.name}", rgb: ${rgb(c.hex)} },`).join("\n");
+  const ansi = a.colors.map((c) => `    AnsiColor { index: ${c.index}, name: "${c.name}", rgb: ${rgb(c.hex, a.bg)} },`).join("\n");
   const f32s = (xs: number[]) => xs.map((x) => `${x.toFixed(1)}`).join(", ");
   return `// Code generated from jupiter.tokens.json (${t.name} ${t.version}). DO NOT EDIT.
 
@@ -1038,7 +1084,7 @@ const triple = (h: string) => hexToRgb(h).join(",");
 
 /** `jupiter.slint`: a global `Jupiter` with every token. Set `Jupiter.dark` (e.g. from the OS) to switch scheme. */
 export function generateSlint(t: Tokens): string {
-  const colors = ROLE_ORDER.map((r) => `    out property <color> ${kebab(r)}: dark ? ${t.color.dark[r]} : ${t.color.light[r]};`).join("\n");
+  const colors = ROLE_ORDER.map((r) => `    out property <color> ${kebab(r)}: dark ? ${toHex8Or6(t.color.dark[r])} : ${toHex8Or6(t.color.light[r])};`).join("\n");
   const sizes = TYPE_NAMES.map((n, i) => `    out property <length> font-${n}: ${t.type.scale[i]}px;`).join("\n");
   const space = t.space.map((v, i) => `    out property <length> space-${i + 1}: ${v}px;`).join("\n");
   const d = withDefaults(t).density;
@@ -1080,7 +1126,7 @@ ${space}
 export function generateGtkCss(t: Tokens, scheme: "light" | "dark"): string {
   const c = t.color[scheme];
   const onStatus = scheme === "dark" ? c.bg : c.surfaceRaised;
-  const named = (name: string, value: string) => `@define-color ${name} ${value};`;
+  const named = (name: string, value: string) => `@define-color ${name} ${toCssRgba(value)};`;
   const lines = [
     named("accent_color", c.accent), named("accent_bg_color", c.accent), named("accent_fg_color", c.onAccent),
     named("destructive_color", c.danger), named("destructive_bg_color", c.danger), named("destructive_fg_color", onStatus),
@@ -1152,7 +1198,7 @@ tooltip { background-color: @popover_bg_color; color: @popover_fg_color; border:
 
 /** `Jupiter.qml`: a QML singleton. \`dark\` follows Qt.styleHints.colorScheme (Qt 6.5+); set it to override. */
 export function generateQml(t: Tokens): string {
-  const colors = ROLE_ORDER.map((r) => `    readonly property color ${r}: dark ? "${t.color.dark[r]}" : "${t.color.light[r]}"`).join("\n");
+  const colors = ROLE_ORDER.map((r) => `    readonly property color ${r}: dark ? "${toQmlHex(t.color.dark[r])}" : "${toQmlHex(t.color.light[r])}"`).join("\n");
   const sizes = TYPE_NAMES.map((n, i) => `    readonly property real font${n.charAt(0).toUpperCase()}${n.slice(1)}: ${t.type.scale[i]}`).join("\n");
   const space = t.space.map((v, i) => `    readonly property real space${i + 1}: ${v}`).join("\n");
   return `// Generated from jupiter.tokens.json (${t.name} ${t.version}). Do not edit by hand.
@@ -1283,9 +1329,9 @@ inactiveForeground=${triple(c.textMuted)}
  */
 export function generateEsphomeYaml(t: Tokens): string {
   const id = (r: string) => ROLE_LABELS[r as keyof typeof ROLE_LABELS].replace(/-/g, "_");
-  const hex = (h: string) => h.replace("#", "").toUpperCase();
+  const hex = (h: string, bg: string) => toHex6(h, bg).slice(1).toUpperCase();
   const colors = (scheme: "light" | "dark", prefix: string) =>
-    ROLE_ORDER.map((r) => `  - id: ${prefix}${id(r)}\n    hex: "${hex(t.color[scheme][r])}"`).join("\n");
+    ROLE_ORDER.map((r) => `  - id: ${prefix}${id(r)}\n    hex: "${hex(t.color[scheme][r], t.color[scheme].bg)}"`).join("\n");
   const fonts = withDefaults(t).device.fontSizes
     .map((px) => `  - file:\n      type: gfonts\n      family: JetBrains Mono\n      weight: 400\n    id: jp_mono_${px}\n    size: ${px}`)
     .join("\n");
@@ -1379,16 +1425,13 @@ const firstFamily = (stack: string) => (stack.split(",")[0] ?? "").trim().replac
  * load with the `dark` option, or call \\jpscheme{dark}, to switch.
  */
 export function generateLatexSty(t: Tokens): string {
-  const hex6 = (h: string) => {
-    const [r, g, b] = parseColor(h);
-    return rgbToHex([r, g, b]).replace("#", "").toUpperCase();
-  };
+  const hex6 = (h: string, bg: string) => toHex6(h, bg).slice(1).toUpperCase();
   const defs = (scheme: "light" | "dark") =>
-    ROLE_ORDER.map((r) => `\\definecolor{jp${scheme}${texName(r)}}{HTML}{${hex6(t.color[scheme][r])}}`).join("\n");
+    ROLE_ORDER.map((r) => `\\definecolor{jp${scheme}${texName(r)}}{HTML}{${hex6(t.color[scheme][r], t.color[scheme].bg)}}`).join("\n");
   const lets = ROLE_ORDER.map((r) => `    \\colorlet{jp${texName(r)}}{jp#1${texName(r)}}%`).join("\n");
   return `% Generated from jupiter.tokens.json (${t.name} ${t.version}). Do not edit by hand.
 \\NeedsTeXFormat{LaTeX2e}
-\\ProvidesPackage{jupiter-tokens}[2025/01/01 Jupiter design tokens]
+\\ProvidesPackage{jupiter-tokens}[2026/01/01 Jupiter design tokens]
 \\RequirePackage{xcolor}
 \\RequirePackage{xkeyval}
 ${defs("light")}

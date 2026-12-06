@@ -84,8 +84,18 @@ function flow(c, pts, spots, width = 2) {
 ${dots}`;
 }
 
-/** The Jupiter logo (packages/graphics/logo), nested at x,y with the given width. */
-const logo = (scheme, x, y, w) => { const L = LOGO[scheme]; return `<svg x="${x}" y="${y}" width="${n(w)}" height="${n((w * L.h) / L.w)}" viewBox="${L.viewBox}">${L.inner}</svg>`; };
+/** Default logo hexes produced by packages/graphics/scripts/logo.py, mapped onto the active theme's text/accent/danger roles. */
+const LOGO_BASE = {
+  light: { text: "#16171d", accent: "#4b3fbf", danger: "#b42323" },
+  dark: { text: "#e6e4df", accent: "#9d8cff", danger: "#ff7a70" },
+};
+/** The Jupiter logo (packages/graphics/logo), nested at x,y with the given width and coloured from the theme. */
+const logo = (theme, scheme, x, y, w) => {
+  const c = colors(theme, scheme), L = LOGO[scheme], base = LOGO_BASE[scheme];
+  const map = new Map([[base.text, c.text], [base.accent, c.accent], [base.danger, c.danger]]);
+  const inner = L.inner.replace(new RegExp(`${base.text}|${base.accent}|${base.danger}`, "gi"), (m) => map.get(m.toLowerCase()) ?? m);
+  return `<svg x="${x}" y="${y}" width="${n(w)}" height="${n((w * L.h) / L.w)}" viewBox="${L.viewBox}">${inner}</svg>`;
+};
 
 const rnd = (theme) => n(theme.radius?.md ?? 6);
 
@@ -98,7 +108,7 @@ export function renderBanner(theme, scheme, { title = "Project name", subtitle =
     title: `${title}: ${subtitle}`, fonts: ["title", "body", "mono"], css: `.e{font-size:14px;letter-spacing:.16em;fill:${c.textMuted}}.h{fill:${c.text}}.s{fill:${c.textMuted}}\n${MOTION}`,
     body: `<rect x=".5" y=".5" width="1279" height="319" rx="${r}" fill="${c.bg}" stroke="${c.border}"/>
 <rect x="64" y="82" width="4" height="150" fill="${c.accent}"/>
-${useLogo ? logo(scheme, 92, 64, 440) : `<text class="m e" x="92" y="100">${esc(String(eyebrow).toUpperCase())}</text>
+${useLogo ? logo(theme, scheme, 92, 64, 440) : `<text class="m e" x="92" y="100">${esc(String(eyebrow).toUpperCase())}</text>
 <text class="t h" x="90" y="${n(166 + (60 - ts) * 0.3)}" font-size="${ts}">${esc(title)}</text>`}
 <text class="b s" x="92" y="226" font-size="${ss}">${esc(subtitle)}</text>
 <path d="M64 272H640" stroke="${c.border}" stroke-width="1"/><path d="M64 266v12M640 266v12" stroke="${c.accent}" stroke-width="2"/>
@@ -127,8 +137,9 @@ export function renderTile(theme, scheme, { label = "Build", value = "passing", 
   return svg(280, 104, theme, scheme, {
     title: `${label}: ${value}`, desc: `${label}: ${value} (${status})`, fonts: ["title", "mono"],
     css: `.l{font-size:12px;letter-spacing:.14em;fill:${c.textMuted}}.v{fill:${c.text}}\n${MOTION}`,
-    body: `<rect x=".5" y=".5" width="279" height="103" rx="${r}" fill="${c.surface}" stroke="${c.border}"/>
-<rect x="0" y="0" width="4" height="104" fill="${spot}"/>
+    body: `<clipPath id="c"><rect width="280" height="104" rx="${r}"/></clipPath>
+<rect x=".5" y=".5" width="279" height="103" rx="${r}" fill="${c.surface}" stroke="${c.border}"/>
+<rect x="0" y="0" width="4" height="104" fill="${spot}" clip-path="url(#c)"/>
 <text class="m l" x="24" y="34">${esc(String(label).toUpperCase())}</text>
 <text class="t v" x="23" y="${n(80 - (38 - vs) * 0.15)}" font-size="${vs}">${esc(value)}</text>
 <circle class="halo" cx="248" cy="30" r="9" fill="${spot}"/><circle cx="248" cy="30" r="4.5" fill="${spot}"/>`,
@@ -161,7 +172,7 @@ export function renderSocial(theme, scheme, { title = "Project name", subtitle =
     body: `<rect width="1280" height="640" fill="${c.bg}"/>
 <rect x="24.5" y="24.5" width="1231" height="591" rx="${r}" fill="none" stroke="${c.border}"/>
 <rect x="80" y="86" width="6" height="${n(useLogo ? (640 * LOGO[scheme].h) / LOGO[scheme].w + ss * 1.7 + 24 : ts * 0.95 + ss * 1.5 + 60)}" fill="${c.accent}"/>
-${useLogo ? logo(scheme, 112, 96, 640) : `<text class="m e" x="112" y="108">${esc(String(eyebrow).toUpperCase())}</text>
+${useLogo ? logo(theme, scheme, 112, 96, 640) : `<text class="m e" x="112" y="108">${esc(String(eyebrow).toUpperCase())}</text>
 <text class="t h" x="108" y="${n(130 + ts * 0.95)}" font-size="${ts}">${esc(title)}</text>`}
 <text class="b s" x="112" y="${n(useLogo ? 96 + (640 * LOGO[scheme].h) / LOGO[scheme].w + ss * 1.7 : 130 + ts * 0.95 + ss * 1.5)}" font-size="${ss}">${esc(subtitle)}</text>
 ${flow(c, pts, [[1, "ok"], [3, "info"], [5, "warn"], [7, "accent"]], 3)}
@@ -218,7 +229,7 @@ export function renderShare(theme, scheme, { title = "Page title", subtitle = ""
     css: `.e{font-size:20px;letter-spacing:.18em;fill:${c.textMuted}}.h{fill:${c.text}}.s{font-size:${ss}px;fill:${c.textMuted}}.f{font-size:20px;fill:${c.textMuted}}`,
     body: `<rect width="${W}" height="${H}" fill="${c.bg}"/>
 <rect x="24.5" y="24.5" width="${W - 49}" height="${H - 49}" rx="${r}" fill="none" stroke="${c.border}"/>
-${logo(scheme, W - 80 - lw, 64, lw)}
+${logo(theme, scheme, W - 80 - lw, 64, lw)}
 <rect x="80" y="${eyebrow ? 90 : 136}" width="6" height="${n(bottom + 12 - (eyebrow ? 90 : 136))}" fill="${c.accent}"/>
 ${eyebrow ? `<text class="m e" x="${X}" y="108">${esc(String(eyebrow).toUpperCase())}</text>` : ""}
 ${tl.map((line, i) => `<text class="t h" x="${X - 3}" y="${ty(i)}" font-size="${ts}">${esc(line)}</text>`).join("\n")}

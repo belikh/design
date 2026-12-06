@@ -1,7 +1,7 @@
-// Code generated from jupiter.tokens.json (jupiter 2.1.0). DO NOT EDIT.
+// Code generated from jupiter.tokens.json (jupiter 2.5.0). DO NOT EDIT.
 
 /// Token set version this file was generated from.
-pub const VERSION: &str = "2.1.0";
+pub const VERSION: &str = "2.5.0";
 
 /// Fixed sizes of application chrome and overlays (logical px), from the chrome tokens.
 pub mod chrome {
@@ -73,7 +73,7 @@ pub const LIGHT: Palette = Palette {
     bg: Rgb(250, 249, 247),
     surface: Rgb(243, 241, 236),
     surface_raised: Rgb(253, 252, 250),
-    border: Rgb(0, 0, 0),
+    border: Rgb(220, 219, 217),
     text: Rgb(22, 23, 29),
     text_muted: Rgb(91, 95, 107),
     accent: Rgb(75, 63, 191),
@@ -92,7 +92,7 @@ pub const DARK: Palette = Palette {
     bg: Rgb(14, 16, 22),
     surface: Rgb(24, 27, 36),
     surface_raised: Rgb(36, 39, 51),
-    border: Rgb(255, 255, 255),
+    border: Rgb(43, 45, 50),
     text: Rgb(230, 228, 223),
     text_muted: Rgb(154, 159, 171),
     accent: Rgb(157, 140, 255),
@@ -126,17 +126,17 @@ pub const ANSI16: [AnsiColor; 16] = [
     AnsiColor { index: 1, name: "red", rgb: Rgb(255, 122, 112) },
     AnsiColor { index: 2, name: "green", rgb: Rgb(89, 209, 122) },
     AnsiColor { index: 3, name: "yellow", rgb: Rgb(242, 181, 67) },
-    AnsiColor { index: 4, name: "blue", rgb: Rgb(129, 164, 244) },
+    AnsiColor { index: 4, name: "blue", rgb: Rgb(139, 166, 245) },
     AnsiColor { index: 5, name: "magenta", rgb: Rgb(157, 140, 255) },
     AnsiColor { index: 6, name: "cyan", rgb: Rgb(78, 209, 224) },
     AnsiColor { index: 7, name: "white", rgb: Rgb(154, 159, 171) },
-    AnsiColor { index: 8, name: "bright black", rgb: Rgb(255, 255, 255) },
-    AnsiColor { index: 9, name: "bright red", rgb: Rgb(255, 155, 148) },
-    AnsiColor { index: 10, name: "bright green", rgb: Rgb(131, 221, 155) },
-    AnsiColor { index: 11, name: "bright yellow", rgb: Rgb(245, 200, 114) },
-    AnsiColor { index: 12, name: "bright blue", rgb: Rgb(161, 187, 247) },
-    AnsiColor { index: 13, name: "bright magenta", rgb: Rgb(182, 169, 255) },
-    AnsiColor { index: 14, name: "bright cyan", rgb: Rgb(122, 221, 232) },
+    AnsiColor { index: 8, name: "bright black", rgb: Rgb(43, 45, 50) },
+    AnsiColor { index: 9, name: "bright red", rgb: Rgb(255, 160, 150) },
+    AnsiColor { index: 10, name: "bright green", rgb: Rgb(138, 221, 156) },
+    AnsiColor { index: 11, name: "bright yellow", rgb: Rgb(246, 200, 124) },
+    AnsiColor { index: 12, name: "bright blue", rgb: Rgb(167, 189, 249) },
+    AnsiColor { index: 13, name: "bright magenta", rgb: Rgb(179, 170, 255) },
+    AnsiColor { index: 14, name: "bright cyan", rgb: Rgb(134, 221, 232) },
     AnsiColor { index: 15, name: "bright white", rgb: Rgb(230, 228, 223) },
 ];
 pub const TERMINAL_BG: Rgb = Rgb(14, 16, 22);

@@ -80,7 +80,7 @@ export function Shell() {
     <CrumbSiblings.Provider value={crumbSiblings}>
     <div className={`adm-shell ${rail ? "is-rail" : ""} ${navOpen ? "is-nav-open" : ""}`} style={rail ? undefined : ({ "--adm-side": `${sideW}px` } as React.CSSProperties)}>
       <aside className="adm-side" aria-label="Primary">
-        <Link className="adm-brand" to="/" data-testid="brand-home-link" aria-label="jupiter /ds, home"><span className="adm-brand__mark" aria-hidden="true" /><span>jupiter <span className="jp-muted">/ds</span></span></Link>
+        <Link className="adm-brand" to="/" data-testid="brand-home-link" aria-label="jupiter /ds, home"><span className="adm-brand__mark" aria-hidden="true"><svg viewBox="0 0 128 128" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round"><circle cx="64" cy="64" r="54" /><path d="M16.58 41Q42 31 64 41T111.42 41" /><path d="M11.65 60Q37 50 64 60T116.35 60" /><path d="M20.54 94Q42 86 64 94T107.46 94" /><ellipse cx="85" cy="81" rx="13" ry="9" stroke="var(--jp-danger)" /></svg></span><span>jupiter <span className="jp-muted">/ds</span></span></Link>
         {pinned.length > 0 && <nav className="adm-pinned-nav" aria-label="Pinned pages"><span className="jp-label">Pinned</span>{pinned.map((p) => ROUTES.find((r) => r.path === p)).filter(Boolean).map((r) => <NavLink key={r!.path} to={r!.path} title={r!.label}><Icon name={r!.icon} size={16} /><span>{r!.label}</span></NavLink>)}</nav>}
         <SideNav routes={ROUTES} t={t} rail={rail} />
         {!rail && <div className="adm-sidestatus jp-mono" data-testid="status-line"><div>theme <b>{resolvedTheme}</b>{theme === "auto" ? " (os)" : ""}</div><div>tokens <b>{isCustom ? "custom" : "default"}</b></div><div>build step <b>none</b></div></div>}

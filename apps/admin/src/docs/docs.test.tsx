@@ -84,6 +84,20 @@ describe("docs pages", () => {
 });
 
 describe("live token editor", () => {
+  it("loads default OKLCH and RGB colour roles as valid with hex picker values", async () => {
+    await at("/editor");
+    const hexInputs = screen.getAllByTestId(/^editor-color-hex-light-/);
+    expect(hexInputs.length).toBe(16);
+    for (const input of hexInputs) expect(input).toHaveAttribute("aria-invalid", "false");
+    const pickers = screen.getAllByTestId(/^editor-color-picker-light-/);
+    expect(pickers.length).toBe(16);
+    for (const picker of pickers) expect((picker as HTMLInputElement).value).toMatch(/^#[0-9a-f]{6}$/i);
+
+    const accentHex = screen.getByTestId("editor-color-hex-light-accent");
+    await userEvent.clear(accentHex);
+    await userEvent.type(accentHex, "not-a-colour");
+    expect(accentHex).toHaveAttribute("aria-invalid", "true");
+  });
   it("restyles the whole site: edits emit a live style, flag the shell, persist, and reset", async () => {
     await at("/editor");
     expect(document.getElementById("jupiter-live")).toBeNull();

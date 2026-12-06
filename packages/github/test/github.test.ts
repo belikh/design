@@ -54,11 +54,21 @@ test("colours come from the tokens, per scheme", () => {
 });
 
 test("one token change reaches every asset", () => {
-  const t = structuredClone(DEFAULT_TOKENS); t.color.light.accent = "#123456"; t.radius.md = 11;
+  const t = structuredClone(DEFAULT_TOKENS);
+  t.color.light.text = "#102030"; t.color.light.accent = "#123456"; t.color.light.danger = "#aa2233"; t.radius.md = 11;
   const th = JSON.parse(generateGithubTheme(t)) as GithubTheme;
   assert.ok(renderBanner(th, "light").includes("#123456")); assert.ok(renderBanner(th, "light").includes('rx="11"'));
   assert.ok(!renderBanner(theme, "light").includes("#123456"));
   assert.ok(renderBadge(th, "light", { status: "accent" }).includes("#123456"));
+  for (const svg of [renderBanner(th, "light", { logo: true }), renderSocial(th, "light", { logo: true }), renderShare(th, "light", { title: "Logo test" })]) {
+    assertValidSvg(svg);
+    assert.ok(svg.includes('fill="#102030"') && svg.includes('fill="#123456"') && svg.includes('stroke="#aa2233"'), "custom theme colours should reach the embedded logo");
+    assert.ok(!svg.includes("#16171d") && !svg.includes("#4b3fbf") && !svg.includes("#b42323"), "default logo hexes should not remain on a custom theme");
+  }
+  const tile = renderTile(th, "light", { status: "ok" });
+  assertValidSvg(tile);
+  assert.match(tile, /<clipPath id="c"><rect width="280" height="104" rx="11"\/><\/clipPath>/);
+  assert.match(tile, /<rect x="0" y="0" width="4" height="104" fill="[^"]+" clip-path="url\(#c\)"\/>/);
 });
 
 test("text is XML-escaped and badges size to their text", () => {

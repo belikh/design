@@ -63,10 +63,10 @@ Summary: 64 components. Status: beta=34, stable=30. A11y: partial=34, reviewed=3
 | `Field` | stable | reviewed | inputs.test.tsx | — |
 | `FieldEditor` | stable | reviewed | editable.test.tsx | — |
 | `FormSummary` | beta | partial | — | — |
-| `Icon` | beta | partial | — | — |
+| `Icon` | beta | partial | Icon.test.tsx | — |
 | `initTouchMode` | beta | partial | — | — |
 | `KeyValue` | beta | partial | — | — |
-| `LineChart` | stable | reviewed | — | — |
+| `LineChart` | stable | reviewed | Charts.test.tsx | — |
 | `Menu` | stable | reviewed | — | — |
 | `Modal` | stable | reviewed | — | — |
 | `PageHeader` | stable | reviewed | — | — |
@@ -87,7 +87,7 @@ Summary: 64 components. Status: beta=34, stable=30. A11y: partial=34, reviewed=3
 | `SettingsSection` | beta | partial | — | — |
 | `SimpleTable` | beta | partial | — | — |
 | `Skeleton` | stable | reviewed | — | — |
-| `Spot` | beta | partial | — | — |
+| `Spot` | beta | partial | Icon.test.tsx | — |
 | `Spotlight` | beta | partial | spotlight.test.tsx | — |
 | `StageBadge` | beta | partial | StageBadge.test.tsx | — |
 | `StatTile` | stable | reviewed | — | — |

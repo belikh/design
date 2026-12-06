@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { ALLOWED_IT, DISPLAYS, FONT_SIZES, LEGAL, THEME, WIDGETS, composeLambda, composeSvg, dashboard, quantise, renderSvg, toLambda, toLvgl, type PaletteId } from "../src/index.ts";
+import { ALLOWED_IT, DISPLAYS, FONT_SIZES, K, LEGAL, THEME, WIDGETS, composeLambda, composeSvg, dashboard, quantise, renderSvg, svgDocument, toLambda, toLvgl, type PaletteId } from "../src/index.ts";
 import { generateEsphomeYaml } from "../../tokens/src/generate.ts";
 import { DEFAULT_TOKENS } from "../../tokens/src/tokens.ts";
 
@@ -108,4 +108,12 @@ test("dashboards compose for every display", () => {
     assert.match(code, /it\.fill\(/);
     for (const m of code.matchAll(/\bit\.(\w+)\(/g)) assert.ok((ALLOWED_IT as readonly string[]).includes(m[1]), `${d.id}: it.${m[1]}`);
   }
+});
+
+test("hatch pattern ids match pattern references for non-hex colours", () => {
+  const svg = svgDocument([{ k: "rect", x: K(0), y: K(0), w: K(24), h: K(12), ink: "warn", fill: "hatch" }], { width: 32, height: 16, palette: "colour" });
+  assertValidSvg(svg, "oklch hatch");
+  const ref = /fill="url\(#(hatch-[^)]+)\)"/.exec(svg)?.[1];
+  assert.ok(ref, "expected url(#hatch-...) fill");
+  assert.ok(svg.includes(`<pattern id="${ref}"`), `expected <pattern id="${ref}"> in ${svg}`);
 });

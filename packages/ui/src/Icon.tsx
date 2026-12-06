@@ -11,13 +11,13 @@ export function Graphic({ id, size, className = "", title }: { id: string; size?
       viewBox={`0 0 ${t.w} ${t.h}`}
       width={w}
       height={typeof w === "number" ? (w * t.h) / t.w : undefined}
-      className={`jp-line ${className}`}
+      className={`jp-line jp-line--${g.tier}${className ? ` ${className}` : ""}`}
       role={title ? "img" : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
       style={{ flex: "none", overflow: "visible" }}
     >
-      <path d={g.d} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={g.d} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
     </svg>
   );
 }

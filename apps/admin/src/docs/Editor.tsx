@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { Badge, Callout, PageHeader, Panel, Tabs } from "@belikh/jupiter-ui/kit.tsx";
 import { StatTile } from "@belikh/jupiter-ui/Charts.tsx";
 import { usePrefs } from "@belikh/jupiter-ui/store.tsx";
-import { checkContrast, isHex } from "@belikh/jupiter-tokens";
+import { checkContrast, isHex, isValidColor, parseColor, rgbToHex } from "@belikh/jupiter-tokens";
 import { OUTPUTS } from "@belikh/jupiter-tokens";
 import { useCopy } from "./copy.ts";
 import { SPARK_A } from "./samples.ts";
@@ -52,26 +52,37 @@ function NumField({ label, value, onCommit, min = 0, max = 999, step = 1, testId
 
 function ColorRow({ role, value, onCommit, mode }: { role: ColorRole; value: string; onCommit: (v: string) => void; mode: string }) {
   const full = (v: string) => (v.length === 4 ? "#" + v.slice(1).split("").map((c) => c + c).join("") : v);
+  const normalise = (v: string) => {
+    const s = v.trim().toLowerCase();
+    return isHex(s) ? full(s) : s;
+  };
+  const pickerHex = useMemo(() => {
+    const [r, g, b] = parseColor(value);
+    return rgbToHex([r, g, b]);
+  }, [value]);
   const [draft, setDraft] = useState(value);
   const [prev, setPrev] = useState(value);
   if (prev !== value) {
     setPrev(value);
-    // keep what is being typed (a short hex while the long form is committed); only follow outside changes (picker, import, reset)
-    if (full(draft.trim().toLowerCase()) !== value) setDraft(value);
+    // Keep what is being typed (such as short hex while long form is committed); follow outside changes (picker, import, reset).
+    if (normalise(draft) !== value.toLowerCase()) setDraft(value);
   }
   return (
     <div className="adm-colorrow">
       <span className="jp-mono adm-note">{ROLE_LABELS[role]}</span>
-      <input type="color" aria-label={`${ROLE_LABELS[role]} colour`} value={full(value)} onChange={(e) => onCommit(e.target.value)} data-testid={`editor-color-picker-${mode}-${role}`} />
+      <input type="color" aria-label={`${ROLE_LABELS[role]} colour`} value={pickerHex} onChange={(e) => onCommit(e.target.value)} data-testid={`editor-color-picker-${mode}-${role}`} />
       <input
         className="jp-input jp-input--mono"
         value={draft}
-        aria-invalid={!isHex(draft)}
+        aria-invalid={!isValidColor(draft)}
         aria-label={`${ROLE_LABELS[role]} hex`}
         data-testid={`editor-color-hex-${mode}-${role}`}
         onChange={(e) => {
           setDraft(e.target.value);
-          if (isHex(e.target.value)) onCommit(full(e.target.value.trim().toLowerCase()));
+          if (isValidColor(e.target.value)) {
+            const trimmed = e.target.value.trim();
+            onCommit(isHex(trimmed) ? full(trimmed.toLowerCase()) : trimmed);
+          }
         }}
       />
     </div>

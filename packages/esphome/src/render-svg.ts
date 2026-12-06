@@ -6,6 +6,7 @@ import type { PaletteId, Prim, Rect, WidgetDef } from "./types.ts";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const f = (n: number) => String(+n.toFixed(2));
+const sid = (c: string) => c.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
 
 export interface SvgOpts { width: number; height: number; palette: PaletteId; /** seconds, for clock widgets */ time?: number }
 
@@ -14,7 +15,6 @@ export function primsToSvg(prims: Prim[], palette: PaletteId, used: Set<string>,
   const crisp = palette !== "colour";
   const out: string[] = [];
   const ink = (r: Parameters<typeof resolveInk>[0]) => resolveInk(r, palette);
-  const sid = (c: string) => c.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
   const pat = (hex: string) => { used.add(hex); return `url(#hatch-${sid(hex)})`; };
   for (const p of prims) {
     switch (p.k) {
@@ -91,7 +91,7 @@ export function offset(p: Prim, dx: number, dy: number): Prim {
   }
 }
 
-const defs = (used: Set<string>) => used.size ? `<defs>${[...used].map((h) => `<pattern id="hatch-${h.slice(1)}" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="1" fill="${h}"/></pattern>`).join("")}</defs>` : "";
+const defs = (used: Set<string>) => used.size ? `<defs>${[...used].map((h) => `<pattern id="hatch-${sid(h)}" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="1" fill="${h}"/></pattern>`).join("")}</defs>` : "";
 
 /** Wrap primitives into a standalone SVG of exactly width x height pixels (1 unit = 1 px). */
 export function svgDocument(prims: Prim[], o: SvgOpts, bgRect?: Rect): string {

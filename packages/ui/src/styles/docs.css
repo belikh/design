@@ -46,7 +46,7 @@
 .adm-specrow__text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .adm-gridviz { display: grid; grid-template-columns: repeat(var(--jp-columns), minmax(0, 1fr)); gap: var(--jp-space-4); }
-.adm-gridviz > span { height: 64px; display: grid; place-items: center; font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); color: var(--jp-text-muted); background: color-mix(in srgb, var(--jp-accent) 12%, transparent); border: 1px dashed color-mix(in srgb, var(--jp-accent) 50%, transparent); border-radius: var(--jp-radius-sm); }
+.adm-gridviz > span { height: 64px; display: grid; place-items: center; font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); color: var(--jp-text-muted); background: color-mix(in oklch, var(--jp-accent) 12%, transparent); border: 1px dashed color-mix(in oklch, var(--jp-accent) 50%, transparent); border-radius: var(--jp-radius-sm); }
 .adm-colblock { padding: var(--jp-space-3); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-sm); background: var(--jp-surface); font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); color: var(--jp-text-muted); }
 .adm-reading { border-inline-start: 1px dashed var(--jp-border); padding-inline-start: var(--jp-space-4); }
 
@@ -59,7 +59,7 @@
 
 .adm-mailframe { width: 100%; height: 760px; border: 1px solid var(--jp-border); border-radius: var(--jp-radius-md); background: var(--jp-bg); }
 .adm-crt { position: relative; overflow: hidden; border-radius: var(--jp-radius-md); border: 1px solid var(--jp-border); font-family: var(--jp-font-mono); font-size: var(--jp-fs-sm); line-height: 1.45; white-space: pre; padding: var(--jp-space-4); }
-.adm-crt::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, transparent 0 2px, color-mix(in srgb, var(--jp-text) 10%, transparent) 2px 3px); }
+.adm-crt::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, transparent 0 2px, color-mix(in oklch, var(--jp-text) 10%, transparent) 2px 3px); }
 .adm-cursor { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: text-bottom; animation: adm-blink 1.1s steps(1) infinite; }
 @keyframes adm-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .adm-cursor { animation: none; } }

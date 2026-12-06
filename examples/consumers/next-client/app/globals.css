@@ -1,8 +1,8 @@
 body {
   margin: 0;
   font-family: var(--jp-font-sans);
-  background: var(--jp-color-bg);
-  color: var(--jp-color-fg);
+  background: var(--jp-bg);
+  color: var(--jp-text);
 }
 
 main {

@@ -5,7 +5,7 @@ import { Segmented } from "@belikh/jupiter-ui/inputs.tsx";
 const EMPTIES: [string, string, string, string][] = [
   ["empty", "No items yet", "Create your first one to get started.", "Create item"], ["no-results", "No results", "Try different keywords or clear the filters.", "Clear filters"], ["unplugged", "Something went wrong", "We couldn’t load this. It may be a temporary problem.", "Try again"],
   ["offline", "You’re offline", "Changes will sync when you’re back online.", "Retry"], ["not-found", "Page not found", "The link may be broken or the page may have moved.", "Go home"], ["maintenance", "Down for maintenance", "We’ll be back at 18:00 AEST.", "Status page"],
-  ["locked", "You don’t have access", "Ask an admin to grant you the Editor role.", "Request access"], ["done", "All done", "Everything is complete.", "Back to overview"], ["syncing", "Syncing…", "Hang tight while we catch up.", "Cancel"], ["inbox-zero", "Inbox zero", "You’re all caught up.", "Compose"], ["update", "Update available", "Version 1.1 has new components.", "Update now"],
+  ["locked", "You don’t have access", "Ask an admin to grant you the Editor role.", "Request access"], ["done", "All done", "Everything is complete.", "Back to overview"], ["syncing", "Syncing…", "Hang tight while we catch up.", "Cancel"], ["inbox-zero", "Inbox zero", "You’re all caught up.", "Compose"], ["update", "Update available", "Version 2.5 has new components.", "Update now"],
 ];
 export function States() {
   const [banner, setBanner] = useState<"none" | "ro" | "maint" | "stale" | "impersonate">("none");

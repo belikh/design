@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 2.5.0
+- Colour science and contrast (`color-expert`): replace sRGB channel clamping in `oklchToRgb` with chroma bisection to preserve hue on out-of-gamut OKLCH colours, and switch `mix()` to OKLab interpolation
+- Enforce WCAG AA 4.5:1 contrast across `bg`, `surface`, and `surfaceRaised` for all 33 `data-brand` presets in `deriveBrandColors` and validate every derived theme in light and dark modes
+- Emit native hex and RGBA colour syntax across non-CSS token outputs (ESPHome, Slint, GTK4, Qt/QML, Go, email HTML, terminal, Xresources, and Rust `ANSI16`), update `color-mix()` to `in oklch`, and update `Editor.tsx` `ColorRow` to accept OKLCH, RGB, and `#rrggbb` values cleanly
+- Fix OKLCH/OKLab parsing and contrast checks in `apps/admin/scripts-palette.mjs` and make `--adm-c4` to `--adm-c6` chart series mixes scheme-safe in `base.css`
+- Logo, favicon, and graphics (`logo-design`, `illustration-ink-sketch`): generate `logo.py` colours from `jupiter.tokens.json` with 2-decimal rounding, refine `favicon.svg` (`viewBox="0 0 128 128"`, `stroke-width="6"`, centred planet), replace the legacy favicon in `apps/admin/public/favicon.svg` and gradient mark in `Shell.tsx`, make GitHub `logo()` theme-aware, and clip `renderTile` status bars inside rounded cards
+- Ground floating state spots in `packages/graphics/src/drawings/states.ts`, add the `conflict` state spot (including GitHub kit assets), and add `jp-line--<tier>` and `pathLength={1}` to React `<Graphic>`, `<Spot>`, and `<Rule>` components
+- UI craft, accessibility, and consumer fixtures (`impeccable`, `gemini-frontend-design`): replace hard-coded `box-shadow` literals in UI stylesheets with `--jp-shadow-*` elevation tokens (burning down `lint-baseline.json`), add `caret-color` and `scrollbar-color` surface defaults, convert `COMPONENTS_CSS` directional rules to logical CSS properties, change `BrandPicker` container role to `group`, add pointer/touch drag-to-zoom to `LineChart`, fix `@belikh/jupiter-esphome` hatch pattern IDs, update `States.tsx` copy to 2.5, and fix token/class names in `plain-html`, `astro-static`, `next-client`, and `check-clean-install-matrix.mjs`
+- Release sync: bump workspace packages, `jupiter.tokens.json`, `Cargo.toml`, and `Cargo.lock` to `2.5.0`, regenerate `docs/accessibility.md` and `docs/components.md`, and rebuild downstream LaTeX, Rust, GitHub, and staged font outputs
+
 ## 2.0.0
 - v2 foundations: manifest v2 validation/catalog, public API snapshot/export-map checks, docs index/tokens contract/consumer matrix/a11y matrix gates, deprecation registry, versioning policy, showcase separation plan, agent-eval/perf/visual regression scaffolds and checks
 - Add `check-all-gates.mjs` aggregator and wire gates into `npm run lint` and CI; add compat-aliases and ui-contract checks

@@ -57,23 +57,5 @@
  },
  "src/warehouse/wh.css": {
   "px-font-size": 2
- },
- "../../packages/ui/src/dataTable.css": {
-  "literal-constant": 2
- },
- "../../packages/ui/src/editable.css": {
-  "literal-constant": 1
- },
- "../../packages/ui/src/styles/charts.css": {
-  "literal-constant": 1
- },
- "../../packages/ui/src/styles/extra.css": {
-  "literal-constant": 2
- },
- "../../packages/ui/src/styles/inputs.css": {
-  "literal-constant": 1
- },
- "../../packages/ui/src/styles/overlays.css": {
-  "literal-constant": 3
  }
 }

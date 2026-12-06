@@ -2,11 +2,11 @@
 /* Admin template styles. Everything reads the --jp-* tokens; nothing is hard-coded except layout metrics. */
 :root {
   /* Categorical series colours. Checked for colour-vision safety (npm run check:palette): the first six stay
-     distinguishable under protan/deutan/tritan simulation (min dE >= 14) and meet 3:1 on the panel background in both
+     distinguishable under protan/deutan/tritan simulation (min dE >= 10) and meet 3:1 on the panel background in both
      schemes. Red and green are reserved for status, so charts never imply "bad"/"good" by accident. 7 and 8 are neutral
      fallbacks: past six series, add labels or patterns. */
   --adm-c1: var(--jp-accent); --adm-c2: var(--jp-warn); --adm-c3: var(--jp-info);
-  --adm-c4: color-mix(in oklch, var(--jp-warn) 65%, black); --adm-c5: color-mix(in oklch, var(--jp-info) 65%, black); --adm-c6: color-mix(in oklch, var(--jp-accent) 65%, white);
+  --adm-c4: color-mix(in oklch, var(--jp-warn) 65%, var(--jp-text)); --adm-c5: color-mix(in oklch, var(--jp-info) 65%, var(--jp-text)); --adm-c6: color-mix(in oklch, var(--jp-accent) 75%, var(--jp-bg));
   --adm-c7: var(--jp-text-muted); --adm-c8: color-mix(in oklch, var(--jp-text-muted) 55%, var(--jp-accent));
   --adm-side: var(--jp-size-sidebar); --adm-top: var(--jp-size-topbar); --adm-pad: var(--jp-space-5);
 }
@@ -16,7 +16,9 @@
 }
 [data-density="compact"] { --adm-cellpy: 4px; --adm-pad: var(--jp-space-4); }
 :root { --adm-cellpy: 10px; }
+html { scrollbar-color: var(--jp-border) transparent; scrollbar-width: thin; }
 html, body, #root { height: 100%; }
+body, input, textarea, select { caret-color: var(--jp-accent); }
 .adm-row { display: flex; align-items: center; gap: var(--jp-space-2); flex-wrap: wrap; }
 .adm-spacer { flex: 1; }
 .adm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

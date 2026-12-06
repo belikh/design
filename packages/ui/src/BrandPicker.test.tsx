@@ -6,7 +6,7 @@ import { BrandPicker, BRANDS } from "./BrandPicker.tsx";
 describe("BrandPicker", () => {
   it("renders default and every brand option", () => {
     render(<BrandPicker value="default" onChange={() => {}} />);
-    expect(screen.getByRole("radiogroup", { name: "Colour theme" })).toBeTruthy();
+    expect(screen.getByRole("group", { name: "Colour theme" })).toBeTruthy();
     expect(screen.getByRole("button", { name: /Default/i })).toHaveAttribute("aria-pressed", "true");
     for (const b of BRANDS) expect(screen.getByRole("button", { name: b.label })).toBeTruthy();
   });

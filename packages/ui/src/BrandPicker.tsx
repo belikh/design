@@ -10,7 +10,7 @@ export const BRANDS: BrandOption[] = BRAND_ENTRIES.map(([slug, b]) => ({ slug, l
 /** Pick a colour theme (data-brand). "default" keeps the base accent. */
 export function BrandPicker({ value, onChange, brands = BRANDS }: { value: string; onChange: (brand: string) => void; brands?: BrandOption[] }) {
   return (
-    <div className="adm-brandpick" role="radiogroup" aria-label="Colour theme">
+    <div className="adm-brandpick" role="group" aria-label="Colour theme">
       <button type="button" className="adm-brandpick__btn" aria-pressed={value === "default"} onClick={() => onChange("default")}>
         <span className="adm-brandpick__swatches" aria-hidden="true">
           <span className="adm-brandpick__swatch adm-brandpick__swatch--default" />

@@ -1293,7 +1293,9 @@
       "status": "beta",
       "since": "1.0.0",
       "a11y": "partial",
-      "tests": [],
+      "tests": [
+        "Icon.test.tsx"
+      ],
       "description": "Line icon from @belikh/jupiter-graphics.",
       "examples": [
         "<Icon name='search' size={16} />"
@@ -1336,7 +1338,9 @@
       "status": "beta",
       "since": "1.0.0",
       "a11y": "partial",
-      "tests": [],
+      "tests": [
+        "Icon.test.tsx"
+      ],
       "description": "Spot illustration for empty/error states.",
       "examples": [
         "<Spot name='empty' size={96} />"
@@ -2595,7 +2599,9 @@
       "status": "stable",
       "since": "1.0.0",
       "a11y": "reviewed",
-      "tests": [],
+      "tests": [
+        "Charts.test.tsx"
+      ],
       "description": "Line/area time series chart with tooltip and table toggle.",
       "examples": [
         "<LineChart series={series} labels={labels} />"

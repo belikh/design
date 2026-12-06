@@ -14,8 +14,8 @@
 /* ---------- the documentation look: flat, ruled, mono labels, 48px bar ---------- */
 .adm-side { grid-row: 1 / -1; background: transparent; border-inline-end: 1px solid var(--jp-border); display: flex; flex-direction: column; overflow-y: auto; }
 .adm-brand { display: flex; align-items: center; gap: 6px; height: var(--adm-top); padding: 0 var(--jp-space-4); flex: none; border-bottom: 1px solid var(--jp-border); font-family: var(--jp-font-mono); font-size: var(--jp-fs-sm); font-weight: 600; letter-spacing: 0.02em; color: var(--jp-text); text-decoration: none; }
-.adm-brand__mark { width: 14px; height: 14px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--jp-accent) 40%, var(--jp-bg)), var(--jp-accent) 60%); box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--jp-accent) 55%, var(--jp-text)); }
-.adm-top { grid-column: 2; display: flex; align-items: center; gap: var(--jp-space-3); padding: 0 var(--adm-pad); border-bottom: 1px solid var(--jp-border); background: color-mix(in srgb, var(--jp-bg) 86%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.adm-brand__mark { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; flex: none; }
+.adm-top { grid-column: 2; display: flex; align-items: center; gap: var(--jp-space-3); padding: 0 var(--adm-pad); border-bottom: 1px solid var(--jp-border); background: color-mix(in oklch, var(--jp-bg) 86%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .adm-search { display: flex; align-items: center; gap: var(--jp-space-2); min-width: 220px; padding: 0 var(--jp-space-3); height: var(--jp-control-h); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-sm); background: transparent; color: var(--jp-text-muted); cursor: pointer; font: inherit; font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); }
 .adm-search:hover { border-color: var(--jp-accent); color: var(--jp-text); }
 
