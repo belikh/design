@@ -102,26 +102,27 @@ body {
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
-:where(h1, h2, h3, h4) { margin: 0; line-height: var(--jp-lh-heading); font-weight: 700; letter-spacing: -0.01em; }
+:where(h1, h2, h3, h4) { margin: 0; line-height: var(--jp-lh-heading); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
 :where(h1) { font-size: var(--jp-fs-xl); }
 :where(h2) { font-size: var(--jp-fs-lg); }
 :where(h3) { font-size: var(--jp-fs-md); }
 :where(h4) { font-size: var(--jp-fs-sm); }
-:where(p) { margin: 0; }
-:where(a) { color: var(--jp-accent); text-underline-offset: 2px; }
+:where(p) { margin: 0; text-wrap: pretty; }
+:where(a) { color: var(--jp-accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 :where(code, kbd, samp, pre) { font-family: var(--jp-font-mono); font-size: 0.92em; font-variant-ligatures: none; }
 :where(table, input, select, button, td, th) { font-variant-numeric: tabular-nums; }
 :where(hr) { border: 0; border-top: 1px solid var(--jp-border); margin: var(--jp-space-5) 0; }
-::selection { background: var(--jp-accent); color: var(--jp-on-accent); }
+::selection { background: color-mix(in oklch, var(--jp-accent) 22%, transparent); color: var(--jp-text); }
 
-.jp-display { font-size: var(--jp-fs-2xl); line-height: var(--jp-lh-heading); font-weight: 800; letter-spacing: -0.02em; }
+.jp-display { font-size: var(--jp-fs-2xl); line-height: 1.08; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
 .jp-mono { font-family: var(--jp-font-mono); }
 .jp-muted { color: var(--jp-text-muted); }
 .jp-label, .jp-eyebrow {
   font-family: var(--jp-font-mono); font-size: var(--jp-fs-xs); font-weight: 500; line-height: 1.2;
   text-transform: uppercase; letter-spacing: 0.06em; color: var(--jp-text-muted);
 }
-.jp-eyebrow { color: var(--jp-accent-2, var(--jp-accent)); }
+.jp-eyebrow { display: inline-flex; align-items: center; gap: var(--jp-space-2); color: var(--jp-accent-2, var(--jp-accent)); }
+.jp-eyebrow::before { content: ""; width: 14px; height: 2px; background: currentColor; border-radius: 1px; }
 .jp-inline { display: inline-flex; align-items: center; gap: var(--jp-space-2); }
 .jp-stack > * + * { margin-top: var(--jp-space-4); }
 
@@ -142,10 +143,10 @@ body {
 }
 .jp-btn:active:not(:disabled) { transform: translateY(1px); }
 .jp-btn:disabled, .jp-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
-.jp-btn--primary { background: var(--jp-accent); color: var(--jp-on-accent); }
+.jp-btn--primary { background: var(--jp-accent); color: var(--jp-on-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(0 0 0 / 0.12); }
 .jp-btn--primary:hover:not(:disabled) { background: color-mix(in oklch, var(--jp-accent) 86%, var(--jp-text)); }
-.jp-btn--secondary { background: var(--jp-surface-raised); color: var(--jp-text); border-color: var(--jp-border); }
-.jp-btn--secondary:hover:not(:disabled) { border-color: var(--jp-text-muted); }
+.jp-btn--secondary { background: var(--jp-surface-raised); color: var(--jp-text); border-color: var(--jp-border); box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); }
+.jp-btn--secondary:hover:not(:disabled) { border-color: color-mix(in oklch, var(--jp-accent) 40%, var(--jp-border)); background: var(--jp-surface); }
 .jp-btn--ghost { background: transparent; color: var(--jp-text); }
 .jp-btn--ghost:hover:not(:disabled) { background: var(--jp-surface); }
 .jp-btn--sm { min-height: calc(var(--jp-control-h) - 8px); padding: 0 var(--jp-space-3); font-size: var(--jp-fs-xs); }
@@ -189,7 +190,7 @@ body {
 .jp-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ---------- 3. card / panel ---------- */
-.jp-panel { background: var(--jp-surface-raised); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-md); overflow: hidden; min-width: 0; }
+.jp-panel { background: var(--jp-surface-raised); border: 1px solid var(--jp-border); border-radius: var(--jp-radius-md); overflow: hidden; min-width: 0; box-shadow: 0 1px 2px rgb(0 0 0 / 0.03); transition: border-color var(--jp-dur-fast) var(--jp-ease), box-shadow var(--jp-dur-base) var(--jp-ease); }
 .jp-panel__bar {
   display: flex; align-items: center; gap: var(--jp-space-2); min-height: 28px; padding-block: 0; padding-inline: var(--jp-space-3) var(--jp-space-2);
   background: var(--jp-surface); border-bottom: 1px solid var(--jp-border);

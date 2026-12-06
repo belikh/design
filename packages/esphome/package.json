@@ -1,6 +1,6 @@
 {
   "name": "@belikh/jupiter-esphome",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Jupiter instrument widgets for ESPHome displays: dials, bars, tiles and more, with SVG preview, display-lambda and LVGL output.",
   "type": "module",
   "license": "MIT",

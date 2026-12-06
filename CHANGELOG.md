@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 2.6.0
+- Publishable design system visual craft (`tokens`, `ui`, `graphics`) inherited by all consumers:
+  - Restore `.adm-brand__mark:empty` banded-planet SVG mask in `@belikh/jupiter-ui/styles/shell.css` so consumers using `<span class="adm-brand__mark"></span>` render the brand mark
+  - Refine sidebar (`color-mix` surface separation), active nav indicator, raised search stage, and card media gradient stage (`adm-card__media`) + hover lift (`adm-card:has(a):hover`)
+  - Upgrade `COMPONENTS_CSS` typography (`text-wrap: balance/pretty`, `-0.035em` `.jp-display` tracking, `.jp-eyebrow` accent rule, OKLCH `::selection` tint), tactile `.jp-btn` highlights, layered `elevation` shadows, and `cubic-bezier(0.22, 1, 0.36, 1)` motion easing
+
 ## 2.5.0
 - Colour science and contrast (`color-expert`): replace sRGB channel clamping in `oklchToRgb` with chroma bisection to preserve hue on out-of-gamut OKLCH colours, and switch `mix()` to OKLab interpolation
 - Enforce WCAG AA 4.5:1 contrast across `bg`, `surface`, and `surfaceRaised` for all 33 `data-brand` presets in `deriveBrandColors` and validate every derived theme in light and dark modes

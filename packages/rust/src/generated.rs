@@ -1,7 +1,7 @@
-// Code generated from jupiter.tokens.json (jupiter 2.5.0). DO NOT EDIT.
+// Code generated from jupiter.tokens.json (jupiter 2.6.0). DO NOT EDIT.
 
 /// Token set version this file was generated from.
-pub const VERSION: &str = "2.5.0";
+pub const VERSION: &str = "2.6.0";
 
 /// Fixed sizes of application chrome and overlays (logical px), from the chrome tokens.
 pub mod chrome {
@@ -185,7 +185,7 @@ pub mod motion {
     pub const BASE_MS: u32 = 200;
     pub const SLOW_MS: u32 = 320;
     /// CSS-style easing, for reference.
-    pub const EASING: &str = "cubic-bezier(0.2, 0, 0, 1)";
+    pub const EASING: &str = "cubic-bezier(0.22, 1, 0.36, 1)";
 }
 
 pub mod layout {
