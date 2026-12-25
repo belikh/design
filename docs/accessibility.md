@@ -38,7 +38,7 @@ Per-component metadata lives in `packages/ui/src/components.manifest.json` (`a11
 
 Generated from `packages/ui/src/components.manifest.json` by `node scripts/generate-a11y-report.mjs`. Do not edit this section by hand.
 
-Summary: 64 components. Status: beta=34, stable=30. A11y: partial=34, reviewed=30.
+Summary: 67 components. Status: beta=37, stable=30. A11y: partial=34, reviewed=33.
 
 | Component | Status | A11y | Tests | Notes |
 | --- | --- | --- | --- | --- |
@@ -78,6 +78,8 @@ Summary: 64 components. Status: beta=34, stable=30. A11y: partial=34, reviewed=3
 | `PlanLegend` | beta | partial | Planner.test.tsx | — |
 | `Planner` | beta | partial | Planner.test.tsx | — |
 | `pushUndo` | beta | partial | — | — |
+| `QrCode` | beta | reviewed | QrCode.test.tsx | — |
+| `QrScanner` | beta | reviewed | QrScanner.test.tsx | — |
 | `SameAsAbove` | beta | partial | — | — |
 | `SaveStatusText` | beta | partial | — | — |
 | `Section` | beta | partial | — | — |
@@ -98,6 +100,7 @@ Summary: 64 components. Status: beta=34, stable=30. A11y: partial=34, reviewed=3
 | `Terrain` | beta | partial | Terrain.test.tsx | — |
 | `TextArea` | beta | partial | inputs.test.tsx | — |
 | `TextInput` | stable | reviewed | inputs.test.tsx | — |
+| `TreeView` | beta | reviewed | TreeView.test.tsx | — |
 | `useAutosave` | stable | reviewed | — | — |
 | `useCollection` | stable | reviewed | mock.test.ts, sync.test.tsx | — |
 | `useDraft` | stable | reviewed | — | — |
