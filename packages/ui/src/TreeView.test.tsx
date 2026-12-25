@@ -41,11 +41,11 @@ describe("TreeView", () => {
     const tree = screen.getByRole("tree", { name: "Locations" });
     expect(tree).toBeInTheDocument();
 
-    const home = screen.getByRole("treeitem", { name: /Home/ });
+    const home = screen.getByRole("treeitem", { name: /^Home/ });
     expect(home).toHaveAttribute("aria-expanded", "true");
     expect(home).toHaveAttribute("aria-level", "1");
 
-    const office = screen.getByRole("treeitem", { name: /Office/ });
+    const office = screen.getByRole("treeitem", { name: /^Office/ });
     expect(office).toHaveAttribute("aria-selected", "true");
     expect(office).toHaveAttribute("aria-level", "2");
     expect(screen.getByLabelText("4 items")).toHaveTextContent("4");
@@ -72,7 +72,7 @@ describe("TreeView", () => {
     // Expand Home with ArrowRight
     fireEvent.keyDown(home, { key: "ArrowRight" });
     expect(onToggle).toHaveBeenCalledWith("home", true);
-    expect(screen.getByRole("treeitem", { name: /Garage/ })).toBeInTheDocument();
+    expect(screen.getByRole("treeitem", { name: /^Garage/ })).toBeInTheDocument();
 
     // Enter selects focused node
     fireEvent.keyDown(home, { key: "Enter" });
@@ -80,13 +80,13 @@ describe("TreeView", () => {
 
     // ArrowRight on already-expanded branch moves focus to first child
     fireEvent.keyDown(home, { key: "ArrowRight" });
-    const garage = screen.getByRole("treeitem", { name: /Garage/ });
+    const garage = screen.getByRole("treeitem", { name: /^Garage/ });
     expect(garage).toHaveAttribute("tabindex", "0");
 
     // Collapse Home from Home node via ArrowLeft
     fireEvent.keyDown(home, { key: "ArrowLeft" });
     expect(onToggle).toHaveBeenCalledWith("home", false);
-    expect(screen.queryByRole("treeitem", { name: /Garage/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("treeitem", { name: /^Garage/ })).not.toBeInTheDocument();
 
     // Type-ahead jumps to Vehicle
     fireEvent.keyDown(home, { key: "v" });
