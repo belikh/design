@@ -67,6 +67,10 @@ Canonical group/functional paths (preferred):
 | `./tableUtils.ts` | `./tableUtils` | extensioned | compat | v1.0.0 | v2.0.0 | Replace `@belikh/jupiter-ui/tableUtils.ts` with `@belikh/jupiter-ui/tableUtils`. |
 | `./touch.ts` | `./touch` | extensioned | compat | v1.0.0 | v2.0.0 | Replace `@belikh/jupiter-ui/touch.ts` with `@belikh/jupiter-ui/touch`. |
 | `./undo.ts` | `./undo` | extensioned | compat | v1.0.0 | v2.0.0 | Replace `@belikh/jupiter-ui/undo.ts` with `@belikh/jupiter-ui/undo`. |
+| `./TreeView.tsx` | `./TreeView` | extensioned | compat | v2.7.0 | v3.0.0 | Replace `@belikh/jupiter-ui/TreeView.tsx` with `@belikh/jupiter-ui/TreeView`. |
+| `./QrCode.tsx` | `./QrCode` | extensioned | compat | v2.7.0 | v3.0.0 | Replace `@belikh/jupiter-ui/QrCode.tsx` with `@belikh/jupiter-ui/QrCode`. |
+| `./qrMatrix.ts` | `./qrMatrix` | extensioned | compat | v2.7.0 | v3.0.0 | Replace `@belikh/jupiter-ui/qrMatrix.ts` with `@belikh/jupiter-ui/qrMatrix`. |
+| `./QrScanner.tsx` | `./QrScanner` | extensioned | compat | v2.7.0 | v3.0.0 | Replace `@belikh/jupiter-ui/QrScanner.tsx` with `@belikh/jupiter-ui/QrScanner`. |
 
 ## Verification
 

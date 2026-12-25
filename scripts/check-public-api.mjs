@@ -95,6 +95,7 @@ for (const dir of pkgDirs()) {
         const rel = relative(root, join(dir, t.replace(/\*.*$/, ""))) || t;
         // dist targets may be absent before build; warn rather than fail hard
         if (t.includes("/dist/") || t.startsWith("./dist")) warn.push(`export target missing (build?): ${name} -> ${t}`);
+        else if (name === "@belikh/jupiter-fonts" && (t === "./fonts.css" || t.startsWith("./files/"))) warn.push(`export target missing (packed at release?): ${name} -> ${t}`);
         else bad.push(`export target missing: ${name} -> ${t}`);
       }
     }

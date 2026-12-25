@@ -66,7 +66,7 @@ node scripts/promote-experiment.mjs --name MyWidget --source path/to/experiment.
 
 Generated from `packages/ui/src/components.manifest.json` by `node scripts/generate-components-doc.mjs`. Do not edit this section by hand.
 
-Summary: 64 components. Status: beta=34, stable=30. A11y: partial=34, reviewed=30.
+Summary: 67 components. Status: beta=37, stable=30. A11y: partial=34, reviewed=33.
 
 | Name | Status | Package | A11y | Platforms | Tests | When | When not to use | Composition | Related |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -134,4 +134,7 @@ Summary: 64 components. Status: beta=34, stable=30. A11y: partial=34, reviewed=3
 | `PlanLegend` | beta | @belikh/jupiter-ui | partial | web | 1: Planner.test.tsx | The key to the codes and colours of a Planner | Planner not present.<br>Legend data embedded elsewhere accessibly. | items/label | Planner, PlanChip |
 | `TabBar` | beta | @belikh/jupiter-ui | partial | web | 1: TabBar.test.tsx | Bottom navigation for a phone app: three to five destinations as icon over label. Last child of .adm-shell; hidden on wide screens | Desktop primary nav - use Sidebar/TopBar.<br>More than 5 destinations - use nav patterns.<br>In-page content tabs - use Tabs. | items: {to,label,icon,end,count}[] | Tabs |
 | `initTouchMode` | beta | @belikh/jupiter-ui | partial | web | 0 | Call once at start so phones and tablets get 44px targets (styles/touch.css); keeps a person's own choice | Non-web/non-DOM environment.<br>Designs that must never adapt touch targets - avoid overriding accessibility defaults. | Call once at app start; works with touch.css | TabBar |
+| `TreeView` | beta | @belikh/jupiter-ui | reviewed | web | 1: TreeView.test.tsx | Hierarchical explorer with WAI-ARIA tree semantics, keyboard arrow navigation, type-ahead, count badges, and optional drop-target highlight (locations, assemblies, nested folders) | Flat lists or simple menus - use List or Menu.<br>Large tabular records with columns/sorting - use DataTable.<br>Simple doc sidebar nav without counts/drop targets - TreeNav is lighter. | nodes: TreeViewNode[] with recursive children, optional icon, count, meta, disabled<br>Controlled or uncontrolled expandedIds/defaultExpandedIds | Icon |
+| `QrCode` | beta | @belikh/jupiter-ui | reviewed | web | 1: QrCode.test.tsx | Render a crisp, zero-canvas deterministic inline SVG QR code for URLs, short codes, or printed labels | Payloads exceeding QR Version 10 byte capacity for the chosen ECC level.<br>Interactive camera scanning - use QrScanner. | Standalone inline SVG wrapped in a semantic <figure> with optional <figcaption>.<br>Exports encodeQrMatrix and qrMatrixToPath helpers for server-side SVG or PDF generation. | QrScanner |
+| `QrScanner` | beta | @belikh/jupiter-ui | reviewed | web | 1: QrScanner.test.tsx | Accessible camera QR and barcode scanner with BarcodeDetector API, lazy fallback hook, camera selector, torch toggle, and keyboard fallback input | Displaying a static QR code - use QrCode.<br>Plain text entry without camera scanning - use TextInput. | Supply decodeFallback to lazily integrate a WASM decoder (e.g. @zxing/wasm) without bundling it in @belikh/jupiter-ui. | QrCode, Icon |
 <!-- GENERATED:components-catalog:end -->

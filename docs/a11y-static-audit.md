@@ -24,13 +24,13 @@ node scripts/check-manifest.mjs
 
 ## Summary
 
-- Components: 64
-- Source files scanned: 19
-- With ARIA attributes: 59
-- With role: 54
-- With labels/names: 59
-- With keyboard handlers: 37
-- With focus management: 37
+- Components: 67
+- Source files scanned: 22
+- With ARIA attributes: 62
+- With role: 57
+- With labels/names: 62
+- With keyboard handlers: 39
+- With focus management: 38
 - With warnings: 0
 
 ## Component Signals
@@ -58,10 +58,10 @@ node scripts/check-manifest.mjs
 | `Field` | `inputs.tsx` | reviewed | 1 | yes (31) | yes (12) | yes (40) | yes (2) | yes (3) | — |
 | `FieldEditor` | `editable.tsx` | reviewed | 1 | yes (17) | yes (5) | yes (15) | yes (4) | yes (13) | — |
 | `FormSummary` | `forms.tsx` | partial | 0 | yes (3) | yes (2) | yes (4) | no | no | — |
-| `Icon` | `Icon.tsx` | partial | 0 | yes (2) | yes (1) | yes (1) | no | no | — |
+| `Icon` | `Icon.tsx` | partial | 1 | yes (2) | yes (1) | yes (1) | no | no | — |
 | `initTouchMode` | `touch.ts` | partial | 0 | no | no | no | no | no | — |
 | `KeyValue` | `kit.tsx` | partial | 0 | yes (30) | yes (10) | yes (29) | yes (3) | yes (2) | — |
-| `LineChart` | `Charts.tsx` | reviewed | 0 | yes (23) | yes (18) | yes (26) | no | no | — |
+| `LineChart` | `Charts.tsx` | reviewed | 1 | yes (23) | yes (18) | yes (26) | no | no | — |
 | `Menu` | `kit.tsx` | reviewed | 0 | yes (30) | yes (10) | yes (29) | yes (3) | yes (2) | — |
 | `Modal` | `kit.tsx` | reviewed | 0 | yes (30) | yes (10) | yes (29) | yes (3) | yes (2) | — |
 | `PageHeader` | `kit.tsx` | reviewed | 0 | yes (30) | yes (10) | yes (29) | yes (3) | yes (2) | — |
@@ -73,6 +73,8 @@ node scripts/check-manifest.mjs
 | `PlanLegend` | `Planner.tsx` | partial | 1 | yes (6) | no | yes (9) | yes (2) | yes (1) | — |
 | `Planner` | `Planner.tsx` | partial | 1 | yes (6) | no | yes (9) | yes (2) | yes (1) | — |
 | `pushUndo` | `undo.ts` | partial | 0 | no | no | yes (1) | yes (1) | no | — |
+| `QrCode` | `QrCode.tsx` | reviewed | 1 | yes (1) | yes (1) | yes (2) | no | no | — |
+| `QrScanner` | `QrScanner.tsx` | reviewed | 1 | yes (5) | yes (1) | yes (5) | yes (3) | no | — |
 | `SameAsAbove` | `forms.tsx` | partial | 0 | yes (3) | yes (2) | yes (4) | no | no | — |
 | `SaveStatusText` | `forms.tsx` | partial | 0 | yes (3) | yes (2) | yes (4) | no | no | — |
 | `Section` | `kit.tsx` | partial | 0 | yes (30) | yes (10) | yes (29) | yes (3) | yes (2) | — |
@@ -82,7 +84,7 @@ node scripts/check-manifest.mjs
 | `SettingsSection` | `kit.tsx` | partial | 0 | yes (30) | yes (10) | yes (29) | yes (3) | yes (2) | — |
 | `SimpleTable` | `simpletable.tsx` | partial | 0 | yes (1) | no | yes (1) | no | no | — |
 | `Skeleton` | `kit.tsx` | reviewed | 0 | yes (30) | yes (10) | yes (29) | yes (3) | yes (2) | — |
-| `Spot` | `Icon.tsx` | partial | 0 | yes (2) | yes (1) | yes (1) | no | no | — |
+| `Spot` | `Icon.tsx` | partial | 1 | yes (2) | yes (1) | yes (1) | no | no | — |
 | `Spotlight` | `kit.tsx` | partial | 1 | yes (30) | yes (10) | yes (29) | yes (3) | yes (2) | — |
 | `StageBadge` | `kit.tsx` | partial | 1 | yes (30) | yes (10) | yes (29) | yes (3) | yes (2) | — |
 | `StatTile` | `Charts.tsx` | reviewed | 0 | yes (23) | yes (18) | yes (26) | no | no | — |
@@ -93,12 +95,13 @@ node scripts/check-manifest.mjs
 | `Terrain` | `Terrain.tsx` | partial | 1 | yes (10) | yes (2) | yes (5) | no | no | — |
 | `TextArea` | `inputs.tsx` | partial | 1 | yes (31) | yes (12) | yes (40) | yes (2) | yes (3) | — |
 | `TextInput` | `inputs.tsx` | reviewed | 1 | yes (31) | yes (12) | yes (40) | yes (2) | yes (3) | — |
+| `TreeView` | `TreeView.tsx` | reviewed | 1 | yes (11) | yes (5) | yes (3) | yes (2) | yes (1) | — |
 | `useAutosave` | `forms.tsx` | reviewed | 0 | yes (3) | yes (2) | yes (4) | no | no | — |
 | `useCollection` | `mock.ts` | reviewed | 2 | no | no | no | no | no | — |
 | `useDraft` | `forms.tsx` | reviewed | 0 | yes (3) | yes (2) | yes (4) | no | no | — |
 | `useFieldErrors` | `forms.tsx` | reviewed | 0 | yes (3) | yes (2) | yes (4) | no | no | — |
 | `usePasteFill` | `forms.tsx` | partial | 0 | yes (3) | yes (2) | yes (4) | no | no | — |
-| `usePrefs` | `store.tsx` | reviewed | 1 | yes (4) | yes (2) | yes (3) | no | no | — |
+| `usePrefs` | `store.tsx` | reviewed | 1 | yes (5) | yes (2) | yes (3) | no | no | — |
 | `usePublishSelection` | `selection.ts` | partial | 0 | no | no | yes (1) | no | no | — |
 | `useUnsavedGuard` | `forms.tsx` | partial | 0 | yes (3) | yes (2) | yes (4) | no | no | — |
 
