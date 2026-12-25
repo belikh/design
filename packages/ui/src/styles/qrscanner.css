@@ -1,0 +1,162 @@
+/* QrScanner: accessible camera scanner frame with reticle and keyboard fallback. Tokens only. */
+.jp-qr-scanner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-3);
+  inline-size: 100%;
+  max-inline-size: 28rem;
+  color: var(--jp-text);
+}
+
+.jp-qr-scanner__viewport {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  inline-size: 100%;
+  overflow: hidden;
+  border-radius: var(--jp-radius-md);
+  border: 1px solid var(--jp-border);
+  background: var(--jp-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jp-qr-scanner__video {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.jp-qr-scanner__reticle {
+  position: absolute;
+  inset: 15%;
+  border: 2px solid var(--jp-accent);
+  border-radius: var(--jp-radius-md);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.jp-qr-scanner__line {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 2px;
+  background: var(--jp-accent);
+  animation: jp-qr-sweep calc(var(--jp-dur-slow) * 6) var(--jp-ease) infinite alternate;
+}
+
+@keyframes jp-qr-sweep {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.jp-qr-scanner__reticle--active .jp-qr-scanner__line {
+  animation-name: jp-qr-sweep-full;
+}
+
+@keyframes jp-qr-sweep-full {
+  from {
+    inset-block-start: 0;
+  }
+  to {
+    inset-block-start: calc(100% - 2px);
+  }
+}
+
+.jp-qr-scanner__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--jp-space-2);
+  padding: var(--jp-space-4);
+  text-align: center;
+  font-size: var(--jp-fs-sm);
+  color: var(--jp-text-muted);
+}
+
+.jp-qr-scanner__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--jp-space-2);
+}
+
+.jp-qr-scanner__select {
+  flex: 1 1 10rem;
+  min-block-size: var(--jp-control-h);
+  padding-inline: var(--jp-space-2);
+  border: 1px solid var(--jp-border);
+  border-radius: var(--jp-radius-sm);
+  background: var(--jp-surface-raised);
+  color: var(--jp-text);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-fs-sm);
+}
+
+.jp-qr-scanner__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jp-space-1);
+  min-block-size: var(--jp-control-h);
+  padding-inline: var(--jp-space-3);
+  border: 1px solid var(--jp-border);
+  border-radius: var(--jp-radius-sm);
+  background: var(--jp-surface-raised);
+  color: var(--jp-text);
+  font-size: var(--jp-fs-sm);
+  cursor: pointer;
+}
+
+.jp-qr-scanner__btn[aria-pressed="true"] {
+  border-color: var(--jp-accent);
+  background: var(--jp-accent);
+  color: var(--jp-on-accent);
+}
+
+.jp-qr-scanner__btn:focus-visible,
+.jp-qr-scanner__select:focus-visible,
+.jp-qr-scanner__input:focus-visible {
+  outline: 2px solid var(--jp-accent);
+  outline-offset: 2px;
+}
+
+.jp-qr-scanner__fallback {
+  display: flex;
+  gap: var(--jp-space-2);
+  align-items: center;
+}
+
+.jp-qr-scanner__input {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-block-size: var(--jp-control-h);
+  padding-inline: var(--jp-space-2);
+  border: 1px solid var(--jp-border);
+  border-radius: var(--jp-radius-sm);
+  background: var(--jp-bg);
+  color: var(--jp-text);
+  font-family: var(--jp-font-mono);
+  font-size: var(--jp-fs-sm);
+}
+
+.jp-qr-scanner__status {
+  margin: 0;
+  font-size: var(--jp-fs-xs);
+  color: var(--jp-text-muted);
+}
+
+.jp-qr-scanner__status[data-tone="danger"] {
+  color: var(--jp-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-qr-scanner__line {
+    animation: none;
+    inset-block-start: 50%;
+  }
+}

@@ -15,3 +15,7 @@ export {
   settleTerrain,
 } from "./Terrain.tsx";
 export type { TerrainKind, TerrainNode, TerrainProps } from "./Terrain.tsx";
+export { QrCode, encodeQrMatrix, qrMatrixToPath } from "./QrCode.tsx";
+export type { QrCodeProps, QrEcc, QrMatrix } from "./QrCode.tsx";
+export { QrScanner } from "./QrScanner.tsx";
+export type { QrScannerProps } from "./QrScanner.tsx";

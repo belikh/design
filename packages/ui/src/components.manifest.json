@@ -3010,6 +3010,171 @@
         "Respects user choice where implemented."
       ],
       "migration": null
+    },
+    {
+      "name": "TreeView",
+      "file": "TreeView.tsx",
+      "when": "Hierarchical explorer with WAI-ARIA tree semantics, keyboard arrow navigation, type-ahead, count badges, and optional drop-target highlight (locations, assemblies, nested folders)",
+      "description": "WAI-ARIA role=tree hierarchical explorer with arrow-key navigation, type-ahead, selection, count badges, and drop-target highlight.",
+      "import": "@belikh/jupiter-ui/TreeView.tsx",
+      "props": [
+        "nodes",
+        "ariaLabel",
+        "selectedId",
+        "onSelect",
+        "expandedIds",
+        "defaultExpandedIds",
+        "onToggle",
+        "dropTargetId",
+        "onDropNode",
+        "dragDataType",
+        "className"
+      ],
+      "examples": [
+        "<TreeView ariaLabel='Locations' nodes={nodes} selectedId={id} onSelect={(n) => setId(n.id)} />"
+      ],
+      "states": [
+        "default",
+        "expanded",
+        "collapsed",
+        "selected",
+        "drop-target",
+        "disabled"
+      ],
+      "related": [
+        "Icon"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "whenNotToUse": [
+        "Flat lists or simple menus - use List or Menu.",
+        "Large tabular records with columns/sorting - use DataTable.",
+        "Simple doc sidebar nav without counts/drop targets - TreeNav is lighter."
+      ],
+      "composition": [
+        "nodes: TreeViewNode[] with recursive children, optional icon, count, meta, disabled",
+        "Controlled or uncontrolled expandedIds/defaultExpandedIds"
+      ],
+      "a11yNotes": [
+        "WAI-ARIA role=tree, role=group, role=treeitem with aria-level, aria-setsize, aria-posinset, aria-expanded, aria-selected.",
+        "Roving tabIndex with ArrowUp/ArrowDown/ArrowRight/ArrowLeft, Home/End, Enter/Space, and printable type-ahead.",
+        "Respects prefers-reduced-motion."
+      ],
+      "migration": null,
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "unreleased",
+      "a11y": "reviewed",
+      "tests": [
+        "TreeView.test.tsx"
+      ]
+    },
+    {
+      "name": "QrCode",
+      "file": "QrCode.tsx",
+      "when": "Render a crisp, zero-canvas deterministic inline SVG QR code for URLs, short codes, or printed labels",
+      "description": "Zero-canvas deterministic inline SVG QR Code Model 2 generator (Byte mode, versions 1-10, ECC L/M/Q/H) using currentColor/var(--jp-text) and var(--jp-font-mono).",
+      "import": "@belikh/jupiter-ui/QrCode.tsx",
+      "props": [
+        "value",
+        "ecc",
+        "size",
+        "quietZone",
+        "caption",
+        "ariaLabel",
+        "className"
+      ],
+      "examples": [
+        "<QrCode value='https://jupiter.au/q/T-7K9M2C' ecc='Q' size={160} caption='T-7K9M2C' />"
+      ],
+      "states": [
+        "default"
+      ],
+      "related": [
+        "QrScanner"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "whenNotToUse": [
+        "Payloads exceeding QR Version 10 byte capacity for the chosen ECC level.",
+        "Interactive camera scanning - use QrScanner."
+      ],
+      "composition": [
+        "Standalone inline SVG wrapped in a semantic <figure> with optional <figcaption>.",
+        "Exports encodeQrMatrix and qrMatrixToPath helpers for server-side SVG or PDF generation."
+      ],
+      "a11yNotes": [
+        "SVG has role=img and descriptive aria-label (defaults to 'QR code for <value>').",
+        "Caption renders in visible monospace text for manual entry."
+      ],
+      "migration": null,
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "unreleased",
+      "a11y": "reviewed",
+      "tests": [
+        "QrCode.test.tsx"
+      ]
+    },
+    {
+      "name": "QrScanner",
+      "file": "QrScanner.tsx",
+      "when": "Accessible camera QR and barcode scanner with BarcodeDetector API, lazy fallback hook, camera selector, torch toggle, and keyboard fallback input",
+      "description": "Camera scanner frame using native BarcodeDetector with optional lazy decodeFallback callback, camera selector, torch toggle, reduced-motion reticle, and manual keyboard input.",
+      "import": "@belikh/jupiter-ui/QrScanner.tsx",
+      "props": [
+        "onScan",
+        "onError",
+        "decodeFallback",
+        "active",
+        "formats",
+        "dedupeMs",
+        "ariaLabel",
+        "inputPlaceholder",
+        "submitLabel",
+        "className"
+      ],
+      "examples": [
+        "<QrScanner onScan={(code) => handleCode(code)} />"
+      ],
+      "states": [
+        "idle",
+        "starting",
+        "ready",
+        "error"
+      ],
+      "related": [
+        "QrCode",
+        "Icon"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "deprecation": null,
+      "whenNotToUse": [
+        "Displaying a static QR code - use QrCode.",
+        "Plain text entry without camera scanning - use TextInput."
+      ],
+      "composition": [
+        "Supply decodeFallback to lazily integrate a WASM decoder (e.g. @zxing/wasm) without bundling it in @belikh/jupiter-ui."
+      ],
+      "a11yNotes": [
+        "Always provides a labelled manual keyboard input and submit button fallback.",
+        "Polite aria-live status region announces camera state, errors, and scanned values.",
+        "Scan-line reticle animation stops under prefers-reduced-motion: reduce."
+      ],
+      "migration": null,
+      "package": "@belikh/jupiter-ui",
+      "status": "beta",
+      "since": "unreleased",
+      "a11y": "reviewed",
+      "tests": [
+        "QrScanner.test.tsx"
+      ]
     }
   ]
 }

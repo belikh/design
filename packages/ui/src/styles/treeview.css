@@ -1,0 +1,126 @@
+/* TreeView: WAI-ARIA hierarchical explorer. Tokens only. */
+.jp-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--jp-fs-sm);
+  color: var(--jp-text);
+}
+
+.jp-tree__group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.jp-tree__row {
+  display: flex;
+  align-items: center;
+  gap: var(--jp-space-1);
+  min-block-size: var(--jp-control-h);
+  padding-block: var(--jp-space-1);
+  padding-inline-start: calc(var(--jp-space-2) + var(--tree-depth, 0) * var(--jp-space-4));
+  padding-inline-end: var(--jp-space-2);
+  border-radius: var(--jp-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--jp-dur-fast) var(--jp-ease), border-color var(--jp-dur-fast) var(--jp-ease);
+}
+
+.jp-tree__row:hover {
+  background: var(--jp-surface);
+}
+
+.jp-tree__item:focus-visible > .jp-tree__row {
+  outline: 2px solid var(--jp-accent);
+  outline-offset: -2px;
+}
+
+.jp-tree__item[aria-selected="true"] > .jp-tree__row {
+  background: var(--jp-surface-raised);
+  border-color: var(--jp-accent);
+  color: var(--jp-text);
+  font-weight: 600;
+}
+
+.jp-tree__item.is-drop-target > .jp-tree__row {
+  background: var(--jp-info-bg);
+  border-color: var(--jp-accent);
+  border-style: dashed;
+}
+
+.jp-tree__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--jp-space-5);
+  block-size: var(--jp-space-5);
+  flex: none;
+  color: var(--jp-text-muted);
+  transition: transform var(--jp-dur-fast) var(--jp-ease);
+}
+
+.jp-tree__item[aria-expanded="true"] > .jp-tree__row .jp-tree__toggle {
+  transform: rotate(90deg);
+}
+
+.jp-tree__spacer {
+  inline-size: var(--jp-space-5);
+  flex: none;
+}
+
+.jp-tree__icon {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  color: var(--jp-text-muted);
+}
+
+.jp-tree__label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jp-tree__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jp-space-1);
+  flex: none;
+  font-family: var(--jp-font-mono);
+  font-size: var(--jp-fs-xs);
+  color: var(--jp-text-muted);
+}
+
+.jp-tree__count {
+  flex: none;
+  min-inline-size: 1.5em;
+  padding-inline: var(--jp-space-1);
+  border-radius: var(--jp-radius-full);
+  background: var(--jp-surface);
+  color: var(--jp-text-muted);
+  font-family: var(--jp-font-mono);
+  font-size: var(--jp-fs-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.jp-tree__item[aria-selected="true"] > .jp-tree__row .jp-tree__count {
+  background: var(--jp-accent);
+  color: var(--jp-on-accent);
+}
+
+.jp-tree__item[aria-disabled="true"] > .jp-tree__row {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-tree__row,
+  .jp-tree__toggle {
+    transition: none;
+  }
+}

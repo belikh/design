@@ -29,6 +29,14 @@
     "./Icon": "./src/Icon.tsx",
     "./BrandPicker": "./src/BrandPicker.tsx",
     "./TabBar": "./src/TabBar.tsx",
+    "./TreeView": "./src/TreeView.tsx",
+    "./TreeView.tsx": "./src/TreeView.tsx",
+    "./QrCode": "./src/QrCode.tsx",
+    "./QrCode.tsx": "./src/QrCode.tsx",
+    "./qrMatrix": "./src/qrMatrix.ts",
+    "./qrMatrix.ts": "./src/qrMatrix.ts",
+    "./QrScanner": "./src/QrScanner.tsx",
+    "./QrScanner.tsx": "./src/QrScanner.tsx",
     "./Planner": "./src/Planner.tsx",
     "./Terrain": "./src/Terrain.tsx",
     "./sync": "./src/sync.tsx",
@@ -92,6 +100,9 @@
     "./styles/tabs.css": "./src/styles/tabs.css",
     "./styles/terrain.css": "./src/styles/terrain.css",
     "./styles/touch.css": "./src/styles/touch.css",
+    "./styles/treeview.css": "./src/styles/treeview.css",
+    "./styles/qrcode.css": "./src/styles/qrcode.css",
+    "./styles/qrscanner.css": "./src/styles/qrscanner.css",
     "./package.json": "./package.json"
   },
   "typesVersions": {
@@ -168,6 +179,38 @@
       "TabBar": [
         "src/TabBar.tsx",
         "src/TabBar.ts"
+      ],
+      "TreeView": [
+        "src/TreeView.tsx",
+        "src/TreeView.ts"
+      ],
+      "TreeView.tsx": [
+        "src/TreeView.tsx",
+        "src/TreeView.ts"
+      ],
+      "QrCode": [
+        "src/QrCode.tsx",
+        "src/QrCode.ts"
+      ],
+      "QrCode.tsx": [
+        "src/QrCode.tsx",
+        "src/QrCode.ts"
+      ],
+      "qrMatrix": [
+        "src/qrMatrix.ts",
+        "src/qrMatrix.tsx"
+      ],
+      "qrMatrix.ts": [
+        "src/qrMatrix.ts",
+        "src/qrMatrix.tsx"
+      ],
+      "QrScanner": [
+        "src/QrScanner.tsx",
+        "src/QrScanner.ts"
+      ],
+      "QrScanner.tsx": [
+        "src/QrScanner.tsx",
+        "src/QrScanner.ts"
       ],
       "Planner": [
         "src/Planner.tsx",
@@ -402,6 +445,15 @@
       ],
       "styles/touch.css": [
         "src/styles/touch.css"
+      ],
+      "styles/treeview.css": [
+        "src/styles/treeview.css"
+      ],
+      "styles/qrcode.css": [
+        "src/styles/qrcode.css"
+      ],
+      "styles/qrscanner.css": [
+        "src/styles/qrscanner.css"
       ]
     }
   },

@@ -11,3 +11,5 @@ export { AnchorNav, MegaMenu, TreeNav } from "./extra.tsx";
 export type { TreeNode } from "./extra.tsx";
 export { TabBar } from "./TabBar.tsx";
 export type { TabBarItem } from "./TabBar.tsx";
+export { TreeView } from "./TreeView.tsx";
+export type { TreeViewNode, TreeViewProps } from "./TreeView.tsx";
